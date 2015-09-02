@@ -20,16 +20,6 @@
                 success: SetValue
             });
         });
-
-        //$('#myTabs a').click(function (e) {
-        //    e.preventDefault()
-        //    $(this).tab('show')
-        //})
-
-        //$('#myTabs a[href="#profile"]').tab('show') // Select tab by name
-        //$('#myTabs a:first').tab('show') // Select first tab
-        //$('#myTabs a:last').tab('show') // Select last tab
-        //$('#myTabs li:eq(2) a').tab('show') // Select third tab (0-indexed)
     });
 
     function SetValue(data) {
@@ -40,25 +30,31 @@
             );
         }
     }
+
+    function Run24Color(str) {
+        $('#tb24 td').css({ 'background-color': '' });
+        var list = str.split(',');
+        for (var i = 0; i < str.length; i++) {
+            var num = parseInt(list[i]);
+            $('#tb24 td').eq(num).css({ 'background-color': 'yellow' });
+        }
+    }
 </script>
 
 <h2>八字</h2>
 
-@*<form class="form-horizontal">*@
-@using (Html.BeginForm("Run", "EightText", new { }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+@using (Html.BeginForm("Index", "EightText", new { }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
 { 
     <div>
         <div class="form-group">
             <label for="inputEmail3" class="col-sm-2 control-label">性別</label>
             <div class="col-sm-10">
-                @*<input type="email" class="form-control" id="inputEmail3" placeholder="Email">*@
                 @Html.DropDownList("ddlSex", ViewBag.ddlSex != null ? (ViewBag.ddlSex as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
             </div>
         </div>
         <div class="form-group">
             <label for="inputPassword3" class="col-sm-2 control-label">出生年</label>
             <div class="col-sm-10">
-                @*<input type="password" class="form-control" id="inputPassword3" placeholder="Password">*@
                 @Html.DropDownList("ddlYear", ViewBag.ddlYear != null ? (ViewBag.ddlYear as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
             </div>
         </div>
@@ -86,69 +82,261 @@
                 </div>
             </div>
         </div>
-        @*<div class="form-group">
-        <div class="col-sm-offset-2 col-sm-10">
-          <div class="checkbox">
-            <label>
-              <input type="checkbox"> Remember me
-            </label>
-          </div>
-        </div>
-      </div>*@
         <div class="form-group">
             <div class="col-sm-offset-2 col-sm-10">
-                <button type="submit" class="btn btn-default" onclick="showProgressBar();">Sign in</button>
+                <button type="submit" class="btn btn-default" onclick="showProgressBar();">送出</button>
             </div>
         </div>
     </div>
-
+    <br /><br />
+    <h3>四柱八字</h3>
     <div>
-        <div class="form-group">
-            <div class="col-sm-2">
-                @Html.Label("LabelE7", Model.LabelE7 ?? string.Empty, new {@class = "control-label"})
-            </div>
-            <div class="col-sm-2">
-                @Html.Label("LabelE5", Model.LabelE5 ?? string.Empty, new {@class = "control-label"})
-            </div>
-            <div class="col-sm-2">
-                @Html.Label("LabelE3", Model.LabelE3 ?? string.Empty, new {@class = "control-label"})
-            </div>
-            <div class="col-sm-2">
-                @Html.Label("LabelE1", Model.LabelE1 ?? string.Empty, new {@class = "control-label"})
-            </div>
-        </div>
-        <div class="form-group">
-            <div class="col-sm-2">
-                @Html.Label("LabelE8", Model.LabelE8 ?? string.Empty, new {@class = "control-label"})
-            </div>
-            <div class="col-sm-2">
-                @Html.Label("LabelE6", Model.LabelE6 ?? string.Empty, new {@class = "control-label"})
-            </div>
-            <div class="col-sm-2">
-                @Html.Label("LabelE4", Model.LabelE4 ?? string.Empty, new {@class = "control-label"})
-            </div>
-            <div class="col-sm-2">
-                @Html.Label("LabelE2", Model.LabelE2 ?? string.Empty, new {@class = "control-label"})
-            </div>
-        </div>
+        <table class="table" border="1" style="border-color: black;">
+            <tr>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("Label10_Hour", Model.Label10_Hour ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("Label10_Hour2", Model.Label10_Hour2 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("Label10_Day", "日", new {@class = "control-label"})
+                    <br />
+                    @Html.Label("Label10_Day", "主", new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("Label10_Month", Model.Label10_Month ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("Label10_Month2", Model.Label10_Month2 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("Label10_Year", Model.Label10_Year ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("Label10_Year2", Model.Label10_Year2 ?? string.Empty, new {@class = "control-label"})
+                </td>
+            </tr>
+            <tr>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelE7", Model.LabelE7 ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("LabelE8", Model.LabelE8 ?? string.Empty, new {@class = "control-label", @style = "padding-top:20px;"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelE5", Model.LabelE5 ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("LabelE6", Model.LabelE6 ?? string.Empty, new {@class = "control-label", @style = "padding-top:20px;"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelE3", Model.LabelE3 ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("LabelE4", Model.LabelE4 ?? string.Empty, new {@class = "control-label", @style = "padding-top:20px;"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelE1", Model.LabelE1 ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("LabelE2", Model.LabelE2 ?? string.Empty, new {@class = "control-label", @style = "padding-top:20px;"})
+                </td>
+            </tr>
+        </table>
     </div>
-    
-    @*<ul class="nav nav-tabs" id="myTab">
-        <li class="active"><a href="#home">Home</a></li>
-        <li><a href="#profile">Profile</a></li>
-        <li><a href="#messages">Messages</a></li>
-        <li><a href="#settings">Settings</a></li>
-    </ul>
-
-    <div class="tab-content">
-        <div class="tab-pane active" id="home">...</div>
-        <div class="tab-pane" id="profile">...</div>
-        <div class="tab-pane" id="messages">...</div>
-        <div class="tab-pane" id="settings">...</div>
-    </div>*@
+    <h3>大運</h3>
+    <div>
+        <table class="table" border="1" style="border-color: black;">
+            <tr>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelN8", Model.LabelN8 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelN7", Model.LabelN7 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelN6", Model.LabelN6 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelN5", Model.LabelN5 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelN4", Model.LabelN4 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelN3", Model.LabelN3 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelN2", Model.LabelN2 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelN1", Model.LabelN1 ?? string.Empty, new {@class = "control-label"})
+                </td>
+            </tr>
+            <tr>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelB15", Model.LabelB15 ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("LabelB16", Model.LabelB16 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelB13", Model.LabelB13 ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("LabelB14", Model.LabelB14 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelB11", Model.LabelB11 ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("LabelB12", Model.LabelB12 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelB9", Model.LabelB9 ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("LabelB10", Model.LabelB10 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelB7", Model.LabelB7 ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("LabelB8", Model.LabelB8 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelB5", Model.LabelB5 ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("LabelB6", Model.LabelB6 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelB3", Model.LabelB3 ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("LabelB4", Model.LabelB4 ?? string.Empty, new {@class = "control-label"})
+                </td>
+                <td style="border-color: black;text-align: center;">
+                    @Html.Label("LabelB1", Model.LabelB1 ?? string.Empty, new {@class = "control-label"})
+                    <br />
+                    @Html.Label("LabelB2", Model.LabelB2 ?? string.Empty, new {@class = "control-label"})
+                </td>
+            </tr>
+        </table>
+    </div>
+    <br />
+    @Html.Label("Label24", Model.Label24 ?? string.Empty, new {@class = "control-label"})
+    <div>
+        <table class="table" border="1" style="border-color: black;" id="tb24">
+            <tr>
+                <td style="border-color: black;text-align: center;padding: 0;">子<br />月</td>
+                <td style="border-color: black;text-align: center;padding: 0;">亥<br />月</td>
+                <td style="border-color: black;text-align: center;padding: 0;">戌<br />月</td>
+                <td style="border-color: black;text-align: center;padding: 0;">酉<br />月</td>
+                <td style="border-color: black;text-align: center;padding: 0;">申<br />月</td>
+                <td style="border-color: black;text-align: center;padding: 0;">未<br />月</td>
+                <td style="border-color: black;text-align: center;padding: 0;">午<br />月</td>
+                <td style="border-color: black;text-align: center;padding: 0;">巳<br />月</td>
+                <td style="border-color: black;text-align: center;padding: 0;">辰<br />月</td>
+                <td style="border-color: black;text-align: center;padding: 0;">卯<br />月</td>
+                <td style="border-color: black;text-align: center;padding: 0;">寅<br />月</td>
+                <td style="border-color: black;text-align: center;padding: 0;">丑<br />月</td>
+            </tr>
+            <tr>
+                <td style="border-color: black;text-align: center;padding: 0;">大<br />雪</td>
+                <td style="border-color: black;text-align: center;padding: 0;">立<br />冬</td>
+                <td style="border-color: black;text-align: center;padding: 0;">寒<br />露</td>
+                <td style="border-color: black;text-align: center;padding: 0;">白<br />露</td>
+                <td style="border-color: black;text-align: center;padding: 0;">立<br />秋</td>
+                <td style="border-color: black;text-align: center;padding: 0;">小<br />暑</td>
+                <td style="border-color: black;text-align: center;padding: 0;">芒<br />種</td>
+                <td style="border-color: black;text-align: center;padding: 0;">立<br />夏</td>
+                <td style="border-color: black;text-align: center;padding: 0;">清<br />明</td>
+                <td style="border-color: black;text-align: center;padding: 0;">驚<br />螫</td>
+                <td style="border-color: black;text-align: center;padding: 0;color:red;">立<br />春</td>
+                <td style="border-color: black;text-align: center;padding: 0;">小<br />寒</td>
+            </tr>
+            <tr>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_23", Model.Label24_23 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_21", Model.Label24_21 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_19", Model.Label24_19 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_17", Model.Label24_17 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_15", Model.Label24_15 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_13", Model.Label24_13 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_11", Model.Label24_11 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_9", Model.Label24_9 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_7", Model.Label24_5 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_5", Model.Label24_5 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_3", Model.Label24_3 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_1", Model.Label24_1 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
+                </td>
+            </tr>
+            <tr>
+                <td style="border-color: black;text-align: center;padding: 0;">冬<br />至</td>
+                <td style="border-color: black;text-align: center;padding: 0;">小<br />雪</td>
+                <td style="border-color: black;text-align: center;padding: 0;">霜<br />降</td>
+                <td style="border-color: black;text-align: center;padding: 0;">秋<br />分</td>
+                <td style="border-color: black;text-align: center;padding: 0;">處<br />暑</td>
+                <td style="border-color: black;text-align: center;padding: 0;">大<br />暑</td>
+                <td style="border-color: black;text-align: center;padding: 0;">夏<br />至</td>
+                <td style="border-color: black;text-align: center;padding: 0;">小<br />滿</td>
+                <td style="border-color: black;text-align: center;padding: 0;">穀<br />雨</td>
+                <td style="border-color: black;text-align: center;padding: 0;">春<br />分</td>
+                <td style="border-color: black;text-align: center;padding: 0;">雨<br />水</td>
+                <td style="border-color: black;text-align: center;padding: 0;">大<br />寒</td>
+            </tr>
+            <tr>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_24", Model.Label24_24 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_22", Model.Label24_22 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_20", Model.Label24_20 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_18", Model.Label24_18 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_16", Model.Label24_16 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_14", Model.Label24_14 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_12", Model.Label24_12 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_10", Model.Label24_10 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_8", Model.Label24_8 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_6", Model.Label24_6 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_4", Model.Label24_4 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
+                </td>
+                <td style="border-color: black;text-align: center;padding: 0;">
+                    @Html.Label("Label24_2", Model.Label24_2 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
+                </td>
+            </tr>
+        </table>
+    </div>
 }
-@*</form>*@
-
+@Html.Raw(ViewBag.message)
 
 
 
@@ -357,9 +545,66 @@ namespace EightTextMVC.Controllers
             public string LabelE6 { get; set; }
             public string LabelE7 { get; set; }
             public string LabelE8 { get; set; }
+            public string LabelN1 { get; set; }
+            public string LabelN2 { get; set; }
+            public string LabelN3 { get; set; }
+            public string LabelN4 { get; set; }
+            public string LabelN5 { get; set; }
+            public string LabelN6 { get; set; }
+            public string LabelN7 { get; set; }
+            public string LabelN8 { get; set; }
+            public string LabelB1 { get; set; }
+            public string LabelB2 { get; set; }
+            public string LabelB3 { get; set; }
+            public string LabelB4 { get; set; }
+            public string LabelB5 { get; set; }
+            public string LabelB6 { get; set; }
+            public string LabelB7 { get; set; }
+            public string LabelB8 { get; set; }
+            public string LabelB9 { get; set; }
+            public string LabelB10 { get; set; }
+            public string LabelB11 { get; set; }
+            public string LabelB12 { get; set; }
+            public string LabelB13 { get; set; }
+            public string LabelB14 { get; set; }
+            public string LabelB15 { get; set; }
+            public string LabelB16 { get; set; }
+            public string Label24 { get; set; }
+            public string Label24_1 { get; set; }
+            public string Label24_2 { get; set; }
+            public string Label24_3 { get; set; }
+            public string Label24_4 { get; set; }
+            public string Label24_5 { get; set; }
+            public string Label24_6 { get; set; }
+            public string Label24_7 { get; set; }
+            public string Label24_8 { get; set; }
+            public string Label24_9 { get; set; }
+            public string Label24_10 { get; set; }
+            public string Label24_11 { get; set; }
+            public string Label24_12 { get; set; }
+            public string Label24_13 { get; set; }
+            public string Label24_14 { get; set; }
+            public string Label24_15 { get; set; }
+            public string Label24_16 { get; set; }
+            public string Label24_17 { get; set; }
+            public string Label24_18 { get; set; }
+            public string Label24_19 { get; set; }
+            public string Label24_20 { get; set; }
+            public string Label24_21 { get; set; }
+            public string Label24_22 { get; set; }
+            public string Label24_23 { get; set; }
+            public string Label24_24 { get; set; }
+            public string Label10_Year { get; set; }
+            public string Label10_Year2 { get; set; }
+            public string Label10_Month { get; set; }
+            public string Label10_Month2 { get; set; }
+            public string Label10_Hour { get; set; }
+            public string Label10_Hour2 { get; set; }
         }
 
         #endregion
+
+        #region Event Handle
 
         public ActionResult Index(EightText model)
         {
@@ -373,8 +618,11 @@ namespace EightTextMVC.Controllers
         }
 
         [HttpPost]
-        public ActionResult Run(EightText model)
+        public ActionResult Index(EightText model, int? page = 1)
         {
+            model.Label24 = model.ddlYear + "年的24節氣";
+            Get24Days(ref model);
+
             #region Get Eight Text
 
             int iS = int.Parse(model.ddlYear);
@@ -382,6 +630,26 @@ namespace EightTextMVC.Controllers
             int num = int.Parse(model.ddlYear) % 12;
             model.LabelE1 = GetYearT(tStr);
             model.LabelE2 = GetYearD(num.ToString());
+            model.LabelE4 = GetMonthD(model);
+            model.LabelE3 = GetMonthT(model.LabelE1, model.LabelE4);
+
+            if (model.LabelE4 == "丑" || (model.ddlMonth == "1" && model.LabelE4 == "子"))
+            {
+                int iS2 = iS - 1;
+                tStr = iS2.ToString().Substring(iS2.ToString().Length - 1, 1);
+                num = iS2 % 12;
+
+                model.LabelE1 = GetYearT(tStr);
+                model.LabelE2 = GetYearD(num.ToString());
+                model.LabelE3 = GetMonthT(model.LabelE1, model.LabelE4);
+            }
+
+            string tDayStr = string.Empty, dDayStr = string.Empty;
+            GetDay(iS.ToString(), model.ddlMonth, model.ddlDay, ref tDayStr, ref dDayStr);
+            model.LabelE5 = tDayStr;
+            model.LabelE6 = dDayStr;
+            model.LabelE8 = GetTimeD(iS.ToString(), model.ddlMonth, model.ddlDay, model.ddlHour, model.ddlMinute);
+            model.LabelE7 = GetTimeT(model.LabelE5, model.LabelE8);
 
             #endregion
 
@@ -403,15 +671,34 @@ namespace EightTextMVC.Controllers
                     isBack = true;
             }
 
+            GetTex(model, iMonthT, iMonthD, isBack);
+            GetN(ref model, isBack);
+
             #endregion
 
-            return RedirectToAction("Index", model);
+            #region Get Ten God
+
+            string tenYear = GetTenGod(model.LabelE5, model.LabelE1);
+            string tenMonth = GetTenGod(model.LabelE5, model.LabelE3);
+            string tentHour = GetTenGod(model.LabelE5, model.LabelE7);
+            model.Label10_Year = tenYear.Substring(0, 1);
+            model.Label10_Year2 = tenYear.Substring(1, 1);
+            model.Label10_Month = tenMonth.Substring(0, 1);
+            model.Label10_Month2 = tenMonth.Substring(1, 1);
+            model.Label10_Hour = tentHour.Substring(0, 1);
+            model.Label10_Hour2 = tentHour.Substring(1, 1);
+
+            #endregion
+
+            return Index(model);
         }
 
         public ActionResult GetDayListItem(string year = null, string month = null)
         {
             return Json(GetDaySelectListItem(year, month), JsonRequestBehavior.AllowGet);
         }
+
+        #endregion
 
         #region Private function
 
@@ -691,84 +978,84 @@ namespace EightTextMVC.Controllers
             return result;
         }
 
-        //private string GetMonthD(string year, string month, string day, string hour, string minute)
-        //{
-        //    string result = string.Empty;
-        //    string hmStr = " 00:00";
-        //    //1 月份
-        //    int iYear = int.Parse(year);
-        //    string dayStr = string.Empty, day2Str = string.Empty, dayStr2 = string.Empty, day2Str2 = string.Empty, color24Str = string.Empty;
-        //    Get24TB(iYear - 1, 12, ref dayStr, ref day2Str);
-        //    Get24TB(iYear + 1, 1, ref dayStr2, ref day2Str2);
+        private string GetMonthD(EightText model)
+        {
+            string result = string.Empty;
+            string hmStr = " 00:00";
+            //1 月份
+            int iYear = int.Parse(model.ddlYear);
+            string dayStr = string.Empty, day2Str = string.Empty, dayStr2 = string.Empty, day2Str2 = string.Empty, color24Str = string.Empty;
+            Get24TB(iYear - 1, 12, ref dayStr, ref day2Str);
+            Get24TB(iYear + 1, 1, ref dayStr2, ref day2Str2);
 
-        //    DateTime cDate = Convert.ToDateTime(year + "/" + month + "/" + day + " " + hour + ":" + minute);
+            DateTime cDate = Convert.ToDateTime(model.ddlYear + "/" + model.ddlMonth + "/" + model.ddlDay + " " + model.ddlHour + ":" + model.ddlMinute);
 
-        //    if (Convert.ToDateTime(year + "/" + Label24_3.Text + hmStr) <= cDate && cDate < Convert.ToDateTime(year + "/" + Label24_5.Text + hmStr))
-        //    {
-        //        result = "寅";
-        //        color24Str = "'10,23,35,47,60'";
-        //    }
-        //    else if (Convert.ToDateTime(year + "/" + Label24_5.Text + hmStr) <= cDate && cDate < Convert.ToDateTime(year + "/" + Label24_7.Text + hmStr))
-        //    {
-        //        result = "卯";
-        //        color24Str = "'9,22,34,46,59'";
-        //    }
-        //    else if (Convert.ToDateTime(year + "/" + Label24_7.Text + hmStr) <= cDate && cDate < Convert.ToDateTime(year + "/" + Label24_9.Text + hmStr))
-        //    {
-        //        result = "辰";
-        //        color24Str = "'8,21,33,45,58'";
-        //    }
-        //    else if (Convert.ToDateTime(year + "/" + Label24_9.Text + hmStr) <= cDate && cDate < Convert.ToDateTime(year + "/" + Label24_11.Text + hmStr))
-        //    {
-        //        result = "巳";
-        //        color24Str = "'7,20,32,44,57'";
-        //    }
-        //    else if (Convert.ToDateTime(year + "/" + Label24_11.Text + hmStr) <= cDate && cDate < Convert.ToDateTime(year + "/" + Label24_13.Text + hmStr))
-        //    {
-        //        result = "午";
-        //        color24Str = "'6,19,31,43,56'";
-        //    }
-        //    else if (Convert.ToDateTime(year + "/" + Label24_13.Text + hmStr) <= cDate && cDate < Convert.ToDateTime(year + "/" + Label24_15.Text + hmStr))
-        //    {
-        //        result = "未";
-        //        color24Str = "'5,18,30,42,55'";
-        //    }
-        //    else if (Convert.ToDateTime(year + "/" + Label24_15.Text + hmStr) <= cDate && cDate < Convert.ToDateTime(year + "/" + Label24_17.Text + hmStr))
-        //    {
-        //        result = "申";
-        //        color24Str = "'4,17,29,41,54'";
-        //    }
-        //    else if (Convert.ToDateTime(year + "/" + Label24_17.Text + hmStr) <= cDate && cDate < Convert.ToDateTime(year + "/" + Label24_19.Text + hmStr))
-        //    {
-        //        result = "酉";
-        //        color24Str = "'3,16,28,40,53'";
-        //    }
-        //    else if (Convert.ToDateTime(year + "/" + Label24_19.Text + hmStr) <= cDate && cDate < Convert.ToDateTime(year + "/" + Label24_21.Text + hmStr))
-        //    {
-        //        result = "戌";
-        //        color24Str = "'2,15,27,39,52'";
-        //    }
-        //    else if (Convert.ToDateTime(year + "/" + Label24_21.Text + hmStr) <= cDate && cDate < Convert.ToDateTime(year + "/" + Label24_23.Text + hmStr))
-        //    {
-        //        result = "亥";
-        //        color24Str = "'1,14,26,38,51'";
-        //    }
-        //    else if (Convert.ToDateTime((iYear - 1).ToString() + "/" + dayStr + hmStr) <= cDate && cDate < Convert.ToDateTime(year + "/" + Label24_1.Text + hmStr) ||
-        //        Convert.ToDateTime(year + "/" + Label24_23.Text + hmStr) <= cDate && cDate < Convert.ToDateTime((iYear + 1).ToString() + "/" + dayStr2 + hmStr))
-        //    {
-        //        result = "子";
-        //        color24Str = "'0,13,25,37,50'";
-        //    }
-        //    else if (Convert.ToDateTime(year + "/" + Label24_1.Text + hmStr) <= cDate && cDate < Convert.ToDateTime(year + "/" + Label24_3.Text + hmStr))
-        //    {
-        //        result = "丑";
-        //        color24Str = "'11,24,36,48,61'";
-        //    }
+            if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_3 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_5 + hmStr))
+            {
+                result = "寅";
+                color24Str = "'10,22,34,46,58'";
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_5 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_7 + hmStr))
+            {
+                result = "卯";
+                color24Str = "'9,21,33,45,57'";
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_7 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_9 + hmStr))
+            {
+                result = "辰";
+                color24Str = "'8,20,32,44,56'";
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_9 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_11 + hmStr))
+            {
+                result = "巳";
+                color24Str = "'7,19,31,43,55'";
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_11 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_13 + hmStr))
+            {
+                result = "午";
+                color24Str = "'6,18,30,42,54'";
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_13 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_15 + hmStr))
+            {
+                result = "未";
+                color24Str = "'5,17,29,41,53'";
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_15 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_17 + hmStr))
+            {
+                result = "申";
+                color24Str = "'4,16,28,40,52'";
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_17 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_19 + hmStr))
+            {
+                result = "酉";
+                color24Str = "'3,15,27,39,51'";
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_19 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_21 + hmStr))
+            {
+                result = "戌";
+                color24Str = "'2,14,26,38,50'";
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_21 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_23 + hmStr))
+            {
+                result = "亥";
+                color24Str = "'1,13,25,37,49'";
+            }
+            else if (Convert.ToDateTime((iYear - 1).ToString() + "/" + dayStr + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_1 + hmStr) ||
+                Convert.ToDateTime(model.ddlYear + "/" + model.Label24_23 + hmStr) <= cDate && cDate < Convert.ToDateTime((iYear + 1).ToString() + "/" + dayStr2 + hmStr))
+            {
+                result = "子";
+                color24Str = "'0,12,24,36,48'";
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_1 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_3 + hmStr))
+            {
+                result = "丑";
+                color24Str = "'11,23,35,47,59'";
+            }
 
-        //    ScriptManager.RegisterStartupScript(this.Page, this.Page.GetType(), "Run24Color", string.Format("Run24Color({0});", color24Str), true);
+            ViewBag.message = string.Format(@"<script type='text/javascript' language='javascript'>Run24Color({0});</script>", color24Str);
 
-        //    return result;
-        //}
+            return result;
+        }
 
         private void GetDay(string year, string month, string day, ref string tStr, ref string dStr)
         {
@@ -1095,9 +1382,274 @@ namespace EightTextMVC.Controllers
             return (num % 2 == 1);
         }
 
+        private void GetTex(EightText model, int i1, int i2, bool isBack)
+        {
+            for (int lblCount = 1; lblCount <= 16; lblCount++)
+            {
+                if (!isBack)
+                {
+                    if (CheckOddNumber(lblCount))
+                    {
+                        if (i1 < 10)
+                            i1++;
+                        else
+                            i1 = 1;
+                    }
+                    else
+                    {
+                        if (i2 < 12)
+                            i2++;
+                        else
+                            i2 = 1;
+                    }
+                }
+                else
+                {
+                    if (CheckOddNumber(lblCount))
+                    {
+                        if (i1 > 1)
+                            i1--;
+                        else
+                            i1 = 10;
+                    }
+                    else
+                    {
+                        if (i2 > 1)
+                            i2--;
+                        else
+                            i2 = 12;
+                    }
+                }
+
+                if (lblCount == 1)
+                    model.LabelB1 = GetT(i1.ToString());
+                else if (lblCount == 2)
+                    model.LabelB2 = GetD(i2.ToString());
+                else if (lblCount == 3)
+                    model.LabelB3 = GetT(i1.ToString());
+                else if (lblCount == 4)
+                    model.LabelB4 = GetD(i2.ToString());
+                else if (lblCount == 5)
+                    model.LabelB5 = GetT(i1.ToString());
+                else if (lblCount == 6)
+                    model.LabelB6 = GetD(i2.ToString());
+                else if (lblCount == 7)
+                    model.LabelB7 = GetT(i1.ToString());
+                else if (lblCount == 8)
+                    model.LabelB8 = GetD(i2.ToString());
+                else if (lblCount == 9)
+                    model.LabelB9 = GetT(i1.ToString());
+                else if (lblCount == 10)
+                    model.LabelB10 = GetD(i2.ToString());
+                else if (lblCount == 11)
+                    model.LabelB11 = GetT(i1.ToString());
+                else if (lblCount == 12)
+                    model.LabelB12 = GetD(i2.ToString());
+                else if (lblCount == 13)
+                    model.LabelB13 = GetT(i1.ToString());
+                else if (lblCount == 14)
+                    model.LabelB14 = GetD(i2.ToString());
+                else if (lblCount == 15)
+                    model.LabelB15 = GetT(i1.ToString());
+                else if (lblCount == 16)
+                    model.LabelB16 = GetD(i2.ToString());
+            }
+        }
+
+        private void GetN(ref EightText model, bool isBack)
+        {
+            string hmStr = " 00:00";
+            //1 月份
+            int iYear = int.Parse(model.ddlYear);
+            string dayStr = string.Empty, day2Str = string.Empty, dayStr2 = string.Empty, day2Str2 = string.Empty;
+            Get24TB(iYear - 1, 12, ref dayStr, ref day2Str);
+            Get24TB(iYear + 1, 1, ref dayStr2, ref day2Str2);
+
+            DateTime dt1 = new DateTime(), dt2 = new DateTime();
+            DateTime cDate = Convert.ToDateTime(model.ddlYear + "/" + model.ddlMonth + "/" + model.ddlDay);
+
+            if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_3 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_5 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_3 + hmStr), Convert.ToDateTime(model.ddlYear + "/" + model.Label24_5 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_5 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_7 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_5 + hmStr), Convert.ToDateTime(model.ddlYear + "/" + model.Label24_7 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_7 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_9 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_7 + hmStr), Convert.ToDateTime(model.ddlYear + "/" + model.Label24_9 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_9 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_11 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_9 + hmStr), Convert.ToDateTime(model.ddlYear + "/" + model.Label24_11 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_11 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_13 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_11 + hmStr), Convert.ToDateTime(model.ddlYear + "/" + model.Label24_13 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_13 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_15 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_13 + hmStr), Convert.ToDateTime(model.ddlYear + "/" + model.Label24_15 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_15 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_17 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_15 + hmStr), Convert.ToDateTime(model.ddlYear + "/" + model.Label24_17 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_17 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_19 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_17 + hmStr), Convert.ToDateTime(model.ddlYear + "/" + model.Label24_19 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_19 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_21 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_19 + hmStr), Convert.ToDateTime(model.ddlYear + "/" + model.Label24_21 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_21 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_23 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_21 + hmStr), Convert.ToDateTime(model.ddlYear + "/" + model.Label24_23 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+            else if (Convert.ToDateTime((iYear - 1).ToString() + "/" + dayStr + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_1 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_23 + hmStr).AddYears(-1), Convert.ToDateTime(model.ddlYear + "/" + model.Label24_1 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_23 + hmStr) <= cDate && cDate < Convert.ToDateTime((iYear + 1).ToString() + "/" + dayStr2 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_23 + hmStr), Convert.ToDateTime((iYear + 1).ToString() + "/" + dayStr2 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_1 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_3 + hmStr))
+            {
+                GetDT12(Convert.ToDateTime(model.ddlYear + "/" + model.Label24_1 + hmStr), Convert.ToDateTime(model.ddlYear + "/" + model.Label24_3 + hmStr), cDate, isBack, ref dt1, ref dt2);
+            }
+
+            TimeSpan ts = dt2 - dt1;
+            int iN = Convert.ToInt32(Math.Floor((Math.Floor(ts.TotalDays) / 3))) + 1;
+            GetNText(iN, ref model);
+        }
+
+        private void GetDT12(DateTime startDt, DateTime endDt, DateTime cDate, bool IsBack, ref DateTime dt1, ref DateTime dt2)
+        {
+            if (IsBack)
+            {
+                dt2 = cDate;
+                dt1 = startDt;
+            }
+            else
+            {
+                dt2 = endDt;
+                dt1 = cDate;
+            }
+        }
+
+        private void GetNText(int iN, ref EightText model)
+        {
+            int lblCount = iN;
+
+            for (int i = 1; i <= 8; i++)
+            {
+                string result = lblCount.ToString() + "歲";
+
+                if (i == 1)
+                    model.LabelN1 = result;
+                else if (i == 2)
+                    model.LabelN2 = result;
+                else if (i == 3)
+                    model.LabelN3 = result;
+                else if (i == 4)
+                    model.LabelN4 = result;
+                else if (i == 5)
+                    model.LabelN5 = result;
+                else if (i == 6)
+                    model.LabelN6 = result;
+                else if (i == 7)
+                    model.LabelN7 = result;
+                else if (i == 8)
+                    model.LabelN8 = result;
+
+                lblCount = lblCount + 10;
+            }
+        }
+
         #endregion
 
         #region Get 24 Days
+
+        private void Get24Days(ref EightText model)
+        {
+            int iYear = Convert.ToInt32(model.ddlYear);
+            int iMonth, iDay, iDay2;
+            byte Flag;
+
+            for (int i = 1; i <= 12; i++)
+            {
+                iMonth = i;
+                Flag = gLunarHoliDay[(iYear - START_YEAR) * 12 + iMonth - 1];
+
+                for (int lblCount = 1; lblCount <= 24; lblCount++)
+                {
+                    string day = string.Empty;
+                    if (lblCount == (((i - 1) * 2) + 1))
+                    {
+                        iDay = 15 - ((Flag >> 4) & 0x0f);
+                        day = iMonth.ToString() + "/" + iDay;
+
+                        if (lblCount == 1)
+                            model.Label24_1 = day;
+                        else if (lblCount == 3)
+                            model.Label24_3 = day;
+                        else if (lblCount == 5)
+                            model.Label24_5 = day;
+                        else if (lblCount == 7)
+                            model.Label24_7 = day;
+                        else if (lblCount == 9)
+                            model.Label24_9 = day;
+                        else if (lblCount == 11)
+                            model.Label24_11 = day;
+                        else if (lblCount == 13)
+                            model.Label24_13 = day;
+                        else if (lblCount == 15)
+                            model.Label24_15 = day;
+                        else if (lblCount == 17)
+                            model.Label24_17 = day;
+                        else if (lblCount == 19)
+                            model.Label24_19 = day;
+                        else if (lblCount == 21)
+                            model.Label24_21 = day;
+                        else if (lblCount == 23)
+                            model.Label24_23 = day;
+                    }
+                    else if (lblCount == (((i - 1) * 2) + 2))
+                    {
+                        iDay2 = (Flag & 0x0f) + 15;
+                        day = iMonth.ToString() + "/" + iDay2;
+
+                        if (lblCount == 2)
+                            model.Label24_2 = day;
+                        else if (lblCount == 4)
+                            model.Label24_4 = day;
+                        else if (lblCount == 6)
+                            model.Label24_6 = day;
+                        else if (lblCount == 8)
+                            model.Label24_8 = day;
+                        else if (lblCount == 10)
+                            model.Label24_10 = day;
+                        else if (lblCount == 12)
+                            model.Label24_12 = day;
+                        else if (lblCount == 14)
+                            model.Label24_14 = day;
+                        else if (lblCount == 16)
+                            model.Label24_16 = day;
+                        else if (lblCount == 18)
+                            model.Label24_18 = day;
+                        else if (lblCount == 20)
+                            model.Label24_20 = day;
+                        else if (lblCount == 22)
+                            model.Label24_22 = day;
+                        else if (lblCount == 24)
+                            model.Label24_24 = day;
+                    }
+                }
+            }
+        }
 
         private void Get24TB(int iYear, int iMonth, ref string day, ref string day2)
         {
@@ -1109,6 +1661,431 @@ namespace EightTextMVC.Controllers
 
             iDay2 = (Flag & 0x0f) + 15;
             day2 = iMonth.ToString() + "/" + iDay2;
+        }
+
+        #endregion
+
+        #region Get Ten God
+
+        private string GetTenGod(string mainStr, string otherStr)
+        {
+            string result = string.Empty;
+
+            #region Ten God
+
+            #region 甲
+
+            if (mainStr == "甲")
+            {
+                switch(otherStr)
+                {
+                    case "甲":
+                        result = "比肩";
+                        break;
+                    case "乙":
+                        result = "劫財";
+                        break;
+                    case "丙":
+                        result = "食神";
+                        break;
+                    case "丁":
+                        result = "傷官";
+                        break;
+                    case "戊":
+                        result = "偏財";
+                        break;
+                    case "己":
+                        result = "正財";
+                        break;
+                    case "庚":
+                        result = "七殺";
+                        break;
+                    case "辛":
+                        result = "正官";
+                        break;
+                    case "壬":
+                        result = "偏印";
+                        break;
+                    case "癸":
+                        result = "正印";
+                        break;
+                }
+            }
+
+            #endregion
+
+            #region 乙
+
+            if (mainStr == "乙")
+            {
+                switch (otherStr)
+                {
+                    case "甲":
+                        result = "劫財";
+                        break;
+                    case "乙":
+                        result = "比肩";
+                        break;
+                    case "丙":
+                        result = "傷官";
+                        break;
+                    case "丁":
+                        result = "食神";
+                        break;
+                    case "戊":
+                        result = "正財";
+                        break;
+                    case "己":
+                        result = "偏財";
+                        break;
+                    case "庚":
+                        result = "正官";
+                        break;
+                    case "辛":
+                        result = "七殺";
+                        break;
+                    case "壬":
+                        result = "正印";
+                        break;
+                    case "癸":
+                        result = "偏印";
+                        break;
+                }
+            }
+
+            #endregion
+
+            #region 丙
+
+            if (mainStr == "丙")
+            {
+                switch (otherStr)
+                {
+                    case "甲":
+                        result = "偏印";
+                        break;
+                    case "乙":
+                        result = "正印";
+                        break;
+                    case "丙":
+                        result = "比肩";
+                        break;
+                    case "丁":
+                        result = "劫財";
+                        break;
+                    case "戊":
+                        result = "食神";
+                        break;
+                    case "己":
+                        result = "傷官";
+                        break;
+                    case "庚":
+                        result = "偏財";
+                        break;
+                    case "辛":
+                        result = "正財";
+                        break;
+                    case "壬":
+                        result = "七殺";
+                        break;
+                    case "癸":
+                        result = "正官";
+                        break;
+                }
+            }
+
+            #endregion
+
+            #region 丁
+
+            if (mainStr == "丁")
+            {
+                switch (otherStr)
+                {
+                    case "甲":
+                        result = "正印";
+                        break;
+                    case "乙":
+                        result = "偏印";
+                        break;
+                    case "丙":
+                        result = "劫財";
+                        break;
+                    case "丁":
+                        result = "比肩";
+                        break;
+                    case "戊":
+                        result = "傷官";
+                        break;
+                    case "己":
+                        result = "食神";
+                        break;
+                    case "庚":
+                        result = "正財";
+                        break;
+                    case "辛":
+                        result = "偏財";
+                        break;
+                    case "壬":
+                        result = "正官";
+                        break;
+                    case "癸":
+                        result = "偏印";
+                        break;
+                }
+            }
+
+            #endregion
+
+            #region 戊
+
+            if (mainStr == "戊")
+            {
+                switch (otherStr)
+                {
+                    case "甲":
+                        result = "七殺";
+                        break;
+                    case "乙":
+                        result = "正官";
+                        break;
+                    case "丙":
+                        result = "偏印";
+                        break;
+                    case "丁":
+                        result = "正印";
+                        break;
+                    case "戊":
+                        result = "比肩";
+                        break;
+                    case "己":
+                        result = "劫財";
+                        break;
+                    case "庚":
+                        result = "食神";
+                        break;
+                    case "辛":
+                        result = "傷官";
+                        break;
+                    case "壬":
+                        result = "偏財";
+                        break;
+                    case "癸":
+                        result = "正財";
+                        break;
+                }
+            }
+
+            #endregion
+
+            #region 己
+
+            if (mainStr == "己")
+            {
+                switch (otherStr)
+                {
+                    case "甲":
+                        result = "正官";
+                        break;
+                    case "乙":
+                        result = "七殺";
+                        break;
+                    case "丙":
+                        result = "正印";
+                        break;
+                    case "丁":
+                        result = "偏印";
+                        break;
+                    case "戊":
+                        result = "劫財";
+                        break;
+                    case "己":
+                        result = "比肩";
+                        break;
+                    case "庚":
+                        result = "傷官";
+                        break;
+                    case "辛":
+                        result = "食神";
+                        break;
+                    case "壬":
+                        result = "正財";
+                        break;
+                    case "癸":
+                        result = "偏財";
+                        break;
+                }
+            }
+
+            #endregion
+
+            #region 庚
+
+            if (mainStr == "庚")
+            {
+                switch (otherStr)
+                {
+                    case "甲":
+                        result = "偏財";
+                        break;
+                    case "乙":
+                        result = "正財";
+                        break;
+                    case "丙":
+                        result = "七殺";
+                        break;
+                    case "丁":
+                        result = "正官";
+                        break;
+                    case "戊":
+                        result = "偏印";
+                        break;
+                    case "己":
+                        result = "正印";
+                        break;
+                    case "庚":
+                        result = "比肩";
+                        break;
+                    case "辛":
+                        result = "劫財";
+                        break;
+                    case "壬":
+                        result = "食神";
+                        break;
+                    case "癸":
+                        result = "傷官";
+                        break;
+                }
+            }
+
+            #endregion
+
+            #region 辛
+
+            if (mainStr == "辛")
+            {
+                switch (otherStr)
+                {
+                    case "甲":
+                        result = "正財";
+                        break;
+                    case "乙":
+                        result = "偏財";
+                        break;
+                    case "丙":
+                        result = "正官";
+                        break;
+                    case "丁":
+                        result = "七殺";
+                        break;
+                    case "戊":
+                        result = "正印";
+                        break;
+                    case "己":
+                        result = "偏印";
+                        break;
+                    case "庚":
+                        result = "劫財";
+                        break;
+                    case "辛":
+                        result = "比肩";
+                        break;
+                    case "壬":
+                        result = "傷官";
+                        break;
+                    case "癸":
+                        result = "食神";
+                        break;
+                }
+            }
+
+            #endregion
+
+            #region 壬
+
+            if (mainStr == "壬")
+            {
+                switch (otherStr)
+                {
+                    case "甲":
+                        result = "食神";
+                        break;
+                    case "乙":
+                        result = "傷官";
+                        break;
+                    case "丙":
+                        result = "偏財";
+                        break;
+                    case "丁":
+                        result = "正財";
+                        break;
+                    case "戊":
+                        result = "七殺";
+                        break;
+                    case "己":
+                        result = "正官";
+                        break;
+                    case "庚":
+                        result = "偏印";
+                        break;
+                    case "辛":
+                        result = "正印";
+                        break;
+                    case "壬":
+                        result = "比肩";
+                        break;
+                    case "癸":
+                        result = "劫財";
+                        break;
+                }
+            }
+
+            #endregion
+
+            #region 癸
+
+            if (mainStr == "癸")
+            {
+                switch (otherStr)
+                {
+                    case "甲":
+                        result = "傷官";
+                        break;
+                    case "乙":
+                        result = "食神";
+                        break;
+                    case "丙":
+                        result = "正財";
+                        break;
+                    case "丁":
+                        result = "偏財";
+                        break;
+                    case "戊":
+                        result = "正官";
+                        break;
+                    case "己":
+                        result = "七殺";
+                        break;
+                    case "庚":
+                        result = "正印";
+                        break;
+                    case "辛":
+                        result = "偏印";
+                        break;
+                    case "壬":
+                        result = "劫財";
+                        break;
+                    case "癸":
+                        result = "比肩";
+                        break;
+                }
+            }
+
+            #endregion
+
+            #endregion
+
+            return result;
         }
 
         #endregion
