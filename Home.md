@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Index";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_Layout3.cshtml";
 }
 
 <script type="text/javascript">
@@ -19,6 +19,11 @@
                 dataType: 'json',
                 success: SetValue
             });
+        });
+
+        $('#ResetBtn').click(function () {
+            $('#divPanel1').show();
+            $('#divPanel2, #divPanel3').hide();
         });
     });
 
@@ -41,179 +46,189 @@
     }
 </script>
 
-<h2>八字</h2>
-
-@using (Html.BeginForm("Index", "EightText", new { }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+@using (Html.BeginForm("Index", "EightText", new { }, FormMethod.Post, new { @id="formPost", @class = "form-horizontal", role = "form" }))
 { 
-    <div>
-        <div class="form-group">
-            <label for="inputEmail3" class="col-sm-2 control-label">性別</label>
-            <div class="col-sm-10">
-                @Html.DropDownList("ddlSex", ViewBag.ddlSex != null ? (ViewBag.ddlSex as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
+    <div class="container-fluid">
+        <!-- Page Heading -->
+        <div class="row" style="margin-top: 55px;">
+            <div class="col-lg-12">
+                <h2 class="page-header" style="margin: 0; margin-bottom: 10px;">八字 </h2>
             </div>
         </div>
-        <div class="form-group">
-            <label for="inputPassword3" class="col-sm-2 control-label">出生年</label>
-            <div class="col-sm-10">
-                @Html.DropDownList("ddlYear", ViewBag.ddlYear != null ? (ViewBag.ddlYear as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-sm-2 control-label">出生月</label>
-            <div class="col-sm-10">
-                @Html.DropDownList("ddlMonth", ViewBag.ddlMonth != null ? (ViewBag.ddlMonth as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-sm-2 control-label">出生日</label>
-            <div class="col-sm-10">
-                @Html.DropDownList("ddlDay", ViewBag.ddlDay != null ? (ViewBag.ddlDay as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-sm-2 control-label">出生時間</label>
-            <div class="col-sm-10 row">
-                <div class="col-sm-2">
-                    @Html.DropDownList("ddlHour", ViewBag.ddlHour != null ? (ViewBag.ddlHour as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "col-sm-1 form-control" })
-                </div>
-                <div class="col-sm-1" style="text-align: center; margin: 5px 0 5px 0;">:</div>
-                <div class="col-sm-2">
-                    @Html.DropDownList("ddlMinute", ViewBag.ddlMinute != null ? (ViewBag.ddlMinute as List<SelectListItem>) : new List<SelectListItem>(), new { @class = " col-sm-1 form-control" })
+
+        <div id="divPanel1">
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-2 control-label">性別</label>
+                <div class="col-sm-10">
+                    @Html.DropDownList("ddlSex", ViewBag.ddlSex != null ? (ViewBag.ddlSex as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
                 </div>
             </div>
-        </div>
-        <div class="form-group">
-            <div class="col-sm-offset-2 col-sm-10">
-                <button type="submit" class="btn btn-default" onclick="showProgressBar();">送出</button>
+            <div class="form-group">
+                <label for="inputPassword3" class="col-sm-2 control-label">出生年</label>
+                <div class="col-sm-10">
+                    @Html.DropDownList("ddlYear", ViewBag.ddlYear != null ? (ViewBag.ddlYear as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">出生月</label>
+                <div class="col-sm-10">
+                    @Html.DropDownList("ddlMonth", ViewBag.ddlMonth != null ? (ViewBag.ddlMonth as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">出生日</label>
+                <div class="col-sm-10">
+                    @Html.DropDownList("ddlDay", ViewBag.ddlDay != null ? (ViewBag.ddlDay as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">出生時間</label>
+                <div class="col-sm-10 row">
+                    <div class="col-sm-2">
+                        @Html.DropDownList("ddlHour", ViewBag.ddlHour != null ? (ViewBag.ddlHour as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "col-sm-1 form-control" })
+                    </div>
+                    <div class="col-sm-1" style="text-align: center; margin: 5px 0 5px 0;">:</div>
+                    <div class="col-sm-2">
+                        @Html.DropDownList("ddlMinute", ViewBag.ddlMinute != null ? (ViewBag.ddlMinute as List<SelectListItem>) : new List<SelectListItem>(), new { @class = " col-sm-1 form-control" })
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                    <button type="submit" class="btn btn-default" id="submitBtn" onclick="showProgressBar();">送出</button>
+                </div>
             </div>
         </div>
+        
+        <div id="divPanel2" style="display:none;">
+            @Html.Label("CustData", Model.CustData ?? string.Empty, new { @class = "control-label" })
+            <input type="button" id="ResetBtn" value="重新輸入資料" />
+            <h3>四柱八字</h3>
+            <div>
+                <table class="table" border="1" style="border-color: black;">
+                    <tr>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("Label10_Hour", Model.Label10_Hour ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("Label10_Hour2", Model.Label10_Hour2 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("Label10_Day", "日", new { @class = "control-label" })
+                            <br />
+                            @Html.Label("Label10_Day", "主", new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("Label10_Month", Model.Label10_Month ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("Label10_Month2", Model.Label10_Month2 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("Label10_Year", Model.Label10_Year ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("Label10_Year2", Model.Label10_Year2 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelE7", Model.LabelE7 ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("LabelE8", Model.LabelE8 ?? string.Empty, new { @class = "control-label", @style = "padding-top:20px;" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelE5", Model.LabelE5 ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("LabelE6", Model.LabelE6 ?? string.Empty, new { @class = "control-label", @style = "padding-top:20px;" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelE3", Model.LabelE3 ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("LabelE4", Model.LabelE4 ?? string.Empty, new { @class = "control-label", @style = "padding-top:20px;" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelE1", Model.LabelE1 ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("LabelE2", Model.LabelE2 ?? string.Empty, new { @class = "control-label", @style = "padding-top:20px;" })
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <h3>大運</h3>
+            <div>
+                <table class="table" border="1" style="border-color: black;">
+                    <tr>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelN8", Model.LabelN8 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelN7", Model.LabelN7 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelN6", Model.LabelN6 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelN5", Model.LabelN5 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelN4", Model.LabelN4 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelN3", Model.LabelN3 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelN2", Model.LabelN2 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelN1", Model.LabelN1 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelB15", Model.LabelB15 ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("LabelB16", Model.LabelB16 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelB13", Model.LabelB13 ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("LabelB14", Model.LabelB14 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelB11", Model.LabelB11 ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("LabelB12", Model.LabelB12 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelB9", Model.LabelB9 ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("LabelB10", Model.LabelB10 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelB7", Model.LabelB7 ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("LabelB8", Model.LabelB8 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelB5", Model.LabelB5 ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("LabelB6", Model.LabelB6 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelB3", Model.LabelB3 ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("LabelB4", Model.LabelB4 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Label("LabelB1", Model.LabelB1 ?? string.Empty, new { @class = "control-label" })
+                            <br />
+                            @Html.Label("LabelB2", Model.LabelB2 ?? string.Empty, new { @class = "control-label" })
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <h3>@Html.Label("Label24", Model.Label24 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })</h3>
+        </div>
     </div>
-    <br /><br />
-    <h3>四柱八字</h3>
-    <div>
-        <table class="table" border="1" style="border-color: black;">
-            <tr>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("Label10_Hour", Model.Label10_Hour ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("Label10_Hour2", Model.Label10_Hour2 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("Label10_Day", "日", new {@class = "control-label"})
-                    <br />
-                    @Html.Label("Label10_Day", "主", new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("Label10_Month", Model.Label10_Month ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("Label10_Month2", Model.Label10_Month2 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("Label10_Year", Model.Label10_Year ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("Label10_Year2", Model.Label10_Year2 ?? string.Empty, new {@class = "control-label"})
-                </td>
-            </tr>
-            <tr>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelE7", Model.LabelE7 ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("LabelE8", Model.LabelE8 ?? string.Empty, new {@class = "control-label", @style = "padding-top:20px;"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelE5", Model.LabelE5 ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("LabelE6", Model.LabelE6 ?? string.Empty, new {@class = "control-label", @style = "padding-top:20px;"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelE3", Model.LabelE3 ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("LabelE4", Model.LabelE4 ?? string.Empty, new {@class = "control-label", @style = "padding-top:20px;"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelE1", Model.LabelE1 ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("LabelE2", Model.LabelE2 ?? string.Empty, new {@class = "control-label", @style = "padding-top:20px;"})
-                </td>
-            </tr>
-        </table>
-    </div>
-    <h3>大運</h3>
-    <div>
-        <table class="table" border="1" style="border-color: black;">
-            <tr>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelN8", Model.LabelN8 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelN7", Model.LabelN7 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelN6", Model.LabelN6 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelN5", Model.LabelN5 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelN4", Model.LabelN4 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelN3", Model.LabelN3 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelN2", Model.LabelN2 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelN1", Model.LabelN1 ?? string.Empty, new {@class = "control-label"})
-                </td>
-            </tr>
-            <tr>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelB15", Model.LabelB15 ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("LabelB16", Model.LabelB16 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelB13", Model.LabelB13 ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("LabelB14", Model.LabelB14 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelB11", Model.LabelB11 ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("LabelB12", Model.LabelB12 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelB9", Model.LabelB9 ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("LabelB10", Model.LabelB10 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelB7", Model.LabelB7 ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("LabelB8", Model.LabelB8 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelB5", Model.LabelB5 ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("LabelB6", Model.LabelB6 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelB3", Model.LabelB3 ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("LabelB4", Model.LabelB4 ?? string.Empty, new {@class = "control-label"})
-                </td>
-                <td style="border-color: black;text-align: center;">
-                    @Html.Label("LabelB1", Model.LabelB1 ?? string.Empty, new {@class = "control-label"})
-                    <br />
-                    @Html.Label("LabelB2", Model.LabelB2 ?? string.Empty, new {@class = "control-label"})
-                </td>
-            </tr>
-        </table>
-    </div>
-    <br />
-    @Html.Label("Label24", Model.Label24 ?? string.Empty, new {@class = "control-label"})
-    <div>
+    <div id="divPanel3" style="display:none;">
         <table class="table" border="1" style="border-color: black;" id="tb24">
             <tr>
                 <td style="border-color: black;text-align: center;padding: 0;">子<br />月</td>
@@ -335,8 +350,10 @@
             </tr>
         </table>
     </div>
+    <br />
 }
 @Html.Raw(ViewBag.message)
+@Html.Raw(ViewBag.message2)
 
 
 
@@ -537,6 +554,7 @@ namespace EightTextMVC.Controllers
             public string ddlDay { get; set; }
             public string ddlHour { get; set; }
             public string ddlMinute { get; set; }
+            public string CustData { get; set; }
             public string LabelE1 { get; set; }
             public string LabelE2 { get; set; }
             public string LabelE3 { get; set; }
@@ -600,6 +618,24 @@ namespace EightTextMVC.Controllers
             public string Label10_Month2 { get; set; }
             public string Label10_Hour { get; set; }
             public string Label10_Hour2 { get; set; }
+            public string LabelGT1 { get; set; }
+            public string LabelGT2 { get; set; }
+            public string LabelGT3 { get; set; }
+            public string LabelGT4 { get; set; }
+            public string LabelGT5 { get; set; }
+            public string LabelGT6 { get; set; }
+            public string LabelGT7 { get; set; }
+            public string LabelGT8 { get; set; }
+            public string LabelGT9 { get; set; }
+            public string LabelGD1 { get; set; }
+            public string LabelGD2 { get; set; }
+            public string LabelGD3 { get; set; }
+            public string LabelGD4 { get; set; }
+            public string LabelGD5 { get; set; }
+            public string LabelGD6 { get; set; }
+            public string LabelGD7 { get; set; }
+            public string LabelGD8 { get; set; }
+            public string LabelGD9 { get; set; }
         }
 
         #endregion
@@ -690,12 +726,67 @@ namespace EightTextMVC.Controllers
 
             #endregion
 
+            model.CustData = "國曆 " + model.ddlYear + "/" + model.ddlMonth + "/" + model.ddlDay + "/" + " " + model.LabelE8 + "時";
+            ViewBag.message2 = @"<script type='text/javascript' language='javascript'>$('#divPanel1').hide();$('#divPanel2, #divPanel3').show();</script>";
+
             return Index(model);
         }
 
         public ActionResult GetDayListItem(string year = null, string month = null)
         {
             return Json(GetDaySelectListItem(year, month), JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult GMDK(EightText model)
+        {
+            this.GetSexList();
+            this.GetYearList();
+            this.GetMonthList();
+            this.GetDayList(null, null);
+            this.GetHourList();
+            this.GetMinuteList();
+            return View(model);
+        }
+
+        [HttpPost]
+        public ActionResult GMDK(EightText model, int? page = 1)
+        {
+            Get24Days(ref model);
+
+            #region Get Eight Text
+
+            int iS = int.Parse(model.ddlYear);
+            string tStr = model.ddlYear.Substring(model.ddlYear.Length - 1, 1);
+            int num = int.Parse(model.ddlYear) % 12;
+            model.LabelE1 = GetYearT(tStr);
+            model.LabelE2 = GetYearD(num.ToString());
+            model.LabelE4 = GetMonthD(model);
+            model.LabelE3 = GetMonthT(model.LabelE1, model.LabelE4);
+
+            if (model.LabelE4 == "丑" || (model.ddlMonth == "1" && model.LabelE4 == "子"))
+            {
+                int iS2 = iS - 1;
+                tStr = iS2.ToString().Substring(iS2.ToString().Length - 1, 1);
+                num = iS2 % 12;
+
+                model.LabelE1 = GetYearT(tStr);
+                model.LabelE2 = GetYearD(num.ToString());
+                model.LabelE3 = GetMonthT(model.LabelE1, model.LabelE4);
+            }
+
+            string tDayStr = string.Empty, dDayStr = string.Empty;
+            GetDay(iS.ToString(), model.ddlMonth, model.ddlDay, ref tDayStr, ref dDayStr);
+            model.LabelE5 = tDayStr;
+            model.LabelE6 = dDayStr;
+            model.LabelE8 = GetTimeD(iS.ToString(), model.ddlMonth, model.ddlDay, model.ddlHour, model.ddlMinute);
+            model.LabelE7 = GetTimeT(model.LabelE5, model.LabelE8);
+
+            #endregion
+
+            model.CustData = "國曆 " + model.ddlYear + "/" + model.ddlMonth + "/" + model.ddlDay + "/" + " " + model.LabelE8 + "時";
+            ViewBag.message2 = @"<script type='text/javascript' language='javascript'>$('#divPanel1').hide();$('#divPanel2').show();</script>";
+
+            return Index(model);
         }
 
         #endregion
@@ -742,8 +833,12 @@ namespace EightTextMVC.Controllers
 
             for (int i = 1; i <= 12; i++)
             {
+                string iStr = i.ToString();
+                if (iStr.Length == 1)
+                    iStr = "0" + iStr;
+
                 SelectListItem li = new SelectListItem();
-                li.Text = li.Value = i.ToString();
+                li.Text = li.Value = iStr.ToString();
                 liList.Add(li);
             }
             ViewBag.ddlMonth = liList;
