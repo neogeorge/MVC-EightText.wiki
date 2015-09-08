@@ -1,3 +1,5 @@
+http://blog.miniasp.com/post/2007/11/12/Using-C-calculate-Chinese-Lunar-Calendar.aspx
+
 ----------------------------Layout-----------------------------------
 <!DOCTYPE html>
 <html lang="zh">
