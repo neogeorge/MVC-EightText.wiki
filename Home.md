@@ -1,3 +1,245 @@
+----------------------------Layout-----------------------------------
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>測試網</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="~/Content/bootstrap.css" rel="stylesheet"type="text/css">
+
+    <!-- Custom CSS -->
+    <link href="~/Content/sb-admin.css" rel="stylesheet"type="text/css">
+
+    <!-- Morris Charts CSS -->
+    <link href="~/Content/plugins/morris.css" rel="stylesheet"type="text/css">
+
+    <!-- Custom Fonts -->
+    <link href="~/Content/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    @Scripts.Render("~/bundles/jquery")
+    
+    <script type="text/javascript">
+        function showProgressBar() {
+            showProgress();
+            showMaskFrame();
+        }
+
+        function showProgress() {
+            var pWidth = $(document).width();
+            var pHeight = $(window).height();
+            var progress = $('#divProgress');
+            progress.css({ 'z-index': 999999, 'top': (pHeight / 2) - (progress.height() / 2), 'left': (pWidth / 2) - (progress.width() / 2) });
+            progress.show();
+        }
+
+        function showMaskFrame() {
+            var mWidth = $(window).width();
+            var mHeight = $(document).height();
+            var maskFrame = $('#divMaskFrame');
+            maskFrame.css({ 'z-index': 999999, 'opacity': 0.7, 'width': mWidth, 'height': mHeight });
+            maskFrame.show();
+        }
+    </script>
+
+</head>
+<body style="margin-top:0;">
+
+    <div id="wrapper">
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="@Url.Action("Index", "EightText")">測試網</a>
+            </div>
+            <!-- Top Menu Items -->
+            @*<ul class="nav navbar-right top-nav" style="display:none;">
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-envelope"></i> <b class="caret"></b></a>
+                    <ul class="dropdown-menu message-dropdown">
+                        <li class="message-preview">
+                            <a href="#">
+                                <div class="media">
+                                    <span class="pull-left">
+                                        <img class="media-object" src="http://placehold.it/50x50" alt="">
+                                    </span>
+                                    <div class="media-body">
+                                        <h5 class="media-heading"><strong>John Smith</strong>
+                                        </h5>
+                                        <p class="small text-muted"><i class="fa fa-clock-o"></i> Yesterday at 4:32 PM</p>
+                                        <p>Lorem ipsum dolor sit amet, consectetur...</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="message-preview">
+                            <a href="#">
+                                <div class="media">
+                                    <span class="pull-left">
+                                        <img class="media-object" src="http://placehold.it/50x50" alt="">
+                                    </span>
+                                    <div class="media-body">
+                                        <h5 class="media-heading"><strong>John Smith</strong>
+                                        </h5>
+                                        <p class="small text-muted"><i class="fa fa-clock-o"></i> Yesterday at 4:32 PM</p>
+                                        <p>Lorem ipsum dolor sit amet, consectetur...</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="message-preview">
+                            <a href="#">
+                                <div class="media">
+                                    <span class="pull-left">
+                                        <img class="media-object" src="http://placehold.it/50x50" alt="">
+                                    </span>
+                                    <div class="media-body">
+                                        <h5 class="media-heading"><strong>John Smith</strong>
+                                        </h5>
+                                        <p class="small text-muted"><i class="fa fa-clock-o"></i> Yesterday at 4:32 PM</p>
+                                        <p>Lorem ipsum dolor sit amet, consectetur...</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="message-footer">
+                            <a href="#">Read All New Messages</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-bell"></i> <b class="caret"></b></a>
+                    <ul class="dropdown-menu alert-dropdown">
+                        <li>
+                            <a href="#">Alert Name <span class="label label-default">Alert Badge</span></a>
+                        </li>
+                        <li>
+                            <a href="#">Alert Name <span class="label label-primary">Alert Badge</span></a>
+                        </li>
+                        <li>
+                            <a href="#">Alert Name <span class="label label-success">Alert Badge</span></a>
+                        </li>
+                        <li>
+                            <a href="#">Alert Name <span class="label label-info">Alert Badge</span></a>
+                        </li>
+                        <li>
+                            <a href="#">Alert Name <span class="label label-warning">Alert Badge</span></a>
+                        </li>
+                        <li>
+                            <a href="#">Alert Name <span class="label label-danger">Alert Badge</span></a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">View All</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i> John Smith <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="#"><i class="fa fa-fw fa-user"></i> Profile</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fa fa-fw fa-envelope"></i> Inbox</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fa fa-fw fa-gear"></i> Settings</a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#"><i class="fa fa-fw fa-power-off"></i> Log Out</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>*@
+
+            <!-- Sidebar Menu Items - These collapse to the responsive navigation menu on small screens -->
+            <div class="collapse navbar-collapse navbar-ex1-collapse">
+                <ul class="nav navbar-nav side-nav">
+                    <li class="active">
+                        <a href="@Url.Action("Index", "EightText")"><i ></i>八字</a>
+                    </li>
+                    @*<li>
+                        <a href="@Url.Action("GMDK", "EightText")"><i></i> 奇門遁甲</a>
+                    </li>*@
+                    @*<li>
+                        <a href="tables.html"><i class="fa fa-fw fa-table"></i> Tables</a>
+                    </li>
+                    <li>
+                        <a href="forms.html"><i class="fa fa-fw fa-edit"></i> Forms</a>
+                    </li>
+                    <li>
+                        <a href="bootstrap-elements.html"><i class="fa fa-fw fa-desktop"></i> Bootstrap Elements</a>
+                    </li>
+                    <li>
+                        <a href="bootstrap-grid.html"><i class="fa fa-fw fa-wrench"></i> Bootstrap Grid</a>
+                    </li>
+                    <li>
+                        <a href="javascript:;" data-toggle="collapse" data-target="#demo"><i class="fa fa-fw fa-arrows-v"></i> Dropdown <i class="fa fa-fw fa-caret-down"></i></a>
+                        <ul id="demo" class="collapse">
+                            <li>
+                                <a href="#">Dropdown Item</a>
+                            </li>
+                            <li>
+                                <a href="#">Dropdown Item</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="blank-page.html"><i class="fa fa-fw fa-file"></i> Blank Page</a>
+                    </li>
+                    <li>
+                        <a href="index-rtl.html"><i class="fa fa-fw fa-dashboard"></i> RTL Dashboard</a>
+                    </li>*@
+                </ul>
+            </div>
+            <!-- /.navbar-collapse -->
+        </nav>
+
+        <div id="page-wrapper">
+            @RenderBody()
+        </div>
+
+    </div>
+
+    <div id="divProgress" style="text-align: center; display: none; position: fixed; top: 50%; left: 50%;">
+        <img id="imgLoading" src="Images/loading.gif" />
+        <br />
+        <font color="#1B3563" size="2px">資料處理中</font>
+    </div>
+    <div id="divMaskFrame" style="background-color: #F2F4F7; display: none; left: 0px; position: absolute; top: 0px;" />
+
+    @Scripts.Render("~/bundles/bootstrap")
+    <!-- Morris Charts JavaScript -->
+    <script src="Scripts/plugins/morris/raphael.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+
+
+----------------------------EightText View-----------------------------------
 @model EightTextMVC.Controllers.EightTextController.EightText
 
 @{
@@ -7,11 +249,6 @@
 
 <script type="text/javascript">
     $(function () {
-        $('#myTab li').click(function () {
-            $('#myTab li').removeClass('active');
-            $(this).addClass('active');
-        });
-
         $('#ddlMonth').change(function () {
             $.ajax({
                 url: '@Url.Action("GetDayListItem")' + '?year=' + $('#ddlYear').val() + '&month=' + $(this).val(),
@@ -22,8 +259,8 @@
         });
 
         $('#ResetBtn').click(function () {
-            $('#divPanel1').show();
-            $('#divPanel2, #divPanel3').hide();
+            $('#formPost').show();
+            $('#divPanel2').hide();
         });
     });
 
@@ -48,106 +285,126 @@
 
 @using (Html.BeginForm("Index", "EightText", new { }, FormMethod.Post, new { @id="formPost", @class = "form-horizontal", role = "form" }))
 { 
+    <div class="col-lg-12">
+        <div class="row container-fluid" style="margin-top: 55px;">
+            <h3 class="page-header" style="margin: 0;margin-top:10px; margin-bottom: 10px;">八字 </h3>
+        </div>
+    </div>
+    
     <div class="container-fluid">
-        <!-- Page Heading -->
-        <div class="row" style="margin-top: 55px;">
-            <div class="col-lg-12">
-                <h2 class="page-header" style="margin: 0; margin-bottom: 10px;">八字 </h2>
+        <div class="form-group">
+            <label for="inputEmail3" class="col-sm-2 control-label">性別</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlSex", ViewBag.ddlSex != null ? (ViewBag.ddlSex as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control", @style = "width:165px;" })
             </div>
         </div>
+        <div class="form-group">
+            <label for="inputPassword3" class="col-sm-2 control-label">出生年</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlYear", ViewBag.ddlYear != null ? (ViewBag.ddlYear as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control", @style = "width:165px;" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">出生月</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlMonth", ViewBag.ddlMonth != null ? (ViewBag.ddlMonth as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control", @style = "width:165px;" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">出生日</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlDay", ViewBag.ddlDay != null ? (ViewBag.ddlDay as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control", @style = "width:165px;" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">出生時間</label>
+            <div class="col-sm-10">
+                <table>
+                    <tr>
+                        <td>
+                            @Html.DropDownList("ddlHour", ViewBag.ddlHour != null ? (ViewBag.ddlHour as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
+                        </td>
+                        <td><div class="col-sm-1" style="text-align: center; margin: 5px 0 5px 0;">:</div></td>
+                        <td>
+                            @Html.DropDownList("ddlMinute", ViewBag.ddlMinute != null ? (ViewBag.ddlMinute as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-primary" id="submitBtn" onclick="showProgressBar();">送出</button>
+            </div>
+        </div>
+    </div>
+    <br />
+}
 
-        <div id="divPanel1">
-            <div class="form-group">
-                <label for="inputEmail3" class="col-sm-2 control-label">性別</label>
-                <div class="col-sm-10">
-                    @Html.DropDownList("ddlSex", ViewBag.ddlSex != null ? (ViewBag.ddlSex as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="inputPassword3" class="col-sm-2 control-label">出生年</label>
-                <div class="col-sm-10">
-                    @Html.DropDownList("ddlYear", ViewBag.ddlYear != null ? (ViewBag.ddlYear as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-sm-2 control-label">出生月</label>
-                <div class="col-sm-10">
-                    @Html.DropDownList("ddlMonth", ViewBag.ddlMonth != null ? (ViewBag.ddlMonth as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-sm-2 control-label">出生日</label>
-                <div class="col-sm-10">
-                    @Html.DropDownList("ddlDay", ViewBag.ddlDay != null ? (ViewBag.ddlDay as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="col-sm-2 control-label">出生時間</label>
-                <div class="col-sm-10 row">
-                    <div class="col-sm-2">
-                        @Html.DropDownList("ddlHour", ViewBag.ddlHour != null ? (ViewBag.ddlHour as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "col-sm-1 form-control" })
-                    </div>
-                    <div class="col-sm-1" style="text-align: center; margin: 5px 0 5px 0;">:</div>
-                    <div class="col-sm-2">
-                        @Html.DropDownList("ddlMinute", ViewBag.ddlMinute != null ? (ViewBag.ddlMinute as List<SelectListItem>) : new List<SelectListItem>(), new { @class = " col-sm-1 form-control" })
-                    </div>
-                </div>
-            </div>
-            <div class="form-group">
-                <div class="col-sm-offset-2 col-sm-10">
-                    <button type="submit" class="btn btn-default" id="submitBtn" onclick="showProgressBar();">送出</button>
-                </div>
-            </div>
-        </div>
-        
-        <div id="divPanel2" style="display:none;">
-            @Html.Label("CustData", Model.CustData ?? string.Empty, new { @class = "control-label" })
+<div class="tabbable" id="divPanel2" style="display:none;margin-top: 55px;">
+    <ul class="nav nav-tabs" style="font-weight:bold;">
+        <li class="active">
+            <a href="#tab1" data-toggle="tab">命盤</a>
+        </li>
+        <li>
+            <a href="#tab2" data-toggle="tab">基本</a>
+        </li>
+        <li>
+            <a href="#tab3" data-toggle="tab">24節氣</a>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane container-fluid active" id="tab1">
+            @Html.Label("CustData", Model.CustData ?? string.Empty, new { @class = "control-label", @style = "font-size:16px;" })
             <input type="button" id="ResetBtn" value="重新輸入資料" />
             <h3>四柱八字</h3>
             <div>
-                <table class="table" border="1" style="border-color: black;">
+                <table class="table" border="1" style="border-color: black;font-size:18px;">
                     <tr>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("Label10_Hour", Model.Label10_Hour ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("Label10_Hour2", Model.Label10_Hour2 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + (Model.Label10_Hour ?? string.Empty) + "<br />" + (Model.Label10_Hour2 ?? string.Empty) + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("Label10_Day", "日", new { @class = "control-label" })
-                            <br />
-                            @Html.Label("Label10_Day", "主", new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>日<br />主</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("Label10_Month", Model.Label10_Month ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("Label10_Month2", Model.Label10_Month2 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + (Model.Label10_Month ?? string.Empty) + "<br />" + (Model.Label10_Month2 ?? string.Empty) + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("Label10_Year", Model.Label10_Year ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("Label10_Year2", Model.Label10_Year2 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + (Model.Label10_Year ?? string.Empty) + "<br />" + (Model.Label10_Year2 ?? string.Empty) + "</label>")
                         </td>
                     </tr>
                     <tr>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelE7", Model.LabelE7 ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("LabelE8", Model.LabelE8 ?? string.Empty, new { @class = "control-label", @style = "padding-top:20px;" })
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelE7 ?? string.Empty) + "<br /><br />" + (Model.LabelE8 ?? string.Empty) + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelE5", Model.LabelE5 ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("LabelE6", Model.LabelE6 ?? string.Empty, new { @class = "control-label", @style = "padding-top:20px;" })
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelE5 ?? string.Empty) + "<br /><br />" + (Model.LabelE6 ?? string.Empty) + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelE3", Model.LabelE3 ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("LabelE4", Model.LabelE4 ?? string.Empty, new { @class = "control-label", @style = "padding-top:20px;" })
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelE3 ?? string.Empty) + "<br /><br />" + (Model.LabelE4 ?? string.Empty) + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelE1", Model.LabelE1 ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("LabelE2", Model.LabelE2 ?? string.Empty, new { @class = "control-label", @style = "padding-top:20px;" })
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelE1 ?? string.Empty) + "<br /><br />" + (Model.LabelE2 ?? string.Empty) + "</label>")
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-color: black; text-align: center;font-size:12px;">
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelDHideT4 ?? string.Empty) + "</label>")
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelDHideTTen4 ?? string.Empty) + "</label>")
+                        </td>
+                        <td style="border-color: black; text-align: center;font-size:12px;">
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelDHideT3 ?? string.Empty) + "</label>")
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelDHideTTen3 ?? string.Empty) + "</label>")
+                        </td>
+                        <td style="border-color: black; text-align: center;font-size:12px;">
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelDHideT2 ?? string.Empty) + "</label>")
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelDHideTTen2 ?? string.Empty) + "</label>")
+                        </td>
+                        <td style="border-color: black; text-align: center;font-size:12px;">
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelDHideT1 ?? string.Empty) + "</label>")
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelDHideTTen1 ?? string.Empty) + "</label>")
                         </td>
                     </tr>
                 </table>
@@ -157,205 +414,271 @@
                 <table class="table" border="1" style="border-color: black;">
                     <tr>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelN8", Model.LabelN8 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + Model.LabelN8 ?? string.Empty + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelN7", Model.LabelN7 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + Model.LabelN7 ?? string.Empty + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelN6", Model.LabelN6 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + Model.LabelN6 ?? string.Empty + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelN5", Model.LabelN5 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + Model.LabelN5 ?? string.Empty + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelN4", Model.LabelN4 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + Model.LabelN4 ?? string.Empty + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelN3", Model.LabelN3 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + Model.LabelN3 ?? string.Empty + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelN2", Model.LabelN2 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + Model.LabelN2 ?? string.Empty + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelN1", Model.LabelN1 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + Model.LabelN1 ?? string.Empty + "</label>")
                         </td>
                     </tr>
                     <tr>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelB15", Model.LabelB15 ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("LabelB16", Model.LabelB16 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelB15 ?? string.Empty) + "<br />" + (Model.LabelB16 ?? string.Empty) + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelB13", Model.LabelB13 ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("LabelB14", Model.LabelB14 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelB13 ?? string.Empty) + "<br />" + (Model.LabelB14 ?? string.Empty) + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelB11", Model.LabelB11 ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("LabelB12", Model.LabelB12 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelB11 ?? string.Empty) + "<br />" + (Model.LabelB12 ?? string.Empty) + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelB9", Model.LabelB9 ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("LabelB10", Model.LabelB10 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelB9 ?? string.Empty) + "<br />" + (Model.LabelB10 ?? string.Empty) + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelB7", Model.LabelB7 ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("LabelB8", Model.LabelB8 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelB7 ?? string.Empty) + "<br />" + (Model.LabelB8 ?? string.Empty) + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelB5", Model.LabelB5 ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("LabelB6", Model.LabelB6 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelB5 ?? string.Empty) + "<br />" + (Model.LabelB6 ?? string.Empty) + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelB3", Model.LabelB3 ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("LabelB4", Model.LabelB4 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelB3 ?? string.Empty) + "<br />" + (Model.LabelB4 ?? string.Empty) + "</label>")
                         </td>
                         <td style="border-color: black; text-align: center;">
-                            @Html.Label("LabelB1", Model.LabelB1 ?? string.Empty, new { @class = "control-label" })
-                            <br />
-                            @Html.Label("LabelB2", Model.LabelB2 ?? string.Empty, new { @class = "control-label" })
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelB1 ?? string.Empty) + "<br />" + (Model.LabelB2 ?? string.Empty) + "</label>")
                         </td>
                     </tr>
                 </table>
             </div>
-            <h3>@Html.Label("Label24", Model.Label24 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })</h3>
+            <br />
+        </div>
+
+        <div class="tab-pane container-fluid active" id="tab2">
+            <table style="font-size:20px;margin-top:10px;">
+                <tr>
+                    <td>
+                        @Html.Label("LabelSex", Model.LabelSex ?? string.Empty, new { @class = "control-label" })
+                    </td>
+                </tr>
+                <tr>
+                    <td>屬&nbsp;&nbsp;
+                        @Html.Label("LabelChineseZodiac", Model.LabelChineseZodiac ?? string.Empty, new { @class = "control-label" })
+                    </td>
+                </tr>
+                <tr>
+                    <td>西曆:
+                        @Html.Raw("<label class='control-label'>" + Model.ddlYear + "年" + Model.ddlMonth + "月" + Model.ddlDay + "日 " + Model.ddlHour + "時" + "</label>")
+                    </td>
+                </tr>
+                <tr>
+                    <td>節氣:
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelDayBetween + "</label>")
+                    </td>
+                </tr>
+                <tr>
+                    <td>命宮:
+                        @Html.Label("LabelLifePalaceT", Model.LabelLifePalaceT ?? string.Empty, new { @class = "control-label" })
+                        @Html.Label("LabelLifePalaceD", Model.LabelLifePalaceD ?? string.Empty, new { @class = "control-label" })
+                    </td>
+                </tr>
+                <tr>
+                    <td>胎元:
+                        @Html.Label("LabelFetusT", Model.LabelFetusT ?? string.Empty, new { @class = "control-label" })
+                        @Html.Label("LabelFetusD", Model.LabelFetusD ?? string.Empty, new { @class = "control-label" })
+                    </td>
+                </tr>
+                <tr>
+                    <td>星座:
+                        @Html.Label("LabelConstellationName", Model.LabelConstellationName ?? string.Empty, new { @class = "control-label" })
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="tab-pane" id="tab3">
+            <h3 class="container-fluid">@Html.Label("Label24", Model.Label24 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })</h3>
+            <table class="table" border="1" style="border-color: black;" id="tb24">
+                <tr>
+                    <td style="border-color: black; text-align: center; padding: 0;">子<br />
+                        月</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">亥<br />
+                        月</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">戌<br />
+                        月</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">酉<br />
+                        月</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">申<br />
+                        月</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">未<br />
+                        月</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">午<br />
+                        月</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">巳<br />
+                        月</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">辰<br />
+                        月</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">卯<br />
+                        月</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">寅<br />
+                        月</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">丑<br />
+                        月</td>
+                </tr>
+                <tr>
+                    <td style="border-color: black; text-align: center; padding: 0;">大<br />
+                        雪</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">立<br />
+                        冬</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">寒<br />
+                        露</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">白<br />
+                        露</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">立<br />
+                        秋</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">小<br />
+                        暑</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">芒<br />
+                        種</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">立<br />
+                        夏</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">清<br />
+                        明</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">驚<br />
+                        螫</td>
+                    <td style="border-color: black; text-align: center; padding: 0; color: red;">立<br />
+                        春</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">小<br />
+                        寒</td>
+                </tr>
+                <tr>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_23", Model.Label24_23 ?? string.Empty, new { @class = "control-label", @style = "font-size: 14px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_21", Model.Label24_21 ?? string.Empty, new { @class = "control-label", @style = "font-size: 14px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_19", Model.Label24_19 ?? string.Empty, new { @class = "control-label", @style = "font-size: 14px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_17", Model.Label24_17 ?? string.Empty, new { @class = "control-label", @style = "font-size: 14px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_15", Model.Label24_15 ?? string.Empty, new { @class = "control-label", @style = "font-size: 14px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_13", Model.Label24_13 ?? string.Empty, new { @class = "control-label", @style = "font-size: 14px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_11", Model.Label24_11 ?? string.Empty, new { @class = "control-label", @style = "font-size: 14px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_9", Model.Label24_9 ?? string.Empty, new { @class = "control-label", @style = "font-size: 14px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_7", Model.Label24_5 ?? string.Empty, new { @class = "control-label", @style = "font-size: 14px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_5", Model.Label24_5 ?? string.Empty, new { @class = "control-label", @style = "font-size: 14px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_3", Model.Label24_3 ?? string.Empty, new { @class = "control-label", @style = "font-size: 14px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_1", Model.Label24_1 ?? string.Empty, new { @class = "control-label", @style = "font-size: 14px;" })
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border-color: black; text-align: center; padding: 0;">冬<br />
+                        至</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">小<br />
+                        雪</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">霜<br />
+                        降</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">秋<br />
+                        分</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">處<br />
+                        暑</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">大<br />
+                        暑</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">夏<br />
+                        至</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">小<br />
+                        滿</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">穀<br />
+                        雨</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">春<br />
+                        分</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">雨<br />
+                        水</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">大<br />
+                        寒</td>
+                </tr>
+                <tr>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_24", Model.Label24_24 ?? string.Empty, new { @class = "control-label", @style = "font-size: 12px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_22", Model.Label24_22 ?? string.Empty, new { @class = "control-label", @style = "font-size: 12px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_20", Model.Label24_20 ?? string.Empty, new { @class = "control-label", @style = "font-size: 12px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_18", Model.Label24_18 ?? string.Empty, new { @class = "control-label", @style = "font-size: 12px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_16", Model.Label24_16 ?? string.Empty, new { @class = "control-label", @style = "font-size: 12px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_14", Model.Label24_14 ?? string.Empty, new { @class = "control-label", @style = "font-size: 12px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_12", Model.Label24_12 ?? string.Empty, new { @class = "control-label", @style = "font-size: 12px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_10", Model.Label24_10 ?? string.Empty, new { @class = "control-label", @style = "font-size: 12px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_8", Model.Label24_8 ?? string.Empty, new { @class = "control-label", @style = "font-size: 12px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_6", Model.Label24_6 ?? string.Empty, new { @class = "control-label", @style = "font-size: 12px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_4", Model.Label24_4 ?? string.Empty, new { @class = "control-label", @style = "font-size: 12px;" })
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Label("Label24_2", Model.Label24_2 ?? string.Empty, new { @class = "control-label", @style = "font-size: 12px;" })
+                    </td>
+                </tr>
+            </table>
+            <br /><br />
         </div>
     </div>
-    <div id="divPanel3" style="display:none;">
-        <table class="table" border="1" style="border-color: black;" id="tb24">
-            <tr>
-                <td style="border-color: black;text-align: center;padding: 0;">子<br />月</td>
-                <td style="border-color: black;text-align: center;padding: 0;">亥<br />月</td>
-                <td style="border-color: black;text-align: center;padding: 0;">戌<br />月</td>
-                <td style="border-color: black;text-align: center;padding: 0;">酉<br />月</td>
-                <td style="border-color: black;text-align: center;padding: 0;">申<br />月</td>
-                <td style="border-color: black;text-align: center;padding: 0;">未<br />月</td>
-                <td style="border-color: black;text-align: center;padding: 0;">午<br />月</td>
-                <td style="border-color: black;text-align: center;padding: 0;">巳<br />月</td>
-                <td style="border-color: black;text-align: center;padding: 0;">辰<br />月</td>
-                <td style="border-color: black;text-align: center;padding: 0;">卯<br />月</td>
-                <td style="border-color: black;text-align: center;padding: 0;">寅<br />月</td>
-                <td style="border-color: black;text-align: center;padding: 0;">丑<br />月</td>
-            </tr>
-            <tr>
-                <td style="border-color: black;text-align: center;padding: 0;">大<br />雪</td>
-                <td style="border-color: black;text-align: center;padding: 0;">立<br />冬</td>
-                <td style="border-color: black;text-align: center;padding: 0;">寒<br />露</td>
-                <td style="border-color: black;text-align: center;padding: 0;">白<br />露</td>
-                <td style="border-color: black;text-align: center;padding: 0;">立<br />秋</td>
-                <td style="border-color: black;text-align: center;padding: 0;">小<br />暑</td>
-                <td style="border-color: black;text-align: center;padding: 0;">芒<br />種</td>
-                <td style="border-color: black;text-align: center;padding: 0;">立<br />夏</td>
-                <td style="border-color: black;text-align: center;padding: 0;">清<br />明</td>
-                <td style="border-color: black;text-align: center;padding: 0;">驚<br />螫</td>
-                <td style="border-color: black;text-align: center;padding: 0;color:red;">立<br />春</td>
-                <td style="border-color: black;text-align: center;padding: 0;">小<br />寒</td>
-            </tr>
-            <tr>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_23", Model.Label24_23 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_21", Model.Label24_21 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_19", Model.Label24_19 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_17", Model.Label24_17 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_15", Model.Label24_15 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_13", Model.Label24_13 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_11", Model.Label24_11 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_9", Model.Label24_9 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_7", Model.Label24_5 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_5", Model.Label24_5 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_3", Model.Label24_3 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_1", Model.Label24_1 ?? string.Empty, new {@class = "control-label", @style = "font-size: 14px;"})
-                </td>
-            </tr>
-            <tr>
-                <td style="border-color: black;text-align: center;padding: 0;">冬<br />至</td>
-                <td style="border-color: black;text-align: center;padding: 0;">小<br />雪</td>
-                <td style="border-color: black;text-align: center;padding: 0;">霜<br />降</td>
-                <td style="border-color: black;text-align: center;padding: 0;">秋<br />分</td>
-                <td style="border-color: black;text-align: center;padding: 0;">處<br />暑</td>
-                <td style="border-color: black;text-align: center;padding: 0;">大<br />暑</td>
-                <td style="border-color: black;text-align: center;padding: 0;">夏<br />至</td>
-                <td style="border-color: black;text-align: center;padding: 0;">小<br />滿</td>
-                <td style="border-color: black;text-align: center;padding: 0;">穀<br />雨</td>
-                <td style="border-color: black;text-align: center;padding: 0;">春<br />分</td>
-                <td style="border-color: black;text-align: center;padding: 0;">雨<br />水</td>
-                <td style="border-color: black;text-align: center;padding: 0;">大<br />寒</td>
-            </tr>
-            <tr>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_24", Model.Label24_24 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_22", Model.Label24_22 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_20", Model.Label24_20 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_18", Model.Label24_18 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_16", Model.Label24_16 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_14", Model.Label24_14 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_12", Model.Label24_12 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_10", Model.Label24_10 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_8", Model.Label24_8 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_6", Model.Label24_6 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_4", Model.Label24_4 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
-                </td>
-                <td style="border-color: black;text-align: center;padding: 0;">
-                    @Html.Label("Label24_2", Model.Label24_2 ?? string.Empty, new {@class = "control-label", @style = "font-size: 12px;"})
-                </td>
-            </tr>
-        </table>
-    </div>
-    <br />
-}
+</div>
+
 @Html.Raw(ViewBag.message)
 @Html.Raw(ViewBag.message2)
 
 
+----------------------------Controller-----------------------------------
 
 using System;
 using System.Collections.Generic;
@@ -546,6 +869,13 @@ namespace EightTextMVC.Controllers
 
         private const ushort END_YEAR = 2050;
 
+        private string[] ConstellationName =
+              {
+              "白羊座", "金牛座", "雙子座",
+              "巨蟹座", "獅子座", "處女座",
+              "天秤座", "天蠍座", "射手座",
+              "摩羯座", "水瓶座", "雙魚座"};
+
         public class EightText
         {
             public string ddlSex { get; set; }
@@ -636,6 +966,22 @@ namespace EightTextMVC.Controllers
             public string LabelGD7 { get; set; }
             public string LabelGD8 { get; set; }
             public string LabelGD9 { get; set; }
+            public string LabelDHideT1 { get; set; }
+            public string LabelDHideT2 { get; set; }
+            public string LabelDHideT3 { get; set; }
+            public string LabelDHideT4 { get; set; }
+            public string LabelDHideTTen1 { get; set; }
+            public string LabelDHideTTen2 { get; set; }
+            public string LabelDHideTTen3 { get; set; }
+            public string LabelDHideTTen4 { get; set; }
+            public string LabelLifePalaceT { get; set; }
+            public string LabelLifePalaceD { get; set; }
+            public string LabelConstellationName { get; set; }
+            public string LabelChineseZodiac { get; set; }
+            public string LabelSex { get; set; }
+            public string LabelDayBetween { get; set; }
+            public string LabelFetusT { get; set; }
+            public string LabelFetusD { get; set; }
         }
 
         #endregion
@@ -669,7 +1015,7 @@ namespace EightTextMVC.Controllers
             model.LabelE4 = GetMonthD(model);
             model.LabelE3 = GetMonthT(model.LabelE1, model.LabelE4);
 
-            if (model.LabelE4 == "丑" || (model.ddlMonth == "1" && model.LabelE4 == "子"))
+            if (model.LabelE4 == "丑" || (model.ddlMonth == "01" && model.LabelE4 == "子"))
             {
                 int iS2 = iS - 1;
                 tStr = iS2.ToString().Substring(iS2.ToString().Length - 1, 1);
@@ -680,12 +1026,28 @@ namespace EightTextMVC.Controllers
                 model.LabelE3 = GetMonthT(model.LabelE1, model.LabelE4);
             }
 
-            string tDayStr = string.Empty, dDayStr = string.Empty;
+            string tDayStr = string.Empty, dDayStr = string.Empty, tenGodStr = string.Empty;
             GetDay(iS.ToString(), model.ddlMonth, model.ddlDay, ref tDayStr, ref dDayStr);
             model.LabelE5 = tDayStr;
             model.LabelE6 = dDayStr;
             model.LabelE8 = GetTimeD(iS.ToString(), model.ddlMonth, model.ddlDay, model.ddlHour, model.ddlMinute);
             model.LabelE7 = GetTimeT(model.LabelE5, model.LabelE8);
+
+            model.LabelDHideT1 = GetDHideT(model.LabelE2, model.LabelE5, ref tenGodStr);
+            model.LabelDHideTTen1 = tenGodStr;
+            model.LabelDHideT2 = GetDHideT(model.LabelE4, model.LabelE5, ref tenGodStr);
+            model.LabelDHideTTen2 = tenGodStr;
+            model.LabelDHideT3 = GetDHideT(model.LabelE6, model.LabelE5, ref tenGodStr);
+            model.LabelDHideTTen3 = tenGodStr;
+            model.LabelDHideT4 = GetDHideT(model.LabelE8, model.LabelE5, ref tenGodStr);
+            model.LabelDHideTTen4 = tenGodStr;
+
+            GetLifePalace(ref model);
+            model.LabelLifePalaceT = GetMonthT(model.LabelE1, model.LabelLifePalaceD);
+
+            model.LabelChineseZodiac = GetChineseZodiac(model.LabelE2);
+
+            GetFetus(ref model);
 
             #endregion
 
@@ -699,12 +1061,26 @@ namespace EightTextMVC.Controllers
             if (model.ddlSex == "1")
             {
                 if (!CheckOddNumber(iYearT))
+                {
                     isBack = true;
+                    model.LabelSex = "陰 乾造";
+                }
+                else
+                {
+                    model.LabelSex = "陽 乾造";
+                }
             }
             else
             {
                 if (CheckOddNumber(iYearT))
+                {
                     isBack = true;
+                    model.LabelSex = "陽 坤造";
+                }
+                else
+                {
+                    model.LabelSex = "陰 坤造";
+                }
             }
 
             GetTex(model, iMonthT, iMonthD, isBack);
@@ -726,8 +1102,12 @@ namespace EightTextMVC.Controllers
 
             #endregion
 
+            #region ConstellationName
+            model.LabelConstellationName = GetConstellationName(model);
+            #endregion
+
             model.CustData = "國曆 " + model.ddlYear + "/" + model.ddlMonth + "/" + model.ddlDay + "/" + " " + model.LabelE8 + "時";
-            ViewBag.message2 = @"<script type='text/javascript' language='javascript'>$('#divPanel1').hide();$('#divPanel2, #divPanel3').show();</script>";
+            ViewBag.message2 = @"<script type='text/javascript' language='javascript'>$('#formPost').hide();$('#divPanel2').show();</script>";
 
             return Index(model);
         }
@@ -784,7 +1164,7 @@ namespace EightTextMVC.Controllers
             #endregion
 
             model.CustData = "國曆 " + model.ddlYear + "/" + model.ddlMonth + "/" + model.ddlDay + "/" + " " + model.LabelE8 + "時";
-            ViewBag.message2 = @"<script type='text/javascript' language='javascript'>$('#divPanel1').hide();$('#divPanel2').show();</script>";
+            ViewBag.message2 = @"<script type='text/javascript' language='javascript'>$('#formPost').hide();$('#divPanel2').show();</script>";
 
             return Index(model);
         }
@@ -1089,62 +1469,79 @@ namespace EightTextMVC.Controllers
             {
                 result = "寅";
                 color24Str = "'10,22,34,46,58'";
+                model.LabelDayBetween = string.Format("立春({0})<br/>至<br/>驚螫({1})", model.Label24_3, model.Label24_5);
             }
             else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_5 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_7 + hmStr))
             {
                 result = "卯";
                 color24Str = "'9,21,33,45,57'";
+                model.LabelDayBetween = string.Format("驚螫({0})<br/>至<br/>清明({1})", model.Label24_5, model.Label24_7);
             }
             else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_7 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_9 + hmStr))
             {
                 result = "辰";
                 color24Str = "'8,20,32,44,56'";
+                model.LabelDayBetween = string.Format("清明({0})<br/>至<br/>立夏({1})", model.Label24_7, model.Label24_9);
             }
             else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_9 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_11 + hmStr))
             {
                 result = "巳";
                 color24Str = "'7,19,31,43,55'";
+                model.LabelDayBetween = string.Format("立夏({0})<br/>至<br/>芒種({1})", model.Label24_9, model.Label24_11);
             }
             else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_11 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_13 + hmStr))
             {
                 result = "午";
                 color24Str = "'6,18,30,42,54'";
+                model.LabelDayBetween = string.Format("芒種({0})<br/>至<br/>小暑({1})", model.Label24_11, model.Label24_13);
             }
             else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_13 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_15 + hmStr))
             {
                 result = "未";
                 color24Str = "'5,17,29,41,53'";
+                model.LabelDayBetween = string.Format("小暑({0})<br/>至<br/>立秋({1})", model.Label24_13, model.Label24_15);
             }
             else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_15 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_17 + hmStr))
             {
                 result = "申";
                 color24Str = "'4,16,28,40,52'";
+                model.LabelDayBetween = string.Format("立秋({0})<br/>至<br/>白露({1})", model.Label24_15, model.Label24_17);
             }
             else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_17 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_19 + hmStr))
             {
                 result = "酉";
                 color24Str = "'3,15,27,39,51'";
+                model.LabelDayBetween = string.Format("白露({0})<br/>至<br/>寒露({1})", model.Label24_17, model.Label24_19);
             }
             else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_19 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_21 + hmStr))
             {
                 result = "戌";
                 color24Str = "'2,14,26,38,50'";
+                model.LabelDayBetween = string.Format("寒露({0})<br/>至<br/>立冬({1})", model.Label24_19, model.Label24_21);
             }
             else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_21 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_23 + hmStr))
             {
                 result = "亥";
                 color24Str = "'1,13,25,37,49'";
+                model.LabelDayBetween = string.Format("立冬({0})<br/>至<br/>大雪({1})", model.Label24_21, model.Label24_23);
             }
-            else if (Convert.ToDateTime((iYear - 1).ToString() + "/" + dayStr + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_1 + hmStr) ||
-                Convert.ToDateTime(model.ddlYear + "/" + model.Label24_23 + hmStr) <= cDate && cDate < Convert.ToDateTime((iYear + 1).ToString() + "/" + dayStr2 + hmStr))
+            else if (Convert.ToDateTime((iYear - 1).ToString() + "/" + dayStr + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_1 + hmStr))
             {
                 result = "子";
                 color24Str = "'0,12,24,36,48'";
+                model.LabelDayBetween = string.Format("大雪({0})<br/>至<br/>小寒({1})", dayStr, model.Label24_1);
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_23 + hmStr) <= cDate && cDate < Convert.ToDateTime((iYear + 1).ToString() + "/" + dayStr2 + hmStr))
+            {
+                result = "子";
+                color24Str = "'0,12,24,36,48'";
+                model.LabelDayBetween = string.Format("大雪({0})<br/>至<br/>小寒({1})", model.Label24_23, dayStr2);
             }
             else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_1 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_3 + hmStr))
             {
                 result = "丑";
                 color24Str = "'11,23,35,47,59'";
+                model.LabelDayBetween = string.Format("小寒({0})<br/>至<br/>立夏({1})", model.Label24_1, model.Label24_3);
             }
 
             ViewBag.message = string.Format(@"<script type='text/javascript' language='javascript'>Run24Color({0});</script>", color24Str);
@@ -1468,6 +1865,79 @@ namespace EightTextMVC.Controllers
             return result;
         }
 
+        private string GetDHideT(string dStr, string mainStr, ref string tenGodStr)
+        {
+            string result = string.Empty;
+            switch (dStr)
+            {
+                case "子":
+                    result = "癸";
+                    tenGodStr = GetTenGod(mainStr, "癸");
+                    break;
+                case "丑":
+                    result = "己<br/><br/>癸<br/><br/>辛";
+                    tenGodStr = GetTenGod(mainStr, "己");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "癸");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "辛");
+                    break;
+                case "寅":
+                    result = "甲<br/><br/>丙<br/><br/>戊";
+                    tenGodStr = GetTenGod(mainStr, "甲");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "丙");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "戊");
+                    break;
+                case "卯":
+                    result = "乙";
+                    break;
+                case "辰":
+                    result = "戊<br/><br/>乙<br/><br/>癸";
+                    tenGodStr = GetTenGod(mainStr, "戊");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "乙");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "癸");
+                    break;
+                case "巳":
+                    result = "丙<br/><br/>戊<br/><br/>庚";
+                    tenGodStr = GetTenGod(mainStr, "丙");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "戊");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "庚");
+                    break;
+                case "午":
+                    result = "丁<br/><br/>己";
+                    tenGodStr = GetTenGod(mainStr, "丁");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "己");
+                    break;
+                case "未":
+                    result = "己<br/><br/>丁<br/><br/>乙";
+                    tenGodStr = GetTenGod(mainStr, "己");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "丁");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "乙");
+                    break;
+                case "申":
+                    result = "庚<br/><br/>壬<br/><br/>戊";
+                    tenGodStr = GetTenGod(mainStr, "庚");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "壬");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "戊");
+                    break;
+                case "酉":
+                    result = "辛";
+                    tenGodStr = GetTenGod(mainStr, "辛");
+                    break;
+                case "戌":
+                    result = "戊<br/><br/>辛<br/><br/>丁";
+                    tenGodStr = GetTenGod(mainStr, "戊");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "辛");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "丁");
+                    break;
+                case "亥":
+                    result = "壬<br/><br/>甲";
+                    tenGodStr = GetTenGod(mainStr, "壬");
+                    tenGodStr += "<br/><br/>" + GetTenGod(mainStr, "甲");
+                    break;
+            }
+
+            return result;
+        }
+
         #endregion
 
         #region Get Dayun
@@ -1641,7 +2111,7 @@ namespace EightTextMVC.Controllers
 
             for (int i = 1; i <= 8; i++)
             {
-                string result = lblCount.ToString() + "歲";
+                string result = lblCount.ToString() + "<br/>歲";
 
                 if (i == 1)
                     model.LabelN1 = result;
@@ -1925,7 +2395,7 @@ namespace EightTextMVC.Controllers
                         result = "正官";
                         break;
                     case "癸":
-                        result = "偏印";
+                        result = "七殺";
                         break;
                 }
             }
@@ -2185,495 +2655,231 @@ namespace EightTextMVC.Controllers
 
         #endregion
 
+        #region Get Life Palace & Chinese Zodiac & Fetus
+
+        private void GetLifePalace(ref EightText model)
+        {
+            string hmStr = " 00:00";
+            int iYear = int.Parse(model.ddlYear);
+            string dayStr = string.Empty, day2Str = string.Empty, dayStr2 = string.Empty, day2Str2 = string.Empty;
+            Get24TB(iYear - 1, 12, ref dayStr, ref day2Str);
+            Get24TB(iYear + 1, 1, ref dayStr2, ref day2Str2);
+            DateTime cDate = Convert.ToDateTime(model.ddlYear + "/" + model.ddlMonth + "/" + model.ddlDay);
+
+            int iLifePalace = 0;
+
+            switch(model.LabelE8)
+            {
+                case "子":
+                    iLifePalace = 4;
+                    break;
+                case "丑":
+                    iLifePalace = 3;
+                    break;
+                case "寅":
+                    iLifePalace = 2;
+                    break;
+                case "卯":
+                    iLifePalace = 1;
+                    break;
+                case "辰":
+                    iLifePalace = 12;
+                    break;
+                case "巳":
+                    iLifePalace = 11;
+                    break;
+                case "午":
+                    iLifePalace = 10;
+                    break;
+                case "未":
+                    iLifePalace = 9;
+                    break;
+                case "申":
+                    iLifePalace = 8;
+                    break;
+                case "酉":
+                    iLifePalace = 7;
+                    break;
+                case "戌":
+                    iLifePalace = 6;
+                    break;
+                case "亥":
+                    iLifePalace = 5;
+                    break;
+            }
+            
+            //if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_2 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_4 + hmStr))
+            //{
+
+            //}else
+            if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_4 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_6 + hmStr))
+            {
+                iLifePalace = iLifePalace - 1;
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_6 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_8 + hmStr))
+            {
+                iLifePalace = iLifePalace - 2;
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_8 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_10 + hmStr))
+            {
+                iLifePalace = iLifePalace - 3;
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_10 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_12 + hmStr))
+            {
+                iLifePalace = iLifePalace - 4;
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_12 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_14 + hmStr))
+            {
+                iLifePalace = iLifePalace - 5;
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_14 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_16 + hmStr))
+            {
+                iLifePalace = iLifePalace - 6;
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_16 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_18 + hmStr))
+            {
+                iLifePalace = iLifePalace - 7;
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_18 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_20 + hmStr))
+            {
+                iLifePalace = iLifePalace - 8;
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_20 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_22 + hmStr))
+            {
+                iLifePalace = iLifePalace - 9;
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_22 + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_24 + hmStr))
+            {
+                iLifePalace = iLifePalace - 10;
+            }
+            else if (Convert.ToDateTime((iYear - 1).ToString() + "/" + day2Str + hmStr) <= cDate && cDate < Convert.ToDateTime(model.ddlYear + "/" + model.Label24_1 + hmStr))
+            {
+                iLifePalace = iLifePalace - 11;
+            }
+            else if (Convert.ToDateTime(model.ddlYear + "/" + model.Label24_24 + hmStr) <= cDate && cDate < Convert.ToDateTime((iYear + 1).ToString() + "/" + day2Str2 + hmStr))
+            {
+                iLifePalace = iLifePalace - 11;
+            }
+
+            if (iLifePalace < 0)
+                iLifePalace = iLifePalace + 12;
+
+            model.LabelLifePalaceD = GetD(iLifePalace.ToString());
+        }
+
+        private string GetChineseZodiac(string dStr)
+        {
+            string result = string.Empty;
+
+            switch (dStr)
+            {
+                case "子":
+                    result = "鼠";
+                    break;
+                case "丑":
+                    result = "牛";
+                    break;
+                case "寅":
+                    result = "虎";
+                    break;
+                case "卯":
+                    result = "兔";
+                    break;
+                case "辰":
+                    result = "龍";
+                    break;
+                case "巳":
+                    result = "蛇";
+                    break;
+                case "午":
+                    result = "馬";
+                    break;
+                case "未":
+                    result = "羊";
+                    break;
+                case "申":
+                    result = "猴";
+                    break;
+                case "酉":
+                    result = "雞";
+                    break;
+                case "戌":
+                    result = "狗";
+                    break;
+                case "亥":
+                    result = "豬";
+                    break;
+            }
+
+            return result;
+        }
+
+        private void GetFetus(ref EightText model)
+        {
+            int iMonthT = GetTNum(model.LabelE3);
+
+            if (iMonthT == 10)
+                iMonthT = 0;
+
+            iMonthT = iMonthT + 1;
+
+            int iMonthD = GetDNum(model.LabelE4);
+
+            if (iMonthD == 12)
+                iMonthD = 0;
+
+            iMonthD = iMonthD + 3;
+
+            model.LabelFetusT = GetT(iMonthT.ToString());
+            model.LabelFetusD = GetD(iMonthD.ToString());
+        }
+
+        #endregion
+
+        #region Get ConstellationName
+
+        /// <summary>
+        /// 計算指定日期的星座序號
+        /// </summary>
+        /// <returns></returns>
+        public int GetConstellation(EightText model)
+        {
+            int Y, M, D;
+            Y = int.Parse(model.ddlYear);
+            M = int.Parse(model.ddlMonth);
+            D = int.Parse(model.ddlDay);
+            Y = M * 100 + D;
+            if (((Y >= 321) && (Y <= 419))) { return 0; }
+            else if ((Y >= 420) && (Y <= 520)) { return 1; }
+            else if ((Y >= 521) && (Y <= 620)) { return 2; }
+            else if ((Y >= 621) && (Y <= 722)) { return 3; }
+            else if ((Y >= 723) && (Y <= 822)) { return 4; }
+            else if ((Y >= 823) && (Y <= 922)) { return 5; }
+            else if ((Y >= 923) && (Y <= 1022)) { return 6; }
+            else if ((Y >= 1023) && (Y <= 1121)) { return 7; }
+            else if ((Y >= 1122) && (Y <= 1221)) { return 8; }
+            else if ((Y >= 1222) || (Y <= 119)) { return 9; }
+            else if ((Y >= 120) && (Y <= 218)) { return 10; }
+            else if ((Y >= 219) && (Y <= 320)) { return 11; }
+            else { return -1; };
+        }
+
+        /// <summary>
+        /// 計算指定日期的星座名稱
+        /// </summary>
+        /// <returns></returns>
+        public string GetConstellationName(EightText model)
+        {
+            int Constellation;
+            Constellation = GetConstellation(model);
+            if ((Constellation >= 0) && (Constellation <= 11))
+            { return ConstellationName[Constellation]; }
+            else
+            { return ""; };
+        }
+
+        #endregion
+
         #endregion
     }
 }
-
-
-
-
-<!DOCTYPE html>
-<html lang="zh">
-<head>
-    <meta charset="utf-8" />
-    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
-
-    <title>測試網</title>
-
-    <!-- Bootstrap Core CSS -->
-    <link href="~/Content/bootstrap.css" rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link href="~/Content/sb-admin.css" rel="stylesheet">
-
-    <!-- Morris Charts CSS -->
-    <link href="~/Content/plugins/morris.css" rel="stylesheet">
-
-    <!-- Custom Fonts -->
-    <link href="~/Content/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-
-    @Scripts.Render("~/bundles/jquery")
-
-    <script type="text/javascript">
-        function showProgressBar() {
-            showProgress();
-            showMaskFrame();
-        }
-
-        function showProgress() {
-            var pWidth = $(document).width();
-            var pHeight = $(window).height();
-            var progress = $('#divProgress');
-            progress.css({ 'z-index': 999999, 'top': (pHeight / 2) - (progress.height() / 2), 'left': (pWidth / 2) - (progress.width() / 2) });
-            progress.show();
-        }
-
-        function showMaskFrame() {
-            var mWidth = $(window).width();
-            var mHeight = $(document).height();
-            var maskFrame = $('#divMaskFrame');
-            maskFrame.css({ 'z-index': 999999, 'opacity': 0.7, 'width': mWidth, 'height': mHeight });
-            maskFrame.show();
-        }
-    </script>
-
-</head>
-<body style="margin-top:0;">
-
-    <div id="wrapper">
-
-        <!-- Navigation -->
-        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
-            <!-- Brand and toggle get grouped for better mobile display -->
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="@Url.Action("Index", "EightText")">測試網</a>
-            </div>
-            <!-- Top Menu Items -->
-            @*<ul class="nav navbar-right top-nav" style="display:none;">
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-envelope"></i> <b class="caret"></b></a>
-                    <ul class="dropdown-menu message-dropdown">
-                        <li class="message-preview">
-                            <a href="#">
-                                <div class="media">
-                                    <span class="pull-left">
-                                        <img class="media-object" src="http://placehold.it/50x50" alt="">
-                                    </span>
-                                    <div class="media-body">
-                                        <h5 class="media-heading"><strong>John Smith</strong>
-                                        </h5>
-                                        <p class="small text-muted"><i class="fa fa-clock-o"></i> Yesterday at 4:32 PM</p>
-                                        <p>Lorem ipsum dolor sit amet, consectetur...</p>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="message-preview">
-                            <a href="#">
-                                <div class="media">
-                                    <span class="pull-left">
-                                        <img class="media-object" src="http://placehold.it/50x50" alt="">
-                                    </span>
-                                    <div class="media-body">
-                                        <h5 class="media-heading"><strong>John Smith</strong>
-                                        </h5>
-                                        <p class="small text-muted"><i class="fa fa-clock-o"></i> Yesterday at 4:32 PM</p>
-                                        <p>Lorem ipsum dolor sit amet, consectetur...</p>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="message-preview">
-                            <a href="#">
-                                <div class="media">
-                                    <span class="pull-left">
-                                        <img class="media-object" src="http://placehold.it/50x50" alt="">
-                                    </span>
-                                    <div class="media-body">
-                                        <h5 class="media-heading"><strong>John Smith</strong>
-                                        </h5>
-                                        <p class="small text-muted"><i class="fa fa-clock-o"></i> Yesterday at 4:32 PM</p>
-                                        <p>Lorem ipsum dolor sit amet, consectetur...</p>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="message-footer">
-                            <a href="#">Read All New Messages</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-bell"></i> <b class="caret"></b></a>
-                    <ul class="dropdown-menu alert-dropdown">
-                        <li>
-                            <a href="#">Alert Name <span class="label label-default">Alert Badge</span></a>
-                        </li>
-                        <li>
-                            <a href="#">Alert Name <span class="label label-primary">Alert Badge</span></a>
-                        </li>
-                        <li>
-                            <a href="#">Alert Name <span class="label label-success">Alert Badge</span></a>
-                        </li>
-                        <li>
-                            <a href="#">Alert Name <span class="label label-info">Alert Badge</span></a>
-                        </li>
-                        <li>
-                            <a href="#">Alert Name <span class="label label-warning">Alert Badge</span></a>
-                        </li>
-                        <li>
-                            <a href="#">Alert Name <span class="label label-danger">Alert Badge</span></a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#">View All</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i> John Smith <b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li>
-                            <a href="#"><i class="fa fa-fw fa-user"></i> Profile</a>
-                        </li>
-                        <li>
-                            <a href="#"><i class="fa fa-fw fa-envelope"></i> Inbox</a>
-                        </li>
-                        <li>
-                            <a href="#"><i class="fa fa-fw fa-gear"></i> Settings</a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#"><i class="fa fa-fw fa-power-off"></i> Log Out</a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>*@
-
-            <!-- Sidebar Menu Items - These collapse to the responsive navigation menu on small screens -->
-            <div class="collapse navbar-collapse navbar-ex1-collapse">
-                <ul class="nav navbar-nav side-nav">
-                    <li class="active">
-                        <a href="@Url.Action("Index", "EightText")"><i ></i>八字</a>
-                    </li>
-                    @*<li>
-                        <a href="@Url.Action("GMDK", "EightText")"><i></i> 奇門遁甲</a>
-                    </li>*@
-                    @*<li>
-                        <a href="tables.html"><i class="fa fa-fw fa-table"></i> Tables</a>
-                    </li>
-                    <li>
-                        <a href="forms.html"><i class="fa fa-fw fa-edit"></i> Forms</a>
-                    </li>
-                    <li>
-                        <a href="bootstrap-elements.html"><i class="fa fa-fw fa-desktop"></i> Bootstrap Elements</a>
-                    </li>
-                    <li>
-                        <a href="bootstrap-grid.html"><i class="fa fa-fw fa-wrench"></i> Bootstrap Grid</a>
-                    </li>
-                    <li>
-                        <a href="javascript:;" data-toggle="collapse" data-target="#demo"><i class="fa fa-fw fa-arrows-v"></i> Dropdown <i class="fa fa-fw fa-caret-down"></i></a>
-                        <ul id="demo" class="collapse">
-                            <li>
-                                <a href="#">Dropdown Item</a>
-                            </li>
-                            <li>
-                                <a href="#">Dropdown Item</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="blank-page.html"><i class="fa fa-fw fa-file"></i> Blank Page</a>
-                    </li>
-                    <li>
-                        <a href="index-rtl.html"><i class="fa fa-fw fa-dashboard"></i> RTL Dashboard</a>
-                    </li>*@
-                </ul>
-            </div>
-            <!-- /.navbar-collapse -->
-        </nav>
-
-        <div id="page-wrapper">
-            @RenderBody()
-        </div>
-
-    </div>
-
-    <div id="divProgress" style="text-align: center; display: none; position: fixed; top: 50%; left: 50%;">
-        <img id="imgLoading" src="Images/loading.gif" />
-        <br />
-        <font color="#1B3563" size="2px">資料處理中</font>
-    </div>
-    <div id="divMaskFrame" style="background-color: #F2F4F7; display: none; left: 0px; position: absolute; top: 0px;" />
-
-    @Scripts.Render("~/bundles/bootstrap")
-    <!-- Morris Charts JavaScript -->
-    <script src="Scripts/plugins/morris/raphael.min.js"></script>
-    @*<script src="Scripts/plugins/morris/morris.min.js"></script>*@
-    @*<script src="Scripts/plugins/morris/morris-data.js"></script>*@
-
-    @RenderSection("scripts", required: false)
-</body>
-</html>
-
-
-
-
-
-<!DOCTYPE html>
-<html lang="zh">
-<head>
-    <meta charset="utf-8" />
-    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
-
-    <title>測試網</title>
-
-    <!-- Bootstrap Core CSS -->
-    <link href="~/Content/bootstrap.css" rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link href="~/Content/sb-admin.css" rel="stylesheet">
-
-    <!-- Morris Charts CSS -->
-    <link href="~/Content/plugins/morris.css" rel="stylesheet">
-
-    <!-- Custom Fonts -->
-    <link href="~/Content/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-
-    @Scripts.Render("~/bundles/jquery")
-
-    <script type="text/javascript">
-        function showProgressBar() {
-            showProgress();
-            showMaskFrame();
-        }
-
-        function showProgress() {
-            var pWidth = $(document).width();
-            var pHeight = $(window).height();
-            var progress = $('#divProgress');
-            progress.css({ 'z-index': 999999, 'top': (pHeight / 2) - (progress.height() / 2), 'left': (pWidth / 2) - (progress.width() / 2) });
-            progress.show();
-        }
-
-        function showMaskFrame() {
-            var mWidth = $(window).width();
-            var mHeight = $(document).height();
-            var maskFrame = $('#divMaskFrame');
-            maskFrame.css({ 'z-index': 999999, 'opacity': 0.7, 'width': mWidth, 'height': mHeight });
-            maskFrame.show();
-        }
-    </script>
-
-</head>
-<body style="margin-top:0;">
-
-    <div id="wrapper">
-
-        <!-- Navigation -->
-        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
-            <!-- Brand and toggle get grouped for better mobile display -->
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="@Url.Action("Index", "EightText")">測試網</a>
-            </div>
-            <!-- Top Menu Items -->
-            @*<ul class="nav navbar-right top-nav" style="display:none;">
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-envelope"></i> <b class="caret"></b></a>
-                    <ul class="dropdown-menu message-dropdown">
-                        <li class="message-preview">
-                            <a href="#">
-                                <div class="media">
-                                    <span class="pull-left">
-                                        <img class="media-object" src="http://placehold.it/50x50" alt="">
-                                    </span>
-                                    <div class="media-body">
-                                        <h5 class="media-heading"><strong>John Smith</strong>
-                                        </h5>
-                                        <p class="small text-muted"><i class="fa fa-clock-o"></i> Yesterday at 4:32 PM</p>
-                                        <p>Lorem ipsum dolor sit amet, consectetur...</p>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="message-preview">
-                            <a href="#">
-                                <div class="media">
-                                    <span class="pull-left">
-                                        <img class="media-object" src="http://placehold.it/50x50" alt="">
-                                    </span>
-                                    <div class="media-body">
-                                        <h5 class="media-heading"><strong>John Smith</strong>
-                                        </h5>
-                                        <p class="small text-muted"><i class="fa fa-clock-o"></i> Yesterday at 4:32 PM</p>
-                                        <p>Lorem ipsum dolor sit amet, consectetur...</p>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="message-preview">
-                            <a href="#">
-                                <div class="media">
-                                    <span class="pull-left">
-                                        <img class="media-object" src="http://placehold.it/50x50" alt="">
-                                    </span>
-                                    <div class="media-body">
-                                        <h5 class="media-heading"><strong>John Smith</strong>
-                                        </h5>
-                                        <p class="small text-muted"><i class="fa fa-clock-o"></i> Yesterday at 4:32 PM</p>
-                                        <p>Lorem ipsum dolor sit amet, consectetur...</p>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="message-footer">
-                            <a href="#">Read All New Messages</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-bell"></i> <b class="caret"></b></a>
-                    <ul class="dropdown-menu alert-dropdown">
-                        <li>
-                            <a href="#">Alert Name <span class="label label-default">Alert Badge</span></a>
-                        </li>
-                        <li>
-                            <a href="#">Alert Name <span class="label label-primary">Alert Badge</span></a>
-                        </li>
-                        <li>
-                            <a href="#">Alert Name <span class="label label-success">Alert Badge</span></a>
-                        </li>
-                        <li>
-                            <a href="#">Alert Name <span class="label label-info">Alert Badge</span></a>
-                        </li>
-                        <li>
-                            <a href="#">Alert Name <span class="label label-warning">Alert Badge</span></a>
-                        </li>
-                        <li>
-                            <a href="#">Alert Name <span class="label label-danger">Alert Badge</span></a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#">View All</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i> John Smith <b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li>
-                            <a href="#"><i class="fa fa-fw fa-user"></i> Profile</a>
-                        </li>
-                        <li>
-                            <a href="#"><i class="fa fa-fw fa-envelope"></i> Inbox</a>
-                        </li>
-                        <li>
-                            <a href="#"><i class="fa fa-fw fa-gear"></i> Settings</a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#"><i class="fa fa-fw fa-power-off"></i> Log Out</a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>*@
-
-            <!-- Sidebar Menu Items - These collapse to the responsive navigation menu on small screens -->
-            <div class="collapse navbar-collapse navbar-ex1-collapse">
-                <ul class="nav navbar-nav side-nav">
-                    <li class="active">
-                        <a href="@Url.Action("Index", "EightText")"><i ></i>八字</a>
-                    </li>
-                    @*<li>
-                        <a href="@Url.Action("GMDK", "EightText")"><i></i> 奇門遁甲</a>
-                    </li>*@
-                    @*<li>
-                        <a href="tables.html"><i class="fa fa-fw fa-table"></i> Tables</a>
-                    </li>
-                    <li>
-                        <a href="forms.html"><i class="fa fa-fw fa-edit"></i> Forms</a>
-                    </li>
-                    <li>
-                        <a href="bootstrap-elements.html"><i class="fa fa-fw fa-desktop"></i> Bootstrap Elements</a>
-                    </li>
-                    <li>
-                        <a href="bootstrap-grid.html"><i class="fa fa-fw fa-wrench"></i> Bootstrap Grid</a>
-                    </li>
-                    <li>
-                        <a href="javascript:;" data-toggle="collapse" data-target="#demo"><i class="fa fa-fw fa-arrows-v"></i> Dropdown <i class="fa fa-fw fa-caret-down"></i></a>
-                        <ul id="demo" class="collapse">
-                            <li>
-                                <a href="#">Dropdown Item</a>
-                            </li>
-                            <li>
-                                <a href="#">Dropdown Item</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="blank-page.html"><i class="fa fa-fw fa-file"></i> Blank Page</a>
-                    </li>
-                    <li>
-                        <a href="index-rtl.html"><i class="fa fa-fw fa-dashboard"></i> RTL Dashboard</a>
-                    </li>*@
-                </ul>
-            </div>
-            <!-- /.navbar-collapse -->
-        </nav>
-
-        <div id="page-wrapper">
-            @RenderBody()
-        </div>
-
-    </div>
-
-    <div id="divProgress" style="text-align: center; display: none; position: fixed; top: 50%; left: 50%;">
-        <img id="imgLoading" src="Images/loading.gif" />
-        <br />
-        <font color="#1B3563" size="2px">資料處理中</font>
-    </div>
-    <div id="divMaskFrame" style="background-color: #F2F4F7; display: none; left: 0px; position: absolute; top: 0px;" />
-
-    @Scripts.Render("~/bundles/bootstrap")
-    <!-- Morris Charts JavaScript -->
-    <script src="Scripts/plugins/morris/raphael.min.js"></script>
-    @*<script src="Scripts/plugins/morris/morris.min.js"></script>*@
-    @*<script src="Scripts/plugins/morris/morris-data.js"></script>*@
-
-    @RenderSection("scripts", required: false)
-</body>
-</html>
