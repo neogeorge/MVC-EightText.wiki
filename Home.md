@@ -1,5 +1,12 @@
 http://blog.miniasp.com/post/2007/11/12/Using-C-calculate-Chinese-Lunar-Calendar.aspx
 
+.container-fluid {
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
 ----------------------------Layout-----------------------------------
 <!DOCTYPE html>
 <html lang="zh">
@@ -471,7 +478,7 @@ http://blog.miniasp.com/post/2007/11/12/Using-C-calculate-Chinese-Lunar-Calendar
             <br />
         </div>
 
-        <div class="tab-pane container-fluid active" id="tab2">
+        <div class="tab-pane container-fluid" id="tab2">
             <table style="font-size:20px;margin-top:10px;">
                 <tr>
                     <td>
