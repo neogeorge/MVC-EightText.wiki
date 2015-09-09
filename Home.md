@@ -359,7 +359,10 @@ http://blog.miniasp.com/post/2007/11/12/Using-C-calculate-Chinese-Lunar-Calendar
             <a href="#tab2" data-toggle="tab">基本</a>
         </li>
         <li>
-            <a href="#tab3" data-toggle="tab">24節氣</a>
+            <a href="#tab3" data-toggle="tab">流年月</a>
+        </li>
+        <li>
+            <a href="#tab4" data-toggle="tab">24節氣</a>
         </li>
     </ul>
 
@@ -520,7 +523,163 @@ http://blog.miniasp.com/post/2007/11/12/Using-C-calculate-Chinese-Lunar-Calendar
             </table>
         </div>
 
-        <div class="tab-pane" id="tab3">
+        <div class="tab-pane container-fluid" id="tab3">
+            <h3>太歲神煞</h3>
+            <table style="font-size:16px;">
+                <tr>
+                    <td>吉神:
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFleetingGood + "</label>")
+                    </td>
+                </tr>
+                <tr>
+                    <td>兇神:
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFleetingBad + "</label>")
+                    </td>
+                </tr>
+            </table>
+
+            <h3>流月神煞</h3>
+             <table class="table" border="1" style="border-color: black;">
+                <tr>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">巳月</td>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">辰月</td>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">卯月</td>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">寅月</td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;"></td>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;"></td>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label'>" + Model.LabelFlowMonthT2 + "<br />" + Model.LabelFlowMonthD2 +  "<br />月</label>")
+                    </td>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label'>" + Model.LabelFlowMonthT1 + "<br />" + Model.LabelFlowMonthD1 +  "<br />月</label>")
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border-color: black; text-align: center; padding: 0;">吉神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">兇神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">吉神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">兇神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">吉神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">兇神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">吉神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">兇神</td>
+                </tr>
+                <tr>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthGood4 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthBad4 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthGood3 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthBad3 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthGood2 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthBad2 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthGood1 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthBad1 + "</label>")
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">酉月</td>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">申月</td>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">未月</td>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">午月</td>
+                </tr>
+                <tr>
+                    <td style="border-color: black; text-align: center; padding: 0;">吉神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">兇神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">吉神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">兇神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">吉神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">兇神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">吉神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">兇神</td>
+                </tr>
+                <tr>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthGood8 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthBad8 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthGood7 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthBad7 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthGood6 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthBad6 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthGood5 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthBad5 + "</label>")
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">丑月</td>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">子月</td>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">亥月</td>
+                    <td colspan="2" style="border-color: black; text-align: center; padding: 0;">戌月</td>
+                </tr>
+                <tr>
+                    <td style="border-color: black; text-align: center; padding: 0;">吉神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">兇神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">吉神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">兇神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">吉神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">兇神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">吉神</td>
+                    <td style="border-color: black; text-align: center; padding: 0;">兇神</td>
+                </tr>
+                <tr>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthGood12 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthBad12 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthGood11 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthBad11 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthGood10 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthBad10 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthGood9 + "</label>")
+                    </td>
+                    <td style="border-color: black; text-align: center; padding: 0;">
+                        @Html.Raw("<label class='control-label' style='vertical-align:top;'>" + Model.LabelFlowMonthBad9 + "</label>")
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="tab-pane" id="tab4">
             <h3 class="container-fluid">@Html.Label("Label24", Model.Label24 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })</h3>
             <table class="table" border="1" style="border-color: black;" id="tb24">
                 <tr>
@@ -991,6 +1150,58 @@ namespace EightTextMVC.Controllers
             public string LabelDayBetween { get; set; }
             public string LabelFetusT { get; set; }
             public string LabelFetusD { get; set; }
+            public string LabelFleetingGood { get; set; }
+            public string LabelFleetingBad { get; set; }
+            public string LabelFlowMonthGood1 { get; set; }
+            public string LabelFlowMonthGood2 { get; set; }
+            public string LabelFlowMonthGood3 { get; set; }
+            public string LabelFlowMonthGood4 { get; set; }
+            public string LabelFlowMonthGood5 { get; set; }
+            public string LabelFlowMonthGood6 { get; set; }
+            public string LabelFlowMonthGood7 { get; set; }
+            public string LabelFlowMonthGood8 { get; set; }
+            public string LabelFlowMonthGood9 { get; set; }
+            public string LabelFlowMonthGood10 { get; set; }
+            public string LabelFlowMonthGood11 { get; set; }
+            public string LabelFlowMonthGood12 { get; set; }
+            public string LabelFlowMonthBad1 { get; set; }
+            public string LabelFlowMonthBad2 { get; set; }
+            public string LabelFlowMonthBad3 { get; set; }
+            public string LabelFlowMonthBad4 { get; set; }
+            public string LabelFlowMonthBad5 { get; set; }
+            public string LabelFlowMonthBad6 { get; set; }
+            public string LabelFlowMonthBad7 { get; set; }
+            public string LabelFlowMonthBad8 { get; set; }
+            public string LabelFlowMonthBad9 { get; set; }
+            public string LabelFlowMonthBad10 { get; set; }
+            public string LabelFlowMonthBad11 { get; set; }
+            public string LabelFlowMonthBad12 { get; set; }
+            public string LabelLuYuan { get; set; }
+            public string LabelWenchang { get; set; }
+            public string LabelFlowMonthT1 { get; set; }
+            public string LabelFlowMonthT2 { get; set; }
+            public string LabelFlowMonthT3 { get; set; }
+            public string LabelFlowMonthT4 { get; set; }
+            public string LabelFlowMonthT5 { get; set; }
+            public string LabelFlowMonthT6 { get; set; }
+            public string LabelFlowMonthT7 { get; set; }
+            public string LabelFlowMonthT8 { get; set; }
+            public string LabelFlowMonthT9 { get; set; }
+            public string LabelFlowMonthT10 { get; set; }
+            public string LabelFlowMonthT11 { get; set; }
+            public string LabelFlowMonthT12 { get; set; }
+            public string LabelFlowMonthD1 { get; set; }
+            public string LabelFlowMonthD2 { get; set; }
+            public string LabelFlowMonthD3 { get; set; }
+            public string LabelFlowMonthD4 { get; set; }
+            public string LabelFlowMonthD5 { get; set; }
+            public string LabelFlowMonthD6 { get; set; }
+            public string LabelFlowMonthD7 { get; set; }
+            public string LabelFlowMonthD8 { get; set; }
+            public string LabelFlowMonthD9 { get; set; }
+            public string LabelFlowMonthD10 { get; set; }
+            public string LabelFlowMonthD11 { get; set; }
+            public string LabelFlowMonthD12 { get; set; }
         }
 
         #endregion
@@ -1058,6 +1269,17 @@ namespace EightTextMVC.Controllers
 
             GetFetus(ref model);
 
+            GetFleetingShenSha(ref model);
+
+            GetFlowMonthShenSha(ref model);
+
+            string nowTStr = model.ddlYear.Substring(DateTime.Now.Year.ToString().Length - 1, 1);
+            string nowT = GetYearT(nowTStr);
+
+            model.LabelFlowMonthD1 = "寅";
+            model.LabelFlowMonthT1 = GetMonthT(nowT, model.LabelFlowMonthD1);
+            GetFlowMonthShenShaText(ref model);
+
             #endregion
 
             #region Get Dayun
@@ -1092,7 +1314,7 @@ namespace EightTextMVC.Controllers
                 }
             }
 
-            GetTex(model, iMonthT, iMonthD, isBack);
+            GetTex(ref model, iMonthT, iMonthD, isBack);
             GetN(ref model, isBack);
 
             #endregion
@@ -1897,6 +2119,7 @@ namespace EightTextMVC.Controllers
                     break;
                 case "卯":
                     result = "乙";
+                    tenGodStr = GetTenGod(mainStr, "乙");
                     break;
                 case "辰":
                     result = "戊<br/><br/>乙<br/><br/>癸";
@@ -1956,7 +2179,7 @@ namespace EightTextMVC.Controllers
             return (num % 2 == 1);
         }
 
-        private void GetTex(EightText model, int i1, int i2, bool isBack)
+        private void GetTex(ref EightText model, int i1, int i2, bool isBack)
         {
             for (int lblCount = 1; lblCount <= 16; lblCount++)
             {
@@ -2887,6 +3110,3696 @@ namespace EightTextMVC.Controllers
             { return ""; };
         }
 
+        #endregion
+
+        #region Get Shen Sha
+
+        private void GetFleetingShenSha(ref EightText model)
+        {
+            int num = DateTime.Now.Year % 12;
+            string fleetingD = GetYearD(num.ToString());
+
+            switch (model.LabelE2) //生年
+            {
+                case "子":
+                    #region 子
+                    switch (fleetingD)
+                    {
+                        case "子":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "太歲<br/>劍鋒";
+                            break;
+                        case "丑":
+                            model.LabelFleetingGood = "太陽";
+                            model.LabelFleetingBad = "天空";
+                            break;
+                        case "寅":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "喪門";
+                            break;
+                        case "卯":
+                            model.LabelFleetingGood = "太陰<br/>紅鸞";
+                            model.LabelFleetingBad = "勾神";
+                            break;
+                        case "辰":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "五鬼<br/>官符<br/>披頭";
+                            break;
+                        case "巳":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "死符<br/>小耗";
+                            break;
+                        case "午":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "歲破<br/>大耗<br/>天哭";
+                            break;
+                        case "未":
+                            model.LabelFleetingGood = "龍德";
+                            model.LabelFleetingBad = "天厄";
+                            break;
+                        case "申":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "白虎<br/>飛廉";
+                            break;
+                        case "酉":
+                            model.LabelFleetingGood = "福星<br/>天喜";
+                            model.LabelFleetingBad = "卷舌";
+                            break;
+                        case "戌":
+                            model.LabelFleetingGood = "解神";
+                            model.LabelFleetingBad = "天狗<br/>吊客<br/>血刃";
+                            break;
+                        case "亥":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "病符";
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "丑":
+                    #region 丑
+                    switch (fleetingD)
+                    {
+                        case "子":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "病符";
+                            break;
+                        case "丑":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "太歲<br/>劍鋒";
+                            break;
+                        case "寅":
+                            model.LabelFleetingGood = "太陽<br/>紅鸞";
+                            model.LabelFleetingBad = "天空";
+                            break;
+                        case "卯":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "喪門<br/>披頭";
+                            break;
+                        case "辰":
+                            model.LabelFleetingGood = "太陰";
+                            model.LabelFleetingBad = "勾神";
+                            break;
+                        case "巳":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "五鬼<br/>官符<br/>天哭";
+                            break;
+                        case "午":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "死符<br/>小耗";
+                            break;
+                        case "未":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "歲破<br/>大耗";
+                            break;
+                        case "申":
+                            model.LabelFleetingGood = "龍德<br/>天喜";
+                            model.LabelFleetingBad = "天厄";
+                            break;
+                        case "酉":
+                            model.LabelFleetingGood = "解神";
+                            model.LabelFleetingBad = "白虎<br/>飛廉<br/>血刃";
+                            break;
+                        case "戌":
+                            model.LabelFleetingGood = "福星";
+                            model.LabelFleetingBad = "卷舌";
+                            break;
+                        case "亥":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "天狗<br/>吊客";
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "寅":
+                    #region 寅
+                    switch (fleetingD)
+                    {
+                        case "子":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "天狗<br/>吊客";
+                            break;
+                        case "丑":
+                            model.LabelFleetingGood = "紅鸞";
+                            model.LabelFleetingBad = "病符";
+                            break;
+                        case "寅":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "太歲<br/>劍鋒<br/>披頭";
+                            break;
+                        case "卯":
+                            model.LabelFleetingGood = "太陽";
+                            model.LabelFleetingBad = "天空";
+                            break;
+                        case "辰":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "喪門<br/>天哭";
+                            break;
+                        case "巳":
+                            model.LabelFleetingGood = "太陰";
+                            model.LabelFleetingBad = "勾神";
+                            break;
+                        case "午":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "五鬼<br/>官符";
+                            break;
+                        case "未":
+                            model.LabelFleetingGood = "天喜";
+                            model.LabelFleetingBad = "死符<br/>小耗";
+                            break;
+                        case "申":
+                            model.LabelFleetingGood = "解神";
+                            model.LabelFleetingBad = "歲破<br/>大耗<br/>血刃";
+                            break;
+                        case "酉":
+                            model.LabelFleetingGood = "龍德";
+                            model.LabelFleetingBad = "天厄";
+                            break;
+                        case "戌":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "白虎<br/>飛廉";
+                            break;
+                        case "亥":
+                            model.LabelFleetingGood = "福星";
+                            model.LabelFleetingBad = "卷舌";
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "卯":
+                    #region 卯
+                    switch (fleetingD)
+                    {
+                        case "子":
+                            model.LabelFleetingGood = "福星<br/>紅鸞";
+                            model.LabelFleetingBad = "卷舌";
+                            break;
+                        case "丑":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "天狗<br/>吊客<br/>披頭";
+                            break;
+                        case "寅":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "病符";
+                            break;
+                        case "卯":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "太歲<br/>劍鋒<br/>天哭";
+                            break;
+                        case "辰":
+                            model.LabelFleetingGood = "太陽";
+                            model.LabelFleetingBad = "天空";
+                            break;
+                        case "巳":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "喪門";
+                            break;
+                        case "午":
+                            model.LabelFleetingGood = "太陰<br/>天喜";
+                            model.LabelFleetingBad = "勾神";
+                            break;
+                        case "未":
+                            model.LabelFleetingGood = "解神";
+                            model.LabelFleetingBad = "五鬼<br/>官符<br/>血刃";
+                            break;
+                        case "申":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "死符<br/>小耗";
+                            break;
+                        case "酉":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "歲破<br/>大耗";
+                            break;
+                        case "戌":
+                            model.LabelFleetingGood = "龍德";
+                            model.LabelFleetingBad = "天厄";
+                            break;
+                        case "亥":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "白虎<br/>飛廉";
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "辰":
+                    #region 辰
+                    switch (fleetingD)
+                    {
+                        case "子":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "白虎<br/>飛廉<br/>披頭";
+                            break;
+                        case "丑":
+                            model.LabelFleetingGood = "福星";
+                            model.LabelFleetingBad = "卷舌";
+                            break;
+                        case "寅":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "天狗<br/>吊客<br/>天哭";
+                            break;
+                        case "卯":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "病符";
+                            break;
+                        case "辰":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "太歲<br/>劍鋒";
+                            break;
+                        case "巳":
+                            model.LabelFleetingGood = "太陽<br/>天喜";
+                            model.LabelFleetingBad = "天空";
+                            break;
+                        case "午":
+                            model.LabelFleetingGood = "解神";
+                            model.LabelFleetingBad = "喪門<br/>血刃";
+                            break;
+                        case "未":
+                            model.LabelFleetingGood = "太陰";
+                            model.LabelFleetingBad = "勾神";
+                            break;
+                        case "申":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "五鬼<br/>官符";
+                            break;
+                        case "酉":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "死符<br/>小耗";
+                            break;
+                        case "戌":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "歲破<br/>大耗";
+                            break;
+                        case "亥":
+                            model.LabelFleetingGood = "龍德<br/>紅鸞";
+                            model.LabelFleetingBad = "天厄";
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "巳":
+                    #region 巳
+                    switch (fleetingD)
+                    {
+                        case "子":
+                            model.LabelFleetingGood = "龍德";
+                            model.LabelFleetingBad = "天厄";
+                            break;
+                        case "丑":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "白虎<br/>飛廉<br/>天哭";
+                            break;
+                        case "寅":
+                            model.LabelFleetingGood = "福星";
+                            model.LabelFleetingBad = "卷舌";
+                            break;
+                        case "卯":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "天狗<br/>吊客";
+                            break;
+                        case "辰":
+                            model.LabelFleetingGood = "天喜";
+                            model.LabelFleetingBad = "病符";
+                            break;
+                        case "巳":
+                            model.LabelFleetingGood = "解神";
+                            model.LabelFleetingBad = "太歲<br/>劍鋒<br/>血刃";
+                            break;
+                        case "午":
+                            model.LabelFleetingGood = "太陽";
+                            model.LabelFleetingBad = "天空";
+                            break;
+                        case "未":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "喪門";
+                            break;
+                        case "申":
+                            model.LabelFleetingGood = "太陰";
+                            model.LabelFleetingBad = "勾神";
+                            break;
+                        case "酉":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "五鬼<br/>官符";
+                            break;
+                        case "戌":
+                            model.LabelFleetingGood = "紅鸞";
+                            model.LabelFleetingBad = "死符<br/>小耗";
+                            break;
+                        case "亥":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "歲破<br/>大耗<br/>披頭";
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "午":
+                    #region 午
+                    switch (fleetingD)
+                    {
+                        case "子":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "歲破<br/>大耗<br/>天哭";
+                            break;
+                        case "丑":
+                            model.LabelFleetingGood = "龍德";
+                            model.LabelFleetingBad = "天厄";
+                            break;
+                        case "寅":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "白虎<br/>飛廉";
+                            break;
+                        case "卯":
+                            model.LabelFleetingGood = "福星<br/>天喜";
+                            model.LabelFleetingBad = "卷舌";
+                            break;
+                        case "辰":
+                            model.LabelFleetingGood = "解神";
+                            model.LabelFleetingBad = "天狗<br/>吊客<br/>血刃";
+                            break;
+                        case "巳":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "病符";
+                            break;
+                        case "午":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "太歲<br/>劍鋒";
+                            break;
+                        case "未":
+                            model.LabelFleetingGood = "太陽";
+                            model.LabelFleetingBad = "天空";
+                            break;
+                        case "申":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "喪門";
+                            break;
+                        case "酉":
+                            model.LabelFleetingGood = "太陰<br/>紅鸞";
+                            model.LabelFleetingBad = "勾神";
+                            break;
+                        case "戌":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "五鬼<br/>官符<br/>披頭";
+                            break;
+                        case "亥":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "死符<br/>小耗";
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "未":
+                    #region 未
+                    switch (fleetingD)
+                    {
+                        case "子":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "死符<br/>小耗";
+                            break;
+                        case "丑":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "歲破<br/>大耗";
+                            break;
+                        case "寅":
+                            model.LabelFleetingGood = "龍德<br/>天喜";
+                            model.LabelFleetingBad = "天厄";
+                            break;
+                        case "卯":
+                            model.LabelFleetingGood = "解神";
+                            model.LabelFleetingBad = "白虎<br/>飛廉<br/>血刃";
+                            break;
+                        case "辰":
+                            model.LabelFleetingGood = "福星";
+                            model.LabelFleetingBad = "卷舌";
+                            break;
+                        case "巳":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "天狗<br/>吊客";
+                            break;
+                        case "午":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "病符";
+                            break;
+                        case "未":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "太歲<br/>劍鋒";
+                            break;
+                        case "申":
+                            model.LabelFleetingGood = "太陽<br/>紅鸞";
+                            model.LabelFleetingBad = "天空";
+                            break;
+                        case "酉":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "喪門<br/>披頭";
+                            break;
+                        case "戌":
+                            model.LabelFleetingGood = "太陰";
+                            model.LabelFleetingBad = "勾神";
+                            break;
+                        case "亥":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "五鬼<br/>官符<br/>天哭";
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "申":
+                    #region 申
+                    switch (fleetingD)
+                    {
+                        case "子":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "五鬼<br/>官符";
+                            break;
+                        case "丑":
+                            model.LabelFleetingGood = "天喜";
+                            model.LabelFleetingBad = "死符<br/>小耗";
+                            break;
+                        case "寅":
+                            model.LabelFleetingGood = "解神";
+                            model.LabelFleetingBad = "歲破<br/>大耗<br/>血刃";
+                            break;
+                        case "卯":
+                            model.LabelFleetingGood = "龍德";
+                            model.LabelFleetingBad = "天厄";
+                            break;
+                        case "辰":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "白虎<br/>飛廉";
+                            break;
+                        case "巳":
+                            model.LabelFleetingGood = "福星";
+                            model.LabelFleetingBad = "卷舌";
+                            break;
+                        case "午":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "天狗<br/>吊客";
+                            break;
+                        case "未":
+                            model.LabelFleetingGood = "紅鸞";
+                            model.LabelFleetingBad = "病符";
+                            break;
+                        case "申":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "太歲<br/>劍鋒<br/>披頭";
+                            break;
+                        case "酉":
+                            model.LabelFleetingGood = "太陽";
+                            model.LabelFleetingBad = "天空";
+                            break;
+                        case "戌":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "喪門<br/>天哭";
+                            break;
+                        case "亥":
+                            model.LabelFleetingGood = "太陰";
+                            model.LabelFleetingBad = "勾神";
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "酉":
+                    #region 酉
+                    switch (fleetingD)
+                    {
+                        case "子":
+                            model.LabelFleetingGood = "太陰<br/>天喜";
+                            model.LabelFleetingBad = "勾神";
+                            break;
+                        case "丑":
+                            model.LabelFleetingGood = "解神";
+                            model.LabelFleetingBad = "五鬼<br/>官符<br/>血刃";
+                            break;
+                        case "寅":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "死符<br/>小耗";
+                            break;
+                        case "卯":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "歲破<br/>大耗";
+                            break;
+                        case "辰":
+                            model.LabelFleetingGood = "龍德";
+                            model.LabelFleetingBad = "天厄";
+                            break;
+                        case "巳":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "白虎<br/>飛廉";
+                            break;
+                        case "午":
+                            model.LabelFleetingGood = "福星<br/>紅鸞";
+                            model.LabelFleetingBad = "卷舌";
+                            break;
+                        case "未":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "天狗<br/>吊客<br/>披頭";
+                            break;
+                        case "申":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "病符";
+                            break;
+                        case "酉":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "太歲<br/>劍鋒<br/>天哭";
+                            break;
+                        case "戌":
+                            model.LabelFleetingGood = "太陽";
+                            model.LabelFleetingBad = "天空";
+                            break;
+                        case "亥":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "喪門";
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "戌":
+                    #region 戌
+                    switch (fleetingD)
+                    {
+                        case "子":
+                            model.LabelFleetingGood = "解神";
+                            model.LabelFleetingBad = "喪門<br/>血刃";
+                            break;
+                        case "丑":
+                            model.LabelFleetingGood = "太陰";
+                            model.LabelFleetingBad = "勾神";
+                            break;
+                        case "寅":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "五鬼<br/>官符";
+                            break;
+                        case "卯":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "死符<br/>小耗";
+                            break;
+                        case "辰":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "歲破<br/>大耗";
+                            break;
+                        case "巳":
+                            model.LabelFleetingGood = "龍德<br/>紅鸞";
+                            model.LabelFleetingBad = "天厄";
+                            break;
+                        case "午":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "白虎<br/>飛廉<br/>披頭";
+                            break;
+                        case "未":
+                            model.LabelFleetingGood = "福星";
+                            model.LabelFleetingBad = "卷舌";
+                            break;
+                        case "申":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "天狗<br/>吊客<br/>天哭";
+                            break;
+                        case "酉":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "病符";
+                            break;
+                        case "戌":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "太歲<br/>劍鋒";
+                            break;
+                        case "亥":
+                            model.LabelFleetingGood = "太陽<br/>天喜";
+                            model.LabelFleetingBad = "天空";
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "亥":
+                    #region 亥
+                    switch (fleetingD)
+                    {
+                        case "子":
+                            model.LabelFleetingGood = "太陽";
+                            model.LabelFleetingBad = "天空";
+                            break;
+                        case "丑":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "喪門";
+                            break;
+                        case "寅":
+                            model.LabelFleetingGood = "太陰";
+                            model.LabelFleetingBad = "勾神";
+                            break;
+                        case "卯":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "五鬼<br/>官符";
+                            break;
+                        case "辰":
+                            model.LabelFleetingGood = "紅鸞";
+                            model.LabelFleetingBad = "死符<br/>小耗";
+                            break;
+                        case "巳":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "歲破<br/>大耗<br/>披頭";
+                            break;
+                        case "午":
+                            model.LabelFleetingGood = "龍德";
+                            model.LabelFleetingBad = "天厄";
+                            break;
+                        case "未":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "白虎<br/>飛廉<br/>天哭";
+                            break;
+                        case "申":
+                            model.LabelFleetingGood = "福星";
+                            model.LabelFleetingBad = "卷舌";
+                            break;
+                        case "酉":
+                            model.LabelFleetingGood = string.Empty;
+                            model.LabelFleetingBad = "天狗<br/>吊客";
+                            break;
+                        case "戌":
+                            model.LabelFleetingGood = "天喜";
+                            model.LabelFleetingBad = "病符";
+                            break;
+                        case "亥":
+                            model.LabelFleetingGood = "解神";
+                            model.LabelFleetingBad = "太歲<br/>劍鋒<br/>血刃";
+                            break;
+                    }
+                    #endregion
+                    break;
+            }
+        }
+
+        private void GetFlowMonthShenSha(ref EightText model)
+        {
+            int num = (DateTime.Now.Year -1) % 12;
+            string fleetingD = GetYearD(num.ToString());
+
+            switch (fleetingD)
+            {
+                case "子":
+                    #region 子
+
+                    #region LuYuan&&Wenchang
+                    switch (model.LabelE1)
+                    {
+                        case "甲":
+                            model.LabelLuYuan = "寅";
+                            model.LabelWenchang = "巳";
+                            break;
+                        case "丙":
+                            model.LabelLuYuan = "巳";
+                            model.LabelWenchang = "申";
+                            break;
+                        case "戊":
+                            model.LabelLuYuan = "巳";
+                            model.LabelWenchang = "申";
+                            break;
+                        case "庚":
+                            model.LabelLuYuan = "申";
+                            model.LabelWenchang = "亥";
+                            break;
+                        case "壬":
+                            model.LabelLuYuan = "亥";
+                            model.LabelWenchang = "寅";
+                            break;
+                    }
+                    #endregion
+
+                    switch (model.LabelLifePalaceD)
+                    {
+                        case "子":
+                            #region 子
+                            model.LabelFlowMonthGood1 = "將星";
+                            model.LabelFlowMonthBad1 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood2 = "玉堂<br/>歲合<br/>太陽<br/>扳鞍";
+                            model.LabelFlowMonthBad2 = "陰氣<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood3 = "驛馬";
+                            model.LabelFlowMonthBad3 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood4 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad4 = "貫索<br/>六害<br/>勾神<br/>卒暴";
+                            model.LabelFlowMonthGood5 = "三台";
+                            model.LabelFlowMonthBad5 = "披頭<br/>五鬼<br/>飛符<br/>官符<br/>華蓋<br/>黃旛";
+                            model.LabelFlowMonthGood6 = "月德";
+                            model.LabelFlowMonthBad6 = "劫殺<br/>的殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood7 = "月空";
+                            model.LabelFlowMonthBad7 = "大耗<br/>災殺<br/>闌干<br/>天哭<br/>歲破<br/>病符<br/>囚獄";
+                            model.LabelFlowMonthGood8 = "紫微<br/>龍德<br/>地解";
+                            model.LabelFlowMonthBad8 = "暴敗<br/>天殺<br/>歲殺<br/>天厄";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "地殺<br/>白虎<br/>飛廉<br/>大殺<br/>指背";
+                            model.LabelFlowMonthGood10 = "天德<br/>天喜<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad10 = "年殺<br/>卷舌<br/>披麻<br/>咸池";
+                            model.LabelFlowMonthGood11 = "解神<br/>天解<br/>八座";
+                            model.LabelFlowMonthBad11 = "寡宿<br/>天狗<br/>豹尾<br/>血刃<br/>吊客<br/>月殺<br/>吞陷<br/>浮沉";
+                            model.LabelFlowMonthGood12 = "陌越";
+                            model.LabelFlowMonthBad12 = "亡神<br/>病殺<br/>天官<br/>天符";
+                            #endregion
+                            break;
+                        case "丑":
+                            #region 丑
+                            model.LabelFlowMonthGood1 = "玉堂<br/>歲合<br/>太陽<br/>扳鞍";
+                            model.LabelFlowMonthBad1 = "陰氣<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood2 = "驛馬";
+                            model.LabelFlowMonthBad2 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood3 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad3 = "貫索<br/>六害<br/>勾神<br/>卒暴";
+                            model.LabelFlowMonthGood4 = "三台";
+                            model.LabelFlowMonthBad4 = "披頭<br/>五鬼<br/>飛符<br/>官符<br/>華蓋<br/>黃旛";
+                            model.LabelFlowMonthGood5 = "月德";
+                            model.LabelFlowMonthBad5 = "劫殺<br/>的殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood6 = "月空";
+                            model.LabelFlowMonthBad6 = "大耗<br/>災殺<br/>闌干<br/>天哭<br/>歲破<br/>病符<br/>囚獄";
+                            model.LabelFlowMonthGood7 = "紫微<br/>龍德<br/>地解";
+                            model.LabelFlowMonthBad7 = "暴敗<br/>天殺<br/>歲殺<br/>天厄";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "地殺<br/>白虎<br/>飛廉<br/>大殺<br/>指背";
+                            model.LabelFlowMonthGood9 = "天德<br/>天喜<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad9 = "年殺<br/>卷舌<br/>披麻<br/>咸池";
+                            model.LabelFlowMonthGood10 = "解神<br/>天解<br/>八座";
+                            model.LabelFlowMonthBad10 = "寡宿<br/>天狗<br/>豹尾<br/>血刃<br/>吊客<br/>月殺<br/>吞陷<br/>浮沉";
+                            model.LabelFlowMonthGood11 = "陌越";
+                            model.LabelFlowMonthBad11 = "亡神<br/>病殺<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood12 = "將星";
+                            model.LabelFlowMonthBad12 = "劍鋒<br/>太歲<br/>伏尸";
+                            #endregion
+                            break;
+                        case "寅":
+                            #region 寅
+                            model.LabelFlowMonthGood1 = "驛馬";
+                            model.LabelFlowMonthBad1 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood2 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad2 = "貫索<br/>六害<br/>勾神<br/>卒暴";
+                            model.LabelFlowMonthGood3 = "三台";
+                            model.LabelFlowMonthBad3 = "披頭<br/>五鬼<br/>飛符<br/>官符<br/>華蓋<br/>黃旛";
+                            model.LabelFlowMonthGood4 = "月德";
+                            model.LabelFlowMonthBad4 = "劫殺<br/>的殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood5 = "月空";
+                            model.LabelFlowMonthBad5 = "大耗<br/>災殺<br/>闌干<br/>天哭<br/>歲破<br/>病符<br/>囚獄";
+                            model.LabelFlowMonthGood6 = "紫微<br/>龍德<br/>地解";
+                            model.LabelFlowMonthBad6 = "暴敗<br/>天殺<br/>歲殺<br/>天厄";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "地殺<br/>白虎<br/>飛廉<br/>大殺<br/>指背";
+                            model.LabelFlowMonthGood8 = "天德<br/>天喜<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad8 = "年殺<br/>卷舌<br/>披麻<br/>咸池";
+                            model.LabelFlowMonthGood9 = "解神<br/>天解<br/>八座";
+                            model.LabelFlowMonthBad9 = "寡宿<br/>天狗<br/>豹尾<br/>血刃<br/>吊客<br/>月殺<br/>吞陷<br/>浮沉";
+                            model.LabelFlowMonthGood10 = "陌越";
+                            model.LabelFlowMonthBad10 = "亡神<br/>病殺<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood11 = "將星";
+                            model.LabelFlowMonthBad11 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood12 = "玉堂<br/>歲合<br/>太陽<br/>扳鞍";
+                            model.LabelFlowMonthBad12 = "陰氣<br/>天空<br/>晦氣";
+                            #endregion
+                            break;
+                        case "卯":
+                            #region 卯
+                            model.LabelFlowMonthGood1 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad1 = "貫索<br/>六害<br/>勾神<br/>卒暴";
+                            model.LabelFlowMonthGood2 = "三台";
+                            model.LabelFlowMonthBad2 = "披頭<br/>五鬼<br/>飛符<br/>官符<br/>華蓋<br/>黃旛";
+                            model.LabelFlowMonthGood3 = "月德";
+                            model.LabelFlowMonthBad3 = "劫殺<br/>的殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood4 = "月空";
+                            model.LabelFlowMonthBad4 = "大耗<br/>災殺<br/>闌干<br/>天哭<br/>歲破<br/>病符<br/>囚獄";
+                            model.LabelFlowMonthGood5 = "紫微<br/>龍德<br/>地解";
+                            model.LabelFlowMonthBad5 = "暴敗<br/>天殺<br/>歲殺<br/>天厄";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "地殺<br/>白虎<br/>飛廉<br/>大殺<br/>指背";
+                            model.LabelFlowMonthGood7 = "天德<br/>天喜<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad7 = "年殺<br/>卷舌<br/>披麻<br/>咸池";
+                            model.LabelFlowMonthGood8 = "解神<br/>天解<br/>八座";
+                            model.LabelFlowMonthBad8 = "寡宿<br/>天狗<br/>豹尾<br/>血刃<br/>吊客<br/>月殺<br/>吞陷<br/>浮沉";
+                            model.LabelFlowMonthGood9 = "陌越";
+                            model.LabelFlowMonthBad9 = "亡神<br/>病殺<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood10 = "將星";
+                            model.LabelFlowMonthBad10 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood11 = "玉堂<br/>歲合<br/>太陽<br/>扳鞍";
+                            model.LabelFlowMonthBad11 = "陰氣<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood12 = "驛馬";
+                            model.LabelFlowMonthBad12 = "孤神<br/>喪門<br/>地喪";
+                            #endregion
+                            break;
+                        case "辰":
+                            #region 辰
+                            model.LabelFlowMonthGood1 = "三台";
+                            model.LabelFlowMonthBad1 = "披頭<br/>五鬼<br/>飛符<br/>官符<br/>華蓋<br/>黃旛";
+                            model.LabelFlowMonthGood2 = "月德";
+                            model.LabelFlowMonthBad2 = "劫殺<br/>的殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood3 = "月空";
+                            model.LabelFlowMonthBad3 = "大耗<br/>災殺<br/>闌干<br/>天哭<br/>歲破<br/>病符<br/>囚獄";
+                            model.LabelFlowMonthGood4 = "紫微<br/>龍德<br/>地解";
+                            model.LabelFlowMonthBad4 = "暴敗<br/>天殺<br/>歲殺<br/>天厄";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "地殺<br/>白虎<br/>飛廉<br/>大殺<br/>指背";
+                            model.LabelFlowMonthGood6 = "天德<br/>天喜<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad6 = "年殺<br/>卷舌<br/>披麻<br/>咸池";
+                            model.LabelFlowMonthGood7 = "解神<br/>天解<br/>八座";
+                            model.LabelFlowMonthBad7 = "寡宿<br/>天狗<br/>豹尾<br/>血刃<br/>吊客<br/>月殺<br/>吞陷<br/>浮沉";
+                            model.LabelFlowMonthGood8 = "陌越";
+                            model.LabelFlowMonthBad8 = "亡神<br/>病殺<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood9 = "將星";
+                            model.LabelFlowMonthBad9 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood10 = "玉堂<br/>歲合<br/>太陽<br/>扳鞍";
+                            model.LabelFlowMonthBad10 = "陰氣<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood11 = "驛馬";
+                            model.LabelFlowMonthBad11 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood12 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad12 = "貫索<br/>六害<br/>勾神<br/>卒暴";
+                            #endregion
+                            break;
+                        case "巳":
+                            #region 巳
+                            model.LabelFlowMonthGood1 = "月德";
+                            model.LabelFlowMonthBad1 = "劫殺<br/>的殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood2 = "月空";
+                            model.LabelFlowMonthBad2 = "大耗<br/>災殺<br/>闌干<br/>天哭<br/>歲破<br/>病符<br/>囚獄";
+                            model.LabelFlowMonthGood3 = "紫微<br/>龍德<br/>地解";
+                            model.LabelFlowMonthBad3 = "暴敗<br/>天殺<br/>歲殺<br/>天厄";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "地殺<br/>白虎<br/>飛廉<br/>大殺<br/>指背";
+                            model.LabelFlowMonthGood5 = "天德<br/>天喜<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad5 = "年殺<br/>卷舌<br/>披麻<br/>咸池";
+                            model.LabelFlowMonthGood6 = "解神<br/>天解<br/>八座";
+                            model.LabelFlowMonthBad6 = "寡宿<br/>天狗<br/>豹尾<br/>血刃<br/>吊客<br/>月殺<br/>吞陷<br/>浮沉";
+                            model.LabelFlowMonthGood7 = "陌越";
+                            model.LabelFlowMonthBad7 = "亡神<br/>病殺<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood8 = "將星";
+                            model.LabelFlowMonthBad8 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood9 = "玉堂<br/>歲合<br/>太陽<br/>扳鞍";
+                            model.LabelFlowMonthBad9 = "陰氣<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood10 = "驛馬";
+                            model.LabelFlowMonthBad10 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood11 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad11 = "貫索<br/>六害<br/>勾神<br/>卒暴";
+                            model.LabelFlowMonthGood12 = "三台";
+                            model.LabelFlowMonthBad12 = "披頭<br/>五鬼<br/>飛符<br/>官符<br/>華蓋<br/>黃旛";
+                            #endregion
+                            break;
+                        case "午":
+                            #region 午
+                            model.LabelFlowMonthGood1 = "月空";
+                            model.LabelFlowMonthBad1 = "大耗<br/>災殺<br/>闌干<br/>天哭<br/>歲破<br/>病符<br/>囚獄";
+                            model.LabelFlowMonthGood2 = "紫微<br/>龍德<br/>地解";
+                            model.LabelFlowMonthBad2 = "暴敗<br/>天殺<br/>歲殺<br/>天厄";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "地殺<br/>白虎<br/>飛廉<br/>大殺<br/>指背";
+                            model.LabelFlowMonthGood4 = "天德<br/>天喜<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad4 = "年殺<br/>卷舌<br/>披麻<br/>咸池";
+                            model.LabelFlowMonthGood5 = "解神<br/>天解<br/>八座";
+                            model.LabelFlowMonthBad5 = "寡宿<br/>天狗<br/>豹尾<br/>血刃<br/>吊客<br/>月殺<br/>吞陷<br/>浮沉";
+                            model.LabelFlowMonthGood6 = "陌越";
+                            model.LabelFlowMonthBad6 = "亡神<br/>病殺<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood7 = "將星";
+                            model.LabelFlowMonthBad7 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood8 = "玉堂<br/>歲合<br/>太陽<br/>扳鞍";
+                            model.LabelFlowMonthBad8 = "陰氣<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood9 = "驛馬";
+                            model.LabelFlowMonthBad9 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood10 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad10 = "貫索<br/>六害<br/>勾神<br/>卒暴";
+                            model.LabelFlowMonthGood11 = "三台";
+                            model.LabelFlowMonthBad11 = "披頭<br/>五鬼<br/>飛符<br/>官符<br/>華蓋<br/>黃旛";
+                            model.LabelFlowMonthGood12 = "月德";
+                            model.LabelFlowMonthBad12 = "劫殺<br/>的殺<br/>死符<br/>小耗";
+                            #endregion
+                            break;
+                        case "未":
+                            #region 未
+                            model.LabelFlowMonthGood1 = "紫微<br/>龍德<br/>地解";
+                            model.LabelFlowMonthBad1 = "暴敗<br/>天殺<br/>歲殺<br/>天厄";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "地殺<br/>白虎<br/>飛廉<br/>大殺<br/>指背";
+                            model.LabelFlowMonthGood3 = "天德<br/>天喜<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad3 = "年殺<br/>卷舌<br/>披麻<br/>咸池";
+                            model.LabelFlowMonthGood4 = "解神<br/>天解<br/>八座";
+                            model.LabelFlowMonthBad4 = "寡宿<br/>天狗<br/>豹尾<br/>血刃<br/>吊客<br/>月殺<br/>吞陷<br/>浮沉";
+                            model.LabelFlowMonthGood5 = "陌越";
+                            model.LabelFlowMonthBad5 = "亡神<br/>病殺<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood6 = "將星";
+                            model.LabelFlowMonthBad6 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood7 = "玉堂<br/>歲合<br/>太陽<br/>扳鞍";
+                            model.LabelFlowMonthBad7 = "陰氣<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood8 = "驛馬";
+                            model.LabelFlowMonthBad8 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood9 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad9 = "貫索<br/>六害<br/>勾神<br/>卒暴";
+                            model.LabelFlowMonthGood10 = "三台";
+                            model.LabelFlowMonthBad10 = "披頭<br/>五鬼<br/>飛符<br/>官符<br/>華蓋<br/>黃旛";
+                            model.LabelFlowMonthGood11 = "月德";
+                            model.LabelFlowMonthBad11 = "劫殺<br/>的殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood12 = "月空";
+                            model.LabelFlowMonthBad12 = "大耗<br/>災殺<br/>闌干<br/>天哭<br/>歲破<br/>病符<br/>囚獄";
+                            #endregion
+                            break;
+                        case "申":
+                            #region 申
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "地殺<br/>白虎<br/>飛廉<br/>大殺<br/>指背";
+                            model.LabelFlowMonthGood2 = "天德<br/>天喜<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad2 = "年殺<br/>卷舌<br/>披麻<br/>咸池";
+                            model.LabelFlowMonthGood3 = "解神<br/>天解<br/>八座";
+                            model.LabelFlowMonthBad3 = "寡宿<br/>天狗<br/>豹尾<br/>血刃<br/>吊客<br/>月殺<br/>吞陷<br/>浮沉";
+                            model.LabelFlowMonthGood4 = "陌越";
+                            model.LabelFlowMonthBad4 = "亡神<br/>病殺<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood5 = "將星";
+                            model.LabelFlowMonthBad5 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood6 = "玉堂<br/>歲合<br/>太陽<br/>扳鞍";
+                            model.LabelFlowMonthBad6 = "陰氣<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood7 = "驛馬";
+                            model.LabelFlowMonthBad7 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood8 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad8 = "貫索<br/>六害<br/>勾神<br/>卒暴";
+                            model.LabelFlowMonthGood9 = "三台";
+                            model.LabelFlowMonthBad9 = "披頭<br/>五鬼<br/>飛符<br/>官符<br/>華蓋<br/>黃旛";
+                            model.LabelFlowMonthGood10 = "月德";
+                            model.LabelFlowMonthBad10 = "劫殺<br/>的殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood11 = "月空";
+                            model.LabelFlowMonthBad11 = "大耗<br/>災殺<br/>闌干<br/>天哭<br/>歲破<br/>病符<br/>囚獄";
+                            model.LabelFlowMonthGood12 = "紫微<br/>龍德<br/>地解";
+                            model.LabelFlowMonthBad12 = "暴敗<br/>天殺<br/>歲殺<br/>天厄";
+                            #endregion
+                            break;
+                        case "酉":
+                            #region 酉
+                            model.LabelFlowMonthGood1 = "天德<br/>天喜<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad1 = "年殺<br/>卷舌<br/>披麻<br/>咸池";
+                            model.LabelFlowMonthGood2 = "解神<br/>天解<br/>八座";
+                            model.LabelFlowMonthBad2 = "寡宿<br/>天狗<br/>豹尾<br/>血刃<br/>吊客<br/>月殺<br/>吞陷<br/>浮沉";
+                            model.LabelFlowMonthGood3 = "陌越";
+                            model.LabelFlowMonthBad3 = "亡神<br/>病殺<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood4 = "將星";
+                            model.LabelFlowMonthBad4 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood5 = "玉堂<br/>歲合<br/>太陽<br/>扳鞍";
+                            model.LabelFlowMonthBad5 = "陰氣<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood6 = "驛馬";
+                            model.LabelFlowMonthBad6 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood7 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad7 = "貫索<br/>六害<br/>勾神<br/>卒暴";
+                            model.LabelFlowMonthGood8 = "三台";
+                            model.LabelFlowMonthBad8 = "披頭<br/>五鬼<br/>飛符<br/>官符<br/>華蓋<br/>黃旛";
+                            model.LabelFlowMonthGood9 = "月德";
+                            model.LabelFlowMonthBad9 = "劫殺<br/>的殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood10 = "月空";
+                            model.LabelFlowMonthBad10 = "大耗<br/>災殺<br/>闌干<br/>天哭<br/>歲破<br/>病符<br/>囚獄";
+                            model.LabelFlowMonthGood11 = "紫微<br/>龍德<br/>地解";
+                            model.LabelFlowMonthBad11 = "暴敗<br/>天殺<br/>歲殺<br/>天厄";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "地殺<br/>白虎<br/>飛廉<br/>大殺<br/>指背";
+                            #endregion
+                            break;
+                        case "戌":
+                            #region 戌
+                            model.LabelFlowMonthGood1 = "解神<br/>天解<br/>八座";
+                            model.LabelFlowMonthBad1 = "寡宿<br/>天狗<br/>豹尾<br/>血刃<br/>吊客<br/>月殺<br/>吞陷<br/>浮沉";
+                            model.LabelFlowMonthGood2 = "陌越";
+                            model.LabelFlowMonthBad2 = "亡神<br/>病殺<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood3 = "將星";
+                            model.LabelFlowMonthBad3 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood4 = "玉堂<br/>歲合<br/>太陽<br/>扳鞍";
+                            model.LabelFlowMonthBad4 = "陰氣<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood5 = "驛馬";
+                            model.LabelFlowMonthBad5 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood6 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad6 = "貫索<br/>六害<br/>勾神<br/>卒暴";
+                            model.LabelFlowMonthGood7 = "三台";
+                            model.LabelFlowMonthBad7 = "披頭<br/>五鬼<br/>飛符<br/>官符<br/>華蓋<br/>黃旛";
+                            model.LabelFlowMonthGood8 = "月德";
+                            model.LabelFlowMonthBad8 = "劫殺<br/>的殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood9 = "月空";
+                            model.LabelFlowMonthBad9 = "大耗<br/>災殺<br/>闌干<br/>天哭<br/>歲破<br/>病符<br/>囚獄";
+                            model.LabelFlowMonthGood10 = "紫微<br/>龍德<br/>地解";
+                            model.LabelFlowMonthBad10 = "暴敗<br/>天殺<br/>歲殺<br/>天厄";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "地殺<br/>白虎<br/>飛廉<br/>大殺<br/>指背";
+                            model.LabelFlowMonthGood12 = "天德<br/>天喜<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad12 = "年殺<br/>卷舌<br/>披麻<br/>咸池";
+                            #endregion
+                            break;
+                        case "亥":
+                            #region 戌
+                            model.LabelFlowMonthGood1 = "陌越";
+                            model.LabelFlowMonthBad1 = "亡神<br/>病殺<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood2 = "將星";
+                            model.LabelFlowMonthBad2 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood3 = "玉堂<br/>歲合<br/>太陽<br/>扳鞍";
+                            model.LabelFlowMonthBad3 = "陰氣<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood4 = "驛馬";
+                            model.LabelFlowMonthBad4 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood5 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad5 = "貫索<br/>六害<br/>勾神<br/>卒暴";
+                            model.LabelFlowMonthGood6 = "三台";
+                            model.LabelFlowMonthBad6 = "披頭<br/>五鬼<br/>飛符<br/>官符<br/>華蓋<br/>黃旛";
+                            model.LabelFlowMonthGood7 = "月德";
+                            model.LabelFlowMonthBad7 = "劫殺<br/>的殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood8 = "月空";
+                            model.LabelFlowMonthBad8 = "大耗<br/>災殺<br/>闌干<br/>天哭<br/>歲破<br/>病符<br/>囚獄";
+                            model.LabelFlowMonthGood9 = "紫微<br/>龍德<br/>地解";
+                            model.LabelFlowMonthBad9 = "暴敗<br/>天殺<br/>歲殺<br/>天厄";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "地殺<br/>白虎<br/>飛廉<br/>大殺<br/>指背";
+                            model.LabelFlowMonthGood11 = "天德<br/>天喜<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad11 = "年殺<br/>卷舌<br/>披麻<br/>咸池";
+                            model.LabelFlowMonthGood12 = "解神<br/>天解<br/>八座";
+                            model.LabelFlowMonthBad12 = "寡宿<br/>天狗<br/>豹尾<br/>血刃<br/>吊客<br/>月殺<br/>吞陷<br/>浮沉";
+                            #endregion
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "丑":
+                    #region 丑
+
+                    #region LuYuan&&Wenchang
+                    switch (model.LabelE1)
+                    {
+                        case "乙":
+                            model.LabelLuYuan = "卯";
+                            model.LabelWenchang = "午";
+                            break;
+                        case "丁":
+                            model.LabelLuYuan = "午";
+                            model.LabelWenchang = "酉";
+                            break;
+                        case "己":
+                            model.LabelLuYuan = "午";
+                            model.LabelWenchang = "酉";
+                            break;
+                        case "辛":
+                            model.LabelLuYuan = "酉";
+                            model.LabelWenchang = "子";
+                            break;
+                        case "癸":
+                            model.LabelLuYuan = "子";
+                            model.LabelWenchang = "卯";
+                            break;
+                    }
+                    #endregion
+
+                    switch (model.LabelLifePalaceD)
+                    {
+                        case "子":
+                            #region 子
+                            model.LabelFlowMonthGood1 = "玉堂<br/>陌越<br/>歲合";
+                            model.LabelFlowMonthBad1 = "六害<br/>病符";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "劍鋒<br/>的殺<br/>太歲<br/>黃旛<br/>伏尸";
+                            model.LabelFlowMonthGood3 = "太陽<br/>紅鸞";
+                            model.LabelFlowMonthBad3 = "孤神<br/>劫殺<br/>天空<br/>吞陷<br/>晦氣";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "披頭<br/>災殺<br/>喪門<br/>地喪<br/>囚獄";
+                            model.LabelFlowMonthGood5 = "太陰";
+                            model.LabelFlowMonthBad5 = "卒暴<br/>歲破<br/>天殺<br/>貫索<br/>勾神";
+                            model.LabelFlowMonthGood6 = "三台";
+                            model.LabelFlowMonthBad6 = "五鬼<br/>地殺<br/>官符<br/>飛符<br/>天災<br/>指背";
+                            model.LabelFlowMonthGood7 = "月德";
+                            model.LabelFlowMonthBad7 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood8 = "月空<br/>地解";
+                            model.LabelFlowMonthBad8 = "月殺<br/>歲破<br/>破碎<br/>闌干<br/>豹尾<br/>大耗";
+                            model.LabelFlowMonthGood9 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad9 = "亡神<br/>天厄<br/>暴敗<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood10 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad10 = "浮沉<br/>血刃<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood11 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad11 = "陰殺<br/>寡宿<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood12 = "驛馬";
+                            model.LabelFlowMonthBad12 = "吊客<br/>天狗";
+                            #endregion
+                            break;
+                        case "丑":
+                            #region 丑
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "劍鋒<br/>的殺<br/>太歲<br/>黃旛<br/>伏尸";
+                            model.LabelFlowMonthGood2 = "太陽<br/>紅鸞";
+                            model.LabelFlowMonthBad2 = "孤神<br/>劫殺<br/>天空<br/>吞陷<br/>晦氣";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "披頭<br/>災殺<br/>喪門<br/>地喪<br/>囚獄";
+                            model.LabelFlowMonthGood4 = "太陰";
+                            model.LabelFlowMonthBad4 = "卒暴<br/>歲破<br/>天殺<br/>貫索<br/>勾神";
+                            model.LabelFlowMonthGood5 = "三台";
+                            model.LabelFlowMonthBad5 = "五鬼<br/>地殺<br/>官符<br/>飛符<br/>天災<br/>指背";
+                            model.LabelFlowMonthGood6 = "月德";
+                            model.LabelFlowMonthBad6 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood7 = "月空<br/>地解";
+                            model.LabelFlowMonthBad7 = "月殺<br/>歲破<br/>破碎<br/>闌干<br/>豹尾<br/>大耗";
+                            model.LabelFlowMonthGood8 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad8 = "亡神<br/>天厄<br/>暴敗<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood9 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad9 = "浮沉<br/>血刃<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood10 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad10 = "陰殺<br/>寡宿<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood11 = "驛馬";
+                            model.LabelFlowMonthBad11 = "吊客<br/>天狗";
+                            model.LabelFlowMonthGood12 = "玉堂<br/>陌越<br/>歲合";
+                            model.LabelFlowMonthBad12 = "六害<br/>病符";
+                            #endregion
+                            break;
+                        case "寅":
+                            #region 寅
+                            model.LabelFlowMonthGood1 = "太陽<br/>紅鸞";
+                            model.LabelFlowMonthBad1 = "孤神<br/>劫殺<br/>天空<br/>吞陷<br/>晦氣";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "披頭<br/>災殺<br/>喪門<br/>地喪<br/>囚獄";
+                            model.LabelFlowMonthGood3 = "太陰";
+                            model.LabelFlowMonthBad3 = "卒暴<br/>歲破<br/>天殺<br/>貫索<br/>勾神";
+                            model.LabelFlowMonthGood4 = "三台";
+                            model.LabelFlowMonthBad4 = "五鬼<br/>地殺<br/>官符<br/>飛符<br/>天災<br/>指背";
+                            model.LabelFlowMonthGood5 = "月德";
+                            model.LabelFlowMonthBad5 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood6 = "月空<br/>地解";
+                            model.LabelFlowMonthBad6 = "月殺<br/>歲破<br/>破碎<br/>闌干<br/>豹尾<br/>大耗";
+                            model.LabelFlowMonthGood7 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad7 = "亡神<br/>天厄<br/>暴敗<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood8 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad8 = "浮沉<br/>血刃<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood9 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad9 = "陰殺<br/>寡宿<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood10 = "驛馬";
+                            model.LabelFlowMonthBad10 = "吊客<br/>天狗";
+                            model.LabelFlowMonthGood11 = "玉堂<br/>陌越<br/>歲合";
+                            model.LabelFlowMonthBad11 = "六害<br/>病符";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "劍鋒<br/>的殺<br/>太歲<br/>黃旛<br/>伏尸";
+                            #endregion
+                            break;
+                        case "卯":
+                            #region 卯
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "披頭<br/>災殺<br/>喪門<br/>地喪<br/>囚獄";
+                            model.LabelFlowMonthGood2 = "太陰";
+                            model.LabelFlowMonthBad2 = "卒暴<br/>歲破<br/>天殺<br/>貫索<br/>勾神";
+                            model.LabelFlowMonthGood3 = "三台";
+                            model.LabelFlowMonthBad3 = "五鬼<br/>地殺<br/>官符<br/>飛符<br/>天災<br/>指背";
+                            model.LabelFlowMonthGood4 = "月德";
+                            model.LabelFlowMonthBad4 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood5 = "月空<br/>地解";
+                            model.LabelFlowMonthBad5 = "月殺<br/>歲破<br/>破碎<br/>闌干<br/>豹尾<br/>大耗";
+                            model.LabelFlowMonthGood6 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad6 = "亡神<br/>天厄<br/>暴敗<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood7 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad7 = "浮沉<br/>血刃<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood8 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad8 = "陰殺<br/>寡宿<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood9 = "驛馬";
+                            model.LabelFlowMonthBad9 = "吊客<br/>天狗";
+                            model.LabelFlowMonthGood10 = "玉堂<br/>陌越<br/>歲合";
+                            model.LabelFlowMonthBad10 = "六害<br/>病符";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "劍鋒<br/>的殺<br/>太歲<br/>黃旛<br/>伏尸";
+                            model.LabelFlowMonthGood12 = "太陽<br/>紅鸞";
+                            model.LabelFlowMonthBad12 = "孤神<br/>劫殺<br/>天空<br/>吞陷<br/>晦氣";
+                            #endregion
+                            break;
+                        case "辰":
+                            #region 辰
+                            model.LabelFlowMonthGood1 = "太陰";
+                            model.LabelFlowMonthBad1 = "卒暴<br/>歲破<br/>天殺<br/>貫索<br/>勾神";
+                            model.LabelFlowMonthGood2 = "三台";
+                            model.LabelFlowMonthBad2 = "五鬼<br/>地殺<br/>官符<br/>飛符<br/>天災<br/>指背";
+                            model.LabelFlowMonthGood3 = "月德";
+                            model.LabelFlowMonthBad3 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood4 = "月空<br/>地解";
+                            model.LabelFlowMonthBad4 = "月殺<br/>歲破<br/>破碎<br/>闌干<br/>豹尾<br/>大耗";
+                            model.LabelFlowMonthGood5 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad5 = "亡神<br/>天厄<br/>暴敗<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood6 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad6 = "浮沉<br/>血刃<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood7 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad7 = "陰殺<br/>寡宿<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood8 = "驛馬";
+                            model.LabelFlowMonthBad8 = "吊客<br/>天狗";
+                            model.LabelFlowMonthGood9 = "玉堂<br/>陌越<br/>歲合";
+                            model.LabelFlowMonthBad9 = "六害<br/>病符";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "劍鋒<br/>的殺<br/>太歲<br/>黃旛<br/>伏尸";
+                            model.LabelFlowMonthGood11 = "太陽<br/>紅鸞";
+                            model.LabelFlowMonthBad11 = "孤神<br/>劫殺<br/>天空<br/>吞陷<br/>晦氣";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "披頭<br/>災殺<br/>喪門<br/>地喪<br/>囚獄";
+                            #endregion
+                            break;
+                        case "巳":
+                            #region 巳
+                            model.LabelFlowMonthGood1 = "三台";
+                            model.LabelFlowMonthBad1 = "五鬼<br/>地殺<br/>官符<br/>飛符<br/>天災<br/>指背";
+                            model.LabelFlowMonthGood2 = "月德";
+                            model.LabelFlowMonthBad2 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood3 = "月空<br/>地解";
+                            model.LabelFlowMonthBad3 = "月殺<br/>歲破<br/>破碎<br/>闌干<br/>豹尾<br/>大耗";
+                            model.LabelFlowMonthGood4 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad4 = "亡神<br/>天厄<br/>暴敗<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood5 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad5 = "浮沉<br/>血刃<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood6 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad6 = "陰殺<br/>寡宿<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood7 = "驛馬";
+                            model.LabelFlowMonthBad7 = "吊客<br/>天狗";
+                            model.LabelFlowMonthGood8 = "玉堂<br/>陌越<br/>歲合";
+                            model.LabelFlowMonthBad8 = "六害<br/>病符";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "劍鋒<br/>的殺<br/>太歲<br/>黃旛<br/>伏尸";
+                            model.LabelFlowMonthGood10 = "太陽<br/>紅鸞";
+                            model.LabelFlowMonthBad10 = "孤神<br/>劫殺<br/>天空<br/>吞陷<br/>晦氣";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "披頭<br/>災殺<br/>喪門<br/>地喪<br/>囚獄";
+                            model.LabelFlowMonthGood12 = "太陰";
+                            model.LabelFlowMonthBad12 = "卒暴<br/>歲破<br/>天殺<br/>貫索<br/>勾神";
+                            #endregion
+                            break;
+                        case "午":
+                            #region 午
+                            model.LabelFlowMonthGood1 = "月德";
+                            model.LabelFlowMonthBad1 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood2 = "月空<br/>地解";
+                            model.LabelFlowMonthBad2 = "月殺<br/>歲破<br/>破碎<br/>闌干<br/>豹尾<br/>大耗";
+                            model.LabelFlowMonthGood3 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad3 = "亡神<br/>天厄<br/>暴敗<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood4 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad4 = "浮沉<br/>血刃<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood5 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad5 = "陰殺<br/>寡宿<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood6 = "驛馬";
+                            model.LabelFlowMonthBad6 = "吊客<br/>天狗";
+                            model.LabelFlowMonthGood7 = "玉堂<br/>陌越<br/>歲合";
+                            model.LabelFlowMonthBad7 = "六害<br/>病符";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "劍鋒<br/>的殺<br/>太歲<br/>黃旛<br/>伏尸";
+                            model.LabelFlowMonthGood9 = "太陽<br/>紅鸞";
+                            model.LabelFlowMonthBad9 = "孤神<br/>劫殺<br/>天空<br/>吞陷<br/>晦氣";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "披頭<br/>災殺<br/>喪門<br/>地喪<br/>囚獄";
+                            model.LabelFlowMonthGood11 = "太陰";
+                            model.LabelFlowMonthBad11 = "卒暴<br/>歲破<br/>天殺<br/>貫索<br/>勾神";
+                            model.LabelFlowMonthGood12 = "三台";
+                            model.LabelFlowMonthBad12 = "五鬼<br/>地殺<br/>官符<br/>飛符<br/>天災<br/>指背";
+                            #endregion
+                            break;
+                        case "未":
+                            #region 未
+                            model.LabelFlowMonthGood1 = "月空<br/>地解";
+                            model.LabelFlowMonthBad1 = "月殺<br/>歲破<br/>破碎<br/>闌干<br/>豹尾<br/>大耗";
+                            model.LabelFlowMonthGood2 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad2 = "亡神<br/>天厄<br/>暴敗<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood3 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad3 = "浮沉<br/>血刃<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood4 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad4 = "陰殺<br/>寡宿<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood5 = "驛馬";
+                            model.LabelFlowMonthBad5 = "吊客<br/>天狗";
+                            model.LabelFlowMonthGood6 = "玉堂<br/>陌越<br/>歲合";
+                            model.LabelFlowMonthBad6 = "六害<br/>病符";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "劍鋒<br/>的殺<br/>太歲<br/>黃旛<br/>伏尸";
+                            model.LabelFlowMonthGood8 = "太陽<br/>紅鸞";
+                            model.LabelFlowMonthBad8 = "孤神<br/>劫殺<br/>天空<br/>吞陷<br/>晦氣";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "披頭<br/>災殺<br/>喪門<br/>地喪<br/>囚獄";
+                            model.LabelFlowMonthGood10 = "太陰";
+                            model.LabelFlowMonthBad10 = "卒暴<br/>歲破<br/>天殺<br/>貫索<br/>勾神";
+                            model.LabelFlowMonthGood11 = "三台";
+                            model.LabelFlowMonthBad11 = "五鬼<br/>地殺<br/>官符<br/>飛符<br/>天災<br/>指背";
+                            model.LabelFlowMonthGood12 = "月德";
+                            model.LabelFlowMonthBad12 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            #endregion
+                            break;
+                        case "申":
+                            #region 申
+                            model.LabelFlowMonthGood1 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad1 = "亡神<br/>天厄<br/>暴敗<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood2 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad2 = "浮沉<br/>血刃<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood3 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad3 = "陰殺<br/>寡宿<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood4 = "驛馬";
+                            model.LabelFlowMonthBad4 = "吊客<br/>天狗";
+                            model.LabelFlowMonthGood5 = "玉堂<br/>陌越<br/>歲合";
+                            model.LabelFlowMonthBad5 = "六害<br/>病符";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "劍鋒<br/>的殺<br/>太歲<br/>黃旛<br/>伏尸";
+                            model.LabelFlowMonthGood7 = "太陽<br/>紅鸞";
+                            model.LabelFlowMonthBad7 = "孤神<br/>劫殺<br/>天空<br/>吞陷<br/>晦氣";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "披頭<br/>災殺<br/>喪門<br/>地喪<br/>囚獄";
+                            model.LabelFlowMonthGood9 = "太陰";
+                            model.LabelFlowMonthBad9 = "卒暴<br/>歲破<br/>天殺<br/>貫索<br/>勾神";
+                            model.LabelFlowMonthGood10 = "三台";
+                            model.LabelFlowMonthBad10 = "五鬼<br/>地殺<br/>官符<br/>飛符<br/>天災<br/>指背";
+                            model.LabelFlowMonthGood11 = "月德";
+                            model.LabelFlowMonthBad11 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood12 = "月空<br/>地解";
+                            model.LabelFlowMonthBad12 = "月殺<br/>歲破<br/>破碎<br/>闌干<br/>豹尾<br/>大耗";
+                            #endregion
+                            break;
+                        case "酉":
+                            #region 酉
+                            model.LabelFlowMonthGood1 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad1 = "浮沉<br/>血刃<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood2 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad2 = "陰殺<br/>寡宿<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood3 = "驛馬";
+                            model.LabelFlowMonthBad3 = "吊客<br/>天狗";
+                            model.LabelFlowMonthGood4 = "玉堂<br/>陌越<br/>歲合";
+                            model.LabelFlowMonthBad4 = "六害<br/>病符";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "劍鋒<br/>的殺<br/>太歲<br/>黃旛<br/>伏尸";
+                            model.LabelFlowMonthGood6 = "太陽<br/>紅鸞";
+                            model.LabelFlowMonthBad6 = "孤神<br/>劫殺<br/>天空<br/>吞陷<br/>晦氣";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "披頭<br/>災殺<br/>喪門<br/>地喪<br/>囚獄";
+                            model.LabelFlowMonthGood8 = "太陰";
+                            model.LabelFlowMonthBad8 = "卒暴<br/>歲破<br/>天殺<br/>貫索<br/>勾神";
+                            model.LabelFlowMonthGood9 = "三台";
+                            model.LabelFlowMonthBad9 = "五鬼<br/>地殺<br/>官符<br/>飛符<br/>天災<br/>指背";
+                            model.LabelFlowMonthGood10 = "月德";
+                            model.LabelFlowMonthBad10 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood11 = "月空<br/>地解";
+                            model.LabelFlowMonthBad11 = "月殺<br/>歲破<br/>破碎<br/>闌干<br/>豹尾<br/>大耗";
+                            model.LabelFlowMonthGood12 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad12 = "亡神<br/>天厄<br/>暴敗<br/>天官<br/>天符";
+                            #endregion
+                            break;
+                        case "戌":
+                            #region 戌
+                            model.LabelFlowMonthGood1 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad1 = "陰殺<br/>寡宿<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood2 = "驛馬";
+                            model.LabelFlowMonthBad2 = "吊客<br/>天狗";
+                            model.LabelFlowMonthGood3 = "玉堂<br/>陌越<br/>歲合";
+                            model.LabelFlowMonthBad3 = "六害<br/>病符";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "劍鋒<br/>的殺<br/>太歲<br/>黃旛<br/>伏尸";
+                            model.LabelFlowMonthGood5 = "太陽<br/>紅鸞";
+                            model.LabelFlowMonthBad5 = "孤神<br/>劫殺<br/>天空<br/>吞陷<br/>晦氣";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "披頭<br/>災殺<br/>喪門<br/>地喪<br/>囚獄";
+                            model.LabelFlowMonthGood7 = "太陰";
+                            model.LabelFlowMonthBad7 = "卒暴<br/>歲破<br/>天殺<br/>貫索<br/>勾神";
+                            model.LabelFlowMonthGood8 = "三台";
+                            model.LabelFlowMonthBad8 = "五鬼<br/>地殺<br/>官符<br/>飛符<br/>天災<br/>指背";
+                            model.LabelFlowMonthGood9 = "月德";
+                            model.LabelFlowMonthBad9 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood10 = "月空<br/>地解";
+                            model.LabelFlowMonthBad10 = "月殺<br/>歲破<br/>破碎<br/>闌干<br/>豹尾<br/>大耗";
+                            model.LabelFlowMonthGood11 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad11 = "亡神<br/>天厄<br/>暴敗<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood12 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad12 = "浮沉<br/>血刃<br/>白虎<br/>飛廉<br/>大殺";
+                            #endregion
+                            break;
+                        case "亥":
+                            #region 亥
+                            model.LabelFlowMonthGood1 = "驛馬";
+                            model.LabelFlowMonthBad1 = "吊客<br/>天狗";
+                            model.LabelFlowMonthGood2 = "玉堂<br/>陌越<br/>歲合";
+                            model.LabelFlowMonthBad2 = "六害<br/>病符";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "劍鋒<br/>的殺<br/>太歲<br/>黃旛<br/>伏尸";
+                            model.LabelFlowMonthGood4 = "太陽<br/>紅鸞";
+                            model.LabelFlowMonthBad4 = "孤神<br/>劫殺<br/>天空<br/>吞陷<br/>晦氣";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "披頭<br/>災殺<br/>喪門<br/>地喪<br/>囚獄";
+                            model.LabelFlowMonthGood6 = "太陰";
+                            model.LabelFlowMonthBad6 = "卒暴<br/>歲破<br/>天殺<br/>貫索<br/>勾神";
+                            model.LabelFlowMonthGood7 = "三台";
+                            model.LabelFlowMonthBad7 = "五鬼<br/>地殺<br/>官符<br/>飛符<br/>天災<br/>指背";
+                            model.LabelFlowMonthGood8 = "月德";
+                            model.LabelFlowMonthBad8 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood9 = "月空<br/>地解";
+                            model.LabelFlowMonthBad9 = "月殺<br/>歲破<br/>破碎<br/>闌干<br/>豹尾<br/>大耗";
+                            model.LabelFlowMonthGood10 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad10 = "亡神<br/>天厄<br/>暴敗<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood11 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad11 = "浮沉<br/>血刃<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood12 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad12 = "陰殺<br/>寡宿<br/>卷舌<br/>披麻";
+                            #endregion
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "寅":
+                    #region 寅
+
+                    #region LuYuan&&Wenchang
+                    switch (model.LabelE1)
+                    {
+                        case "甲":
+                            model.LabelLuYuan = "寅";
+                            model.LabelWenchang = "巳";
+                            break;
+                        case "丙":
+                            model.LabelLuYuan = "巳";
+                            model.LabelWenchang = "申";
+                            break;
+                        case "戊":
+                            model.LabelLuYuan = "巳";
+                            model.LabelWenchang = "申";
+                            break;
+                        case "庚":
+                            model.LabelLuYuan = "申";
+                            model.LabelWenchang = "亥";
+                            break;
+                        case "壬":
+                            model.LabelLuYuan = "亥";
+                            model.LabelWenchang = "寅";
+                            break;
+                    }
+                    #endregion
+
+                    switch (model.LabelLifePalaceD)
+                    {
+                        case "子":
+                            #region 子
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "吊客<br/>災殺<br/>天狗<br/>囚獄";
+                            model.LabelFlowMonthGood2 = "陌越<br/>紅鸞";
+                            model.LabelFlowMonthBad2 = "天殺<br/>歲殺<br/>病符<br/>吞陷<br/>寡宿";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "太歲<br/>披頭<br/>劍鋒<br/>地殺<br/>伏尸<br/>指背";
+                            model.LabelFlowMonthGood4 = "太陽";
+                            model.LabelFlowMonthBad4 = "咸池<br/>年殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "天哭<br/>月殺<br/>喪門<br/>地喪<br/>豹尾";
+                            model.LabelFlowMonthGood6 = "太陰";
+                            model.LabelFlowMonthBad6 = "貫索<br/>勾神<br/>亡神<br/>卒暴<br/>孤神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood7 = "三台<br/>將星";
+                            model.LabelFlowMonthBad7 = "飛符<br/>官符<br/>五鬼";
+                            model.LabelFlowMonthGood8 = "月德<br/>天喜<br/>扳鞍";
+                            model.LabelFlowMonthBad8 = "死符<br/>小耗";
+                            model.LabelFlowMonthGood9 = "天解<br/>地解<br/>解神<br/>月空<br/>驛馬<br/>八座";
+                            model.LabelFlowMonthBad9 = "浮沉<br/>破碎<br/>碎破<br/>闌干<br/>大耗<br/>血刃";
+                            model.LabelFlowMonthGood10 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad10 = "天厄<br/>的殺<br/>六害<br/>暴敗";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "華蓋<br/>黃旛<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood12 = "玉堂<br/>天德<br/>歲合<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad12 = "披麻<br/>卷舌<br/>劫殺";
+                            #endregion
+                            break;
+                        case "丑":
+                            #region 丑
+                            model.LabelFlowMonthGood1 = "陌越<br/>紅鸞";
+                            model.LabelFlowMonthBad1 = "天殺<br/>歲殺<br/>病符<br/>吞陷<br/>寡宿";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "太歲<br/>披頭<br/>劍鋒<br/>地殺<br/>伏尸<br/>指背";
+                            model.LabelFlowMonthGood3 = "太陽";
+                            model.LabelFlowMonthBad3 = "咸池<br/>年殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "天哭<br/>月殺<br/>喪門<br/>地喪<br/>豹尾";
+                            model.LabelFlowMonthGood5 = "太陰";
+                            model.LabelFlowMonthBad5 = "貫索<br/>勾神<br/>亡神<br/>卒暴<br/>孤神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood6 = "三台<br/>將星";
+                            model.LabelFlowMonthBad6 = "飛符<br/>官符<br/>五鬼";
+                            model.LabelFlowMonthGood7 = "月德<br/>天喜<br/>扳鞍";
+                            model.LabelFlowMonthBad7 = "死符<br/>小耗";
+                            model.LabelFlowMonthGood8 = "天解<br/>地解<br/>解神<br/>月空<br/>驛馬<br/>八座";
+                            model.LabelFlowMonthBad8 = "浮沉<br/>破碎<br/>碎破<br/>闌干<br/>大耗<br/>血刃";
+                            model.LabelFlowMonthGood9 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad9 = "天厄<br/>的殺<br/>六害<br/>暴敗";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "華蓋<br/>黃旛<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood11 = "玉堂<br/>天德<br/>歲合<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad11 = "披麻<br/>卷舌<br/>劫殺";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "吊客<br/>災殺<br/>天狗<br/>囚獄";
+                            #endregion
+                            break;
+                        case "寅":
+                            #region 寅
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "太歲<br/>披頭<br/>劍鋒<br/>地殺<br/>伏尸<br/>指背";
+                            model.LabelFlowMonthGood2 = "太陽";
+                            model.LabelFlowMonthBad2 = "咸池<br/>年殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "天哭<br/>月殺<br/>喪門<br/>地喪<br/>豹尾";
+                            model.LabelFlowMonthGood4 = "太陰";
+                            model.LabelFlowMonthBad4 = "貫索<br/>勾神<br/>亡神<br/>卒暴<br/>孤神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood5 = "三台<br/>將星";
+                            model.LabelFlowMonthBad5 = "飛符<br/>官符<br/>五鬼";
+                            model.LabelFlowMonthGood6 = "月德<br/>天喜<br/>扳鞍";
+                            model.LabelFlowMonthBad6 = "死符<br/>小耗";
+                            model.LabelFlowMonthGood7 = "天解<br/>地解<br/>解神<br/>月空<br/>驛馬<br/>八座";
+                            model.LabelFlowMonthBad7 = "浮沉<br/>破碎<br/>碎破<br/>闌干<br/>大耗<br/>血刃";
+                            model.LabelFlowMonthGood8 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad8 = "天厄<br/>的殺<br/>六害<br/>暴敗";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "華蓋<br/>黃旛<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood10 = "玉堂<br/>天德<br/>歲合<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad10 = "披麻<br/>卷舌<br/>劫殺";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "吊客<br/>災殺<br/>天狗<br/>囚獄";
+                            model.LabelFlowMonthGood12 = "陌越<br/>紅鸞";
+                            model.LabelFlowMonthBad12 = "天殺<br/>歲殺<br/>病符<br/>吞陷<br/>寡宿";
+                            #endregion
+                            break;
+                        case "卯":
+                            #region 卯
+                            model.LabelFlowMonthGood1 = "太陽";
+                            model.LabelFlowMonthBad1 = "咸池<br/>年殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "天哭<br/>月殺<br/>喪門<br/>地喪<br/>豹尾";
+                            model.LabelFlowMonthGood3 = "太陰";
+                            model.LabelFlowMonthBad3 = "貫索<br/>勾神<br/>亡神<br/>卒暴<br/>孤神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood4 = "三台<br/>將星";
+                            model.LabelFlowMonthBad4 = "飛符<br/>官符<br/>五鬼";
+                            model.LabelFlowMonthGood5 = "月德<br/>天喜<br/>扳鞍";
+                            model.LabelFlowMonthBad5 = "死符<br/>小耗";
+                            model.LabelFlowMonthGood6 = "天解<br/>地解<br/>解神<br/>月空<br/>驛馬<br/>八座";
+                            model.LabelFlowMonthBad6 = "浮沉<br/>破碎<br/>碎破<br/>闌干<br/>大耗<br/>血刃";
+                            model.LabelFlowMonthGood7 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad7 = "天厄<br/>的殺<br/>六害<br/>暴敗";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "華蓋<br/>黃旛<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood9 = "玉堂<br/>天德<br/>歲合<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad9 = "披麻<br/>卷舌<br/>劫殺";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "吊客<br/>災殺<br/>天狗<br/>囚獄";
+                            model.LabelFlowMonthGood11 = "陌越<br/>紅鸞";
+                            model.LabelFlowMonthBad11 = "天殺<br/>歲殺<br/>病符<br/>吞陷<br/>寡宿";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "太歲<br/>披頭<br/>劍鋒<br/>地殺<br/>伏尸<br/>指背";
+                            #endregion
+                            break;
+                        case "辰":
+                            #region 辰
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "天哭<br/>月殺<br/>喪門<br/>地喪<br/>豹尾";
+                            model.LabelFlowMonthGood2 = "太陰";
+                            model.LabelFlowMonthBad2 = "貫索<br/>勾神<br/>亡神<br/>卒暴<br/>孤神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood3 = "三台<br/>將星";
+                            model.LabelFlowMonthBad3 = "飛符<br/>官符<br/>五鬼";
+                            model.LabelFlowMonthGood4 = "月德<br/>天喜<br/>扳鞍";
+                            model.LabelFlowMonthBad4 = "死符<br/>小耗";
+                            model.LabelFlowMonthGood5 = "天解<br/>地解<br/>解神<br/>月空<br/>驛馬<br/>八座";
+                            model.LabelFlowMonthBad5 = "浮沉<br/>破碎<br/>碎破<br/>闌干<br/>大耗<br/>血刃";
+                            model.LabelFlowMonthGood6 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad6 = "天厄<br/>的殺<br/>六害<br/>暴敗";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "華蓋<br/>黃旛<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood8 = "玉堂<br/>天德<br/>歲合<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad8 = "披麻<br/>卷舌<br/>劫殺";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "吊客<br/>災殺<br/>天狗<br/>囚獄";
+                            model.LabelFlowMonthGood10 = "陌越<br/>紅鸞";
+                            model.LabelFlowMonthBad10 = "天殺<br/>歲殺<br/>病符<br/>吞陷<br/>寡宿";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "太歲<br/>披頭<br/>劍鋒<br/>地殺<br/>伏尸<br/>指背";
+                            model.LabelFlowMonthGood12 = "太陽";
+                            model.LabelFlowMonthBad12 = "咸池<br/>年殺<br/>天空<br/>晦氣";
+                            #endregion
+                            break;
+                        case "巳":
+                            #region 巳
+                            model.LabelFlowMonthGood1 = "太陰";
+                            model.LabelFlowMonthBad1 = "貫索<br/>勾神<br/>亡神<br/>卒暴<br/>孤神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood2 = "三台<br/>將星";
+                            model.LabelFlowMonthBad2 = "飛符<br/>官符<br/>五鬼";
+                            model.LabelFlowMonthGood3 = "月德<br/>天喜<br/>扳鞍";
+                            model.LabelFlowMonthBad3 = "死符<br/>小耗";
+                            model.LabelFlowMonthGood4 = "天解<br/>地解<br/>解神<br/>月空<br/>驛馬<br/>八座";
+                            model.LabelFlowMonthBad4 = "浮沉<br/>破碎<br/>碎破<br/>闌干<br/>大耗<br/>血刃";
+                            model.LabelFlowMonthGood5 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad5 = "天厄<br/>的殺<br/>六害<br/>暴敗";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "華蓋<br/>黃旛<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood7 = "玉堂<br/>天德<br/>歲合<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad7 = "披麻<br/>卷舌<br/>劫殺";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "吊客<br/>災殺<br/>天狗<br/>囚獄";
+                            model.LabelFlowMonthGood9 = "陌越<br/>紅鸞";
+                            model.LabelFlowMonthBad9 = "天殺<br/>歲殺<br/>病符<br/>吞陷<br/>寡宿";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "太歲<br/>披頭<br/>劍鋒<br/>地殺<br/>伏尸<br/>指背";
+                            model.LabelFlowMonthGood11 = "太陽";
+                            model.LabelFlowMonthBad11 = "咸池<br/>年殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "天哭<br/>月殺<br/>喪門<br/>地喪<br/>豹尾";
+                            #endregion
+                            break;
+                        case "午":
+                            #region 午
+                            model.LabelFlowMonthGood1 = "三台<br/>將星";
+                            model.LabelFlowMonthBad1 = "飛符<br/>官符<br/>五鬼";
+                            model.LabelFlowMonthGood2 = "月德<br/>天喜<br/>扳鞍";
+                            model.LabelFlowMonthBad2 = "死符<br/>小耗";
+                            model.LabelFlowMonthGood3 = "天解<br/>地解<br/>解神<br/>月空<br/>驛馬<br/>八座";
+                            model.LabelFlowMonthBad3 = "浮沉<br/>破碎<br/>碎破<br/>闌干<br/>大耗<br/>血刃";
+                            model.LabelFlowMonthGood4 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad4 = "天厄<br/>的殺<br/>六害<br/>暴敗";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "華蓋<br/>黃旛<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood6 = "玉堂<br/>天德<br/>歲合<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad6 = "披麻<br/>卷舌<br/>劫殺";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "吊客<br/>災殺<br/>天狗<br/>囚獄";
+                            model.LabelFlowMonthGood8 = "陌越<br/>紅鸞";
+                            model.LabelFlowMonthBad8 = "天殺<br/>歲殺<br/>病符<br/>吞陷<br/>寡宿";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "太歲<br/>披頭<br/>劍鋒<br/>地殺<br/>伏尸<br/>指背";
+                            model.LabelFlowMonthGood10 = "太陽";
+                            model.LabelFlowMonthBad10 = "咸池<br/>年殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "天哭<br/>月殺<br/>喪門<br/>地喪<br/>豹尾";
+                            model.LabelFlowMonthGood12 = "太陰";
+                            model.LabelFlowMonthBad12 = "貫索<br/>勾神<br/>亡神<br/>卒暴<br/>孤神<br/>天官<br/>天符";
+                            #endregion
+                            break;
+                        case "未":
+                            #region 未
+                            model.LabelFlowMonthGood1 = "月德<br/>天喜<br/>扳鞍";
+                            model.LabelFlowMonthBad1 = "死符<br/>小耗";
+                            model.LabelFlowMonthGood2 = "天解<br/>地解<br/>解神<br/>月空<br/>驛馬<br/>八座";
+                            model.LabelFlowMonthBad2 = "浮沉<br/>破碎<br/>碎破<br/>闌干<br/>大耗<br/>血刃";
+                            model.LabelFlowMonthGood3 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad3 = "天厄<br/>的殺<br/>六害<br/>暴敗";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "華蓋<br/>黃旛<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood5 = "玉堂<br/>天德<br/>歲合<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad5 = "披麻<br/>卷舌<br/>劫殺";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "吊客<br/>災殺<br/>天狗<br/>囚獄";
+                            model.LabelFlowMonthGood7 = "陌越<br/>紅鸞";
+                            model.LabelFlowMonthBad7 = "天殺<br/>歲殺<br/>病符<br/>吞陷<br/>寡宿";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "太歲<br/>披頭<br/>劍鋒<br/>地殺<br/>伏尸<br/>指背";
+                            model.LabelFlowMonthGood9 = "太陽";
+                            model.LabelFlowMonthBad9 = "咸池<br/>年殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "天哭<br/>月殺<br/>喪門<br/>地喪<br/>豹尾";
+                            model.LabelFlowMonthGood11 = "太陰";
+                            model.LabelFlowMonthBad11 = "貫索<br/>勾神<br/>亡神<br/>卒暴<br/>孤神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood12 = "三台<br/>將星";
+                            model.LabelFlowMonthBad12 = "飛符<br/>官符<br/>五鬼";
+                            #endregion
+                            break;
+                        case "申":
+                            #region 申
+                            model.LabelFlowMonthGood1 = "天解<br/>地解<br/>解神<br/>月空<br/>驛馬<br/>八座";
+                            model.LabelFlowMonthBad1 = "浮沉<br/>破碎<br/>碎破<br/>闌干<br/>大耗<br/>血刃";
+                            model.LabelFlowMonthGood2 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad2 = "天厄<br/>的殺<br/>六害<br/>暴敗";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "華蓋<br/>黃旛<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood4 = "玉堂<br/>天德<br/>歲合<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad4 = "披麻<br/>卷舌<br/>劫殺";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "吊客<br/>災殺<br/>天狗<br/>囚獄";
+                            model.LabelFlowMonthGood6 = "陌越<br/>紅鸞";
+                            model.LabelFlowMonthBad6 = "天殺<br/>歲殺<br/>病符<br/>吞陷<br/>寡宿";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "太歲<br/>披頭<br/>劍鋒<br/>地殺<br/>伏尸<br/>指背";
+                            model.LabelFlowMonthGood8 = "太陽";
+                            model.LabelFlowMonthBad8 = "咸池<br/>年殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "天哭<br/>月殺<br/>喪門<br/>地喪<br/>豹尾";
+                            model.LabelFlowMonthGood10 = "太陰";
+                            model.LabelFlowMonthBad10 = "貫索<br/>勾神<br/>亡神<br/>卒暴<br/>孤神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood11 = "三台<br/>將星";
+                            model.LabelFlowMonthBad11 = "飛符<br/>官符<br/>五鬼";
+                            model.LabelFlowMonthGood12 = "月德<br/>天喜<br/>扳鞍";
+                            model.LabelFlowMonthBad12 = "死符<br/>小耗";
+                            #endregion
+                            break;
+                        case "酉":
+                            #region 酉
+                            model.LabelFlowMonthGood1 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad1 = "天厄<br/>的殺<br/>六害<br/>暴敗";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "華蓋<br/>黃旛<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood3 = "玉堂<br/>天德<br/>歲合<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad3 = "披麻<br/>卷舌<br/>劫殺";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "吊客<br/>災殺<br/>天狗<br/>囚獄";
+                            model.LabelFlowMonthGood5 = "陌越<br/>紅鸞";
+                            model.LabelFlowMonthBad5 = "天殺<br/>歲殺<br/>病符<br/>吞陷<br/>寡宿";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "太歲<br/>披頭<br/>劍鋒<br/>地殺<br/>伏尸<br/>指背";
+                            model.LabelFlowMonthGood7 = "太陽";
+                            model.LabelFlowMonthBad7 = "咸池<br/>年殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "天哭<br/>月殺<br/>喪門<br/>地喪<br/>豹尾";
+                            model.LabelFlowMonthGood9 = "太陰";
+                            model.LabelFlowMonthBad9 = "貫索<br/>勾神<br/>亡神<br/>卒暴<br/>孤神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood10 = "三台<br/>將星";
+                            model.LabelFlowMonthBad10 = "飛符<br/>官符<br/>五鬼";
+                            model.LabelFlowMonthGood11 = "月德<br/>天喜<br/>扳鞍";
+                            model.LabelFlowMonthBad11 = "死符<br/>小耗";
+                            model.LabelFlowMonthGood12 = "天解<br/>地解<br/>解神<br/>月空<br/>驛馬<br/>八座";
+                            model.LabelFlowMonthBad12 = "浮沉<br/>破碎<br/>碎破<br/>闌干<br/>大耗<br/>血刃";
+                            #endregion
+                            break;
+                        case "戌":
+                            #region 戌
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "華蓋<br/>黃旛<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood2 = "玉堂<br/>天德<br/>歲合<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad2 = "披麻<br/>卷舌<br/>劫殺";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "吊客<br/>災殺<br/>天狗<br/>囚獄";
+                            model.LabelFlowMonthGood4 = "陌越<br/>紅鸞";
+                            model.LabelFlowMonthBad4 = "天殺<br/>歲殺<br/>病符<br/>吞陷<br/>寡宿";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "太歲<br/>披頭<br/>劍鋒<br/>地殺<br/>伏尸<br/>指背";
+                            model.LabelFlowMonthGood6 = "太陽";
+                            model.LabelFlowMonthBad6 = "咸池<br/>年殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "天哭<br/>月殺<br/>喪門<br/>地喪<br/>豹尾";
+                            model.LabelFlowMonthGood8 = "太陰";
+                            model.LabelFlowMonthBad8 = "貫索<br/>勾神<br/>亡神<br/>卒暴<br/>孤神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood9 = "三台<br/>將星";
+                            model.LabelFlowMonthBad9 = "飛符<br/>官符<br/>五鬼";
+                            model.LabelFlowMonthGood10 = "月德<br/>天喜<br/>扳鞍";
+                            model.LabelFlowMonthBad10 = "死符<br/>小耗";
+                            model.LabelFlowMonthGood11 = "天解<br/>地解<br/>解神<br/>月空<br/>驛馬<br/>八座";
+                            model.LabelFlowMonthBad11 = "浮沉<br/>破碎<br/>碎破<br/>闌干<br/>大耗<br/>血刃";
+                            model.LabelFlowMonthGood12 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad12 = "天厄<br/>的殺<br/>六害<br/>暴敗";
+                            #endregion
+                            break;
+                        case "亥":
+                            #region 亥
+                            model.LabelFlowMonthGood1 = "玉堂<br/>天德<br/>歲合<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad1 = "披麻<br/>卷舌<br/>劫殺";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "吊客<br/>災殺<br/>天狗<br/>囚獄";
+                            model.LabelFlowMonthGood3 = "陌越<br/>紅鸞";
+                            model.LabelFlowMonthBad3 = "天殺<br/>歲殺<br/>病符<br/>吞陷<br/>寡宿";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "太歲<br/>披頭<br/>劍鋒<br/>地殺<br/>伏尸<br/>指背";
+                            model.LabelFlowMonthGood5 = "太陽";
+                            model.LabelFlowMonthBad5 = "咸池<br/>年殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "天哭<br/>月殺<br/>喪門<br/>地喪<br/>豹尾";
+                            model.LabelFlowMonthGood7 = "太陰";
+                            model.LabelFlowMonthBad7 = "貫索<br/>勾神<br/>亡神<br/>卒暴<br/>孤神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood8 = "三台<br/>將星";
+                            model.LabelFlowMonthBad8 = "飛符<br/>官符<br/>五鬼";
+                            model.LabelFlowMonthGood9 = "月德<br/>天喜<br/>扳鞍";
+                            model.LabelFlowMonthBad9 = "死符<br/>小耗";
+                            model.LabelFlowMonthGood10 = "天解<br/>地解<br/>解神<br/>月空<br/>驛馬<br/>八座";
+                            model.LabelFlowMonthBad10 = "浮沉<br/>破碎<br/>碎破<br/>闌干<br/>大耗<br/>血刃";
+                            model.LabelFlowMonthGood11 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad11 = "天厄<br/>的殺<br/>六害<br/>暴敗";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "華蓋<br/>黃旛<br/>白虎<br/>飛廉<br/>大殺";
+                            #endregion
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "卯":
+                    #region 卯
+
+                    #region LuYuan&&Wenchang
+                    switch (model.LabelE1)
+                    {
+                        case "乙":
+                            model.LabelLuYuan = "卯";
+                            model.LabelWenchang = "午";
+                            break;
+                        case "丁":
+                            model.LabelLuYuan = "午";
+                            model.LabelWenchang = "酉";
+                            break;
+                        case "己":
+                            model.LabelLuYuan = "午";
+                            model.LabelWenchang = "酉";
+                            break;
+                        case "辛":
+                            model.LabelLuYuan = "酉";
+                            model.LabelWenchang = "午";
+                            break;
+                        case "癸":
+                            model.LabelLuYuan = "子";
+                            model.LabelWenchang = "卯";
+                            break;
+                    }
+                    #endregion
+
+                    switch (model.LabelLifePalaceD)
+                    {
+                        case "子":
+                            #region 子
+                            model.LabelFlowMonthGood1 = "天德<br/>福德<br/>紅鸞<br/>福星";
+                            model.LabelFlowMonthBad1 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "寡宿<br/>豹尾<br/>月殺<br/>吊客<br/>披頭<br/>天狗";
+                            model.LabelFlowMonthGood3 = "陌越";
+                            model.LabelFlowMonthBad3 = "病符<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood4 = "將星";
+                            model.LabelFlowMonthBad4 = "天哭<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood5 = "太陰<br/>扳鞍";
+                            model.LabelFlowMonthBad5 = "陰殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood6 = "驛馬";
+                            model.LabelFlowMonthBad6 = "孤神<br/>兇殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood7 = "太陰<br/>天喜";
+                            model.LabelFlowMonthBad7 = "勾神<br/>六害<br/>貫索<br/>卒暴";
+                            model.LabelFlowMonthGood8 = "天解<br/>解神<br/>三台<br/>八座";
+                            model.LabelFlowMonthBad8 = "血刃<br/>浮沉<br/>飛符<br/>官符<br/>五鬼<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood9 = "地解<br/>月德";
+                            model.LabelFlowMonthBad9 = "死符<br/>小耗<br/>劫殺";
+                            model.LabelFlowMonthGood10 = "月空<br/>地解";
+                            model.LabelFlowMonthBad10 = "破碎<br/>災殺<br/>歲破<br/>大耗<br/>闌干<br/>囚獄";
+                            model.LabelFlowMonthGood11 = "龍德<br/>紫微<br/>玉堂<br/>歲合";
+                            model.LabelFlowMonthBad11 = "天殺<br/>天厄<br/>歲殺<br/>吞陷<br/>暴敗";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>大殺";
+                            #endregion
+                            break;
+                        case "丑":
+                            #region 丑
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "寡宿<br/>豹尾<br/>月殺<br/>吊客<br/>披頭<br/>天狗";
+                            model.LabelFlowMonthGood2 = "陌越";
+                            model.LabelFlowMonthBad2 = "病符<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood3 = "將星";
+                            model.LabelFlowMonthBad3 = "天哭<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood4 = "太陰<br/>扳鞍";
+                            model.LabelFlowMonthBad4 = "陰殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood5 = "驛馬";
+                            model.LabelFlowMonthBad5 = "孤神<br/>兇殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood6 = "太陰<br/>天喜";
+                            model.LabelFlowMonthBad6 = "勾神<br/>六害<br/>貫索<br/>卒暴";
+                            model.LabelFlowMonthGood7 = "天解<br/>解神<br/>三台<br/>八座";
+                            model.LabelFlowMonthBad7 = "血刃<br/>浮沉<br/>飛符<br/>官符<br/>五鬼<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood8 = "地解<br/>月德";
+                            model.LabelFlowMonthBad8 = "死符<br/>小耗<br/>劫殺";
+                            model.LabelFlowMonthGood9 = "月空<br/>地解";
+                            model.LabelFlowMonthBad9 = "破碎<br/>災殺<br/>歲破<br/>大耗<br/>闌干<br/>囚獄";
+                            model.LabelFlowMonthGood10 = "龍德<br/>紫微<br/>玉堂<br/>歲合";
+                            model.LabelFlowMonthBad10 = "天殺<br/>天厄<br/>歲殺<br/>吞陷<br/>暴敗";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood12 = "天德<br/>福德<br/>紅鸞<br/>福星";
+                            model.LabelFlowMonthBad12 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            #endregion
+                            break;
+                        case "寅":
+                            #region 寅
+                            model.LabelFlowMonthGood1 = "陌越";
+                            model.LabelFlowMonthBad1 = "病符<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood2 = "將星";
+                            model.LabelFlowMonthBad2 = "天哭<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood3 = "太陰<br/>扳鞍";
+                            model.LabelFlowMonthBad3 = "陰殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood4 = "驛馬";
+                            model.LabelFlowMonthBad4 = "孤神<br/>兇殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood5 = "太陰<br/>天喜";
+                            model.LabelFlowMonthBad5 = "勾神<br/>六害<br/>貫索<br/>卒暴";
+                            model.LabelFlowMonthGood6 = "天解<br/>解神<br/>三台<br/>八座";
+                            model.LabelFlowMonthBad6 = "血刃<br/>浮沉<br/>飛符<br/>官符<br/>五鬼<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood7 = "地解<br/>月德";
+                            model.LabelFlowMonthBad7 = "死符<br/>小耗<br/>劫殺";
+                            model.LabelFlowMonthGood8 = "月空<br/>地解";
+                            model.LabelFlowMonthBad8 = "破碎<br/>災殺<br/>歲破<br/>大耗<br/>闌干<br/>囚獄";
+                            model.LabelFlowMonthGood9 = "龍德<br/>紫微<br/>玉堂<br/>歲合";
+                            model.LabelFlowMonthBad9 = "天殺<br/>天厄<br/>歲殺<br/>吞陷<br/>暴敗";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood11 = "天德<br/>福德<br/>紅鸞<br/>福星";
+                            model.LabelFlowMonthBad11 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "寡宿<br/>豹尾<br/>月殺<br/>吊客<br/>披頭<br/>天狗";
+                            #endregion
+                            break;
+                        case "卯":
+                            #region 卯
+                            model.LabelFlowMonthGood1 = "將星";
+                            model.LabelFlowMonthBad1 = "天哭<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood2 = "太陰<br/>扳鞍";
+                            model.LabelFlowMonthBad2 = "陰殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood3 = "驛馬";
+                            model.LabelFlowMonthBad3 = "孤神<br/>兇殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood4 = "太陰<br/>天喜";
+                            model.LabelFlowMonthBad4 = "勾神<br/>六害<br/>貫索<br/>卒暴";
+                            model.LabelFlowMonthGood5 = "天解<br/>解神<br/>三台<br/>八座";
+                            model.LabelFlowMonthBad5 = "血刃<br/>浮沉<br/>飛符<br/>官符<br/>五鬼<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood6 = "地解<br/>月德";
+                            model.LabelFlowMonthBad6 = "死符<br/>小耗<br/>劫殺";
+                            model.LabelFlowMonthGood7 = "月空<br/>地解";
+                            model.LabelFlowMonthBad7 = "破碎<br/>災殺<br/>歲破<br/>大耗<br/>闌干<br/>囚獄";
+                            model.LabelFlowMonthGood8 = "龍德<br/>紫微<br/>玉堂<br/>歲合";
+                            model.LabelFlowMonthBad8 = "天殺<br/>天厄<br/>歲殺<br/>吞陷<br/>暴敗";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood10 = "天德<br/>福德<br/>紅鸞<br/>福星";
+                            model.LabelFlowMonthBad10 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "寡宿<br/>豹尾<br/>月殺<br/>吊客<br/>披頭<br/>天狗";
+                            model.LabelFlowMonthGood12 = "陌越";
+                            model.LabelFlowMonthBad12 = "病符<br/>亡神<br/>天官<br/>天符";
+                            #endregion
+                            break;
+                        case "辰":
+                            #region 辰
+                            model.LabelFlowMonthGood1 = "太陰<br/>扳鞍";
+                            model.LabelFlowMonthBad1 = "陰殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood2 = "驛馬";
+                            model.LabelFlowMonthBad2 = "孤神<br/>兇殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood3 = "太陰<br/>天喜";
+                            model.LabelFlowMonthBad3 = "勾神<br/>六害<br/>貫索<br/>卒暴";
+                            model.LabelFlowMonthGood4 = "天解<br/>解神<br/>三台<br/>八座";
+                            model.LabelFlowMonthBad4 = "血刃<br/>浮沉<br/>飛符<br/>官符<br/>五鬼<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood5 = "地解<br/>月德";
+                            model.LabelFlowMonthBad5 = "死符<br/>小耗<br/>劫殺";
+                            model.LabelFlowMonthGood6 = "月空<br/>地解";
+                            model.LabelFlowMonthBad6 = "破碎<br/>災殺<br/>歲破<br/>大耗<br/>闌干<br/>囚獄";
+                            model.LabelFlowMonthGood7 = "龍德<br/>紫微<br/>玉堂<br/>歲合";
+                            model.LabelFlowMonthBad7 = "天殺<br/>天厄<br/>歲殺<br/>吞陷<br/>暴敗";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood9 = "天德<br/>福德<br/>紅鸞<br/>福星";
+                            model.LabelFlowMonthBad9 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "寡宿<br/>豹尾<br/>月殺<br/>吊客<br/>披頭<br/>天狗";
+                            model.LabelFlowMonthGood11 = "陌越";
+                            model.LabelFlowMonthBad11 = "病符<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood12 = "將星";
+                            model.LabelFlowMonthBad12 = "天哭<br/>太歲<br/>劍鋒<br/>伏尸";
+                            #endregion
+                            break;
+                        case "巳":
+                            #region 巳
+                            model.LabelFlowMonthGood1 = "驛馬";
+                            model.LabelFlowMonthBad1 = "孤神<br/>兇殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood2 = "太陰<br/>天喜";
+                            model.LabelFlowMonthBad2 = "勾神<br/>六害<br/>貫索<br/>卒暴";
+                            model.LabelFlowMonthGood3 = "天解<br/>解神<br/>三台<br/>八座";
+                            model.LabelFlowMonthBad3 = "血刃<br/>浮沉<br/>飛符<br/>官符<br/>五鬼<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood4 = "地解<br/>月德";
+                            model.LabelFlowMonthBad4 = "死符<br/>小耗<br/>劫殺";
+                            model.LabelFlowMonthGood5 = "月空<br/>地解";
+                            model.LabelFlowMonthBad5 = "破碎<br/>災殺<br/>歲破<br/>大耗<br/>闌干<br/>囚獄";
+                            model.LabelFlowMonthGood6 = "龍德<br/>紫微<br/>玉堂<br/>歲合";
+                            model.LabelFlowMonthBad6 = "天殺<br/>天厄<br/>歲殺<br/>吞陷<br/>暴敗";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood8 = "天德<br/>福德<br/>紅鸞<br/>福星";
+                            model.LabelFlowMonthBad8 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "寡宿<br/>豹尾<br/>月殺<br/>吊客<br/>披頭<br/>天狗";
+                            model.LabelFlowMonthGood10 = "陌越";
+                            model.LabelFlowMonthBad10 = "病符<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood11 = "將星";
+                            model.LabelFlowMonthBad11 = "天哭<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood12 = "太陰<br/>扳鞍";
+                            model.LabelFlowMonthBad12 = "陰殺<br/>天空<br/>晦氣";
+                            #endregion
+                            break;
+                        case "午":
+                            #region 午
+                            model.LabelFlowMonthGood1 = "太陰<br/>天喜";
+                            model.LabelFlowMonthBad1 = "勾神<br/>六害<br/>貫索<br/>卒暴";
+                            model.LabelFlowMonthGood2 = "天解<br/>解神<br/>三台<br/>八座";
+                            model.LabelFlowMonthBad2 = "血刃<br/>浮沉<br/>飛符<br/>官符<br/>五鬼<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood3 = "地解<br/>月德";
+                            model.LabelFlowMonthBad3 = "死符<br/>小耗<br/>劫殺";
+                            model.LabelFlowMonthGood4 = "月空<br/>地解";
+                            model.LabelFlowMonthBad4 = "破碎<br/>災殺<br/>歲破<br/>大耗<br/>闌干<br/>囚獄";
+                            model.LabelFlowMonthGood5 = "龍德<br/>紫微<br/>玉堂<br/>歲合";
+                            model.LabelFlowMonthBad5 = "天殺<br/>天厄<br/>歲殺<br/>吞陷<br/>暴敗";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood7 = "天德<br/>福德<br/>紅鸞<br/>福星";
+                            model.LabelFlowMonthBad7 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "寡宿<br/>豹尾<br/>月殺<br/>吊客<br/>披頭<br/>天狗";
+                            model.LabelFlowMonthGood9 = "陌越";
+                            model.LabelFlowMonthBad9 = "病符<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood10 = "將星";
+                            model.LabelFlowMonthBad10 = "天哭<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood11 = "太陰<br/>扳鞍";
+                            model.LabelFlowMonthBad11 = "陰殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood12 = "驛馬";
+                            model.LabelFlowMonthBad12 = "孤神<br/>兇殺<br/>喪門<br/>地喪";
+                            #endregion
+                            break;
+                        case "未":
+                            #region 未
+                            model.LabelFlowMonthGood1 = "天解<br/>解神<br/>三台<br/>八座";
+                            model.LabelFlowMonthBad1 = "血刃<br/>浮沉<br/>飛符<br/>官符<br/>五鬼<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood2 = "地解<br/>月德";
+                            model.LabelFlowMonthBad2 = "死符<br/>小耗<br/>劫殺";
+                            model.LabelFlowMonthGood3 = "月空<br/>地解";
+                            model.LabelFlowMonthBad3 = "破碎<br/>災殺<br/>歲破<br/>大耗<br/>闌干<br/>囚獄";
+                            model.LabelFlowMonthGood4 = "龍德<br/>紫微<br/>玉堂<br/>歲合";
+                            model.LabelFlowMonthBad4 = "天殺<br/>天厄<br/>歲殺<br/>吞陷<br/>暴敗";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood6 = "天德<br/>福德<br/>紅鸞<br/>福星";
+                            model.LabelFlowMonthBad6 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "寡宿<br/>豹尾<br/>月殺<br/>吊客<br/>披頭<br/>天狗";
+                            model.LabelFlowMonthGood8 = "陌越";
+                            model.LabelFlowMonthBad8 = "病符<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood9 = "將星";
+                            model.LabelFlowMonthBad9 = "天哭<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood10 = "太陰<br/>扳鞍";
+                            model.LabelFlowMonthBad10 = "陰殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood11 = "驛馬";
+                            model.LabelFlowMonthBad11 = "孤神<br/>兇殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood12 = "太陰<br/>天喜";
+                            model.LabelFlowMonthBad12 = "勾神<br/>六害<br/>貫索<br/>卒暴";
+                            #endregion
+                            break;
+                        case "申":
+                            #region 申
+                            model.LabelFlowMonthGood1 = "地解<br/>月德";
+                            model.LabelFlowMonthBad1 = "死符<br/>小耗<br/>劫殺";
+                            model.LabelFlowMonthGood2 = "月空<br/>地解";
+                            model.LabelFlowMonthBad2 = "破碎<br/>災殺<br/>歲破<br/>大耗<br/>闌干<br/>囚獄";
+                            model.LabelFlowMonthGood3 = "龍德<br/>紫微<br/>玉堂<br/>歲合";
+                            model.LabelFlowMonthBad3 = "天殺<br/>天厄<br/>歲殺<br/>吞陷<br/>暴敗";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood5 = "天德<br/>福德<br/>紅鸞<br/>福星";
+                            model.LabelFlowMonthBad5 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "寡宿<br/>豹尾<br/>月殺<br/>吊客<br/>披頭<br/>天狗";
+                            model.LabelFlowMonthGood7 = "陌越";
+                            model.LabelFlowMonthBad7 = "病符<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood8 = "將星";
+                            model.LabelFlowMonthBad8 = "天哭<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood9 = "太陰<br/>扳鞍";
+                            model.LabelFlowMonthBad9 = "陰殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood10 = "驛馬";
+                            model.LabelFlowMonthBad10 = "孤神<br/>兇殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood11 = "太陰<br/>天喜";
+                            model.LabelFlowMonthBad11 = "勾神<br/>六害<br/>貫索<br/>卒暴";
+                            model.LabelFlowMonthGood12 = "天解<br/>解神<br/>三台<br/>八座";
+                            model.LabelFlowMonthBad12 = "血刃<br/>浮沉<br/>飛符<br/>官符<br/>五鬼<br/>黃旛<br/>華蓋";
+                            #endregion
+                            break;
+                        case "酉":
+                            #region 酉
+                            model.LabelFlowMonthGood1 = "月空<br/>地解";
+                            model.LabelFlowMonthBad1 = "破碎<br/>災殺<br/>歲破<br/>大耗<br/>闌干<br/>囚獄";
+                            model.LabelFlowMonthGood2 = "龍德<br/>紫微<br/>玉堂<br/>歲合";
+                            model.LabelFlowMonthBad2 = "天殺<br/>天厄<br/>歲殺<br/>吞陷<br/>暴敗";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood4 = "天德<br/>福德<br/>紅鸞<br/>福星";
+                            model.LabelFlowMonthBad4 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "寡宿<br/>豹尾<br/>月殺<br/>吊客<br/>披頭<br/>天狗";
+                            model.LabelFlowMonthGood6 = "陌越";
+                            model.LabelFlowMonthBad6 = "病符<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood7 = "將星";
+                            model.LabelFlowMonthBad7 = "天哭<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood8 = "太陰<br/>扳鞍";
+                            model.LabelFlowMonthBad8 = "陰殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood9 = "驛馬";
+                            model.LabelFlowMonthBad9 = "孤神<br/>兇殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood10 = "太陰<br/>天喜";
+                            model.LabelFlowMonthBad10 = "勾神<br/>六害<br/>貫索<br/>卒暴";
+                            model.LabelFlowMonthGood11 = "天解<br/>解神<br/>三台<br/>八座";
+                            model.LabelFlowMonthBad11 = "血刃<br/>浮沉<br/>飛符<br/>官符<br/>五鬼<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood12 = "地解<br/>月德";
+                            model.LabelFlowMonthBad12 = "死符<br/>小耗<br/>劫殺";
+                            #endregion
+                            break;
+                        case "戌":
+                            #region 戌
+                            model.LabelFlowMonthGood1 = "龍德<br/>紫微<br/>玉堂<br/>歲合";
+                            model.LabelFlowMonthBad1 = "天殺<br/>天厄<br/>歲殺<br/>吞陷<br/>暴敗";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood3 = "天德<br/>福德<br/>紅鸞<br/>福星";
+                            model.LabelFlowMonthBad3 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "寡宿<br/>豹尾<br/>月殺<br/>吊客<br/>披頭<br/>天狗";
+                            model.LabelFlowMonthGood5 = "陌越";
+                            model.LabelFlowMonthBad5 = "病符<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood6 = "將星";
+                            model.LabelFlowMonthBad6 = "天哭<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood7 = "太陰<br/>扳鞍";
+                            model.LabelFlowMonthBad7 = "陰殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood8 = "驛馬";
+                            model.LabelFlowMonthBad8 = "孤神<br/>兇殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood9 = "太陰<br/>天喜";
+                            model.LabelFlowMonthBad9 = "勾神<br/>六害<br/>貫索<br/>卒暴";
+                            model.LabelFlowMonthGood10 = "天解<br/>解神<br/>三台<br/>八座";
+                            model.LabelFlowMonthBad10 = "血刃<br/>浮沉<br/>飛符<br/>官符<br/>五鬼<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood11 = "地解<br/>月德";
+                            model.LabelFlowMonthBad11 = "死符<br/>小耗<br/>劫殺";
+                            model.LabelFlowMonthGood12 = "月空<br/>地解";
+                            model.LabelFlowMonthBad12 = "破碎<br/>災殺<br/>歲破<br/>大耗<br/>闌干<br/>囚獄";
+                            #endregion
+                            break;
+                        case "亥":
+                            #region 亥
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood2 = "天德<br/>福德<br/>紅鸞<br/>福星";
+                            model.LabelFlowMonthBad2 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "寡宿<br/>豹尾<br/>月殺<br/>吊客<br/>披頭<br/>天狗";
+                            model.LabelFlowMonthGood4 = "陌越";
+                            model.LabelFlowMonthBad4 = "病符<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood5 = "將星";
+                            model.LabelFlowMonthBad5 = "天哭<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood6 = "太陰<br/>扳鞍";
+                            model.LabelFlowMonthBad6 = "陰殺<br/>天空<br/>晦氣";
+                            model.LabelFlowMonthGood7 = "驛馬";
+                            model.LabelFlowMonthBad7 = "孤神<br/>兇殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood8 = "太陰<br/>天喜";
+                            model.LabelFlowMonthBad8 = "勾神<br/>六害<br/>貫索<br/>卒暴";
+                            model.LabelFlowMonthGood9 = "天解<br/>解神<br/>三台<br/>八座";
+                            model.LabelFlowMonthBad9 = "血刃<br/>浮沉<br/>飛符<br/>官符<br/>五鬼<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood10 = "地解<br/>月德";
+                            model.LabelFlowMonthBad10 = "死符<br/>小耗<br/>劫殺";
+                            model.LabelFlowMonthGood11 = "月空<br/>地解";
+                            model.LabelFlowMonthBad11 = "破碎<br/>災殺<br/>歲破<br/>大耗<br/>闌干<br/>囚獄";
+                            model.LabelFlowMonthGood12 = "龍德<br/>紫微<br/>玉堂<br/>歲合";
+                            model.LabelFlowMonthBad12 = "天殺<br/>天厄<br/>歲殺<br/>吞陷<br/>暴敗";
+                            #endregion
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "辰":
+                    #region 辰
+
+                    #region LuYuan&&Wenchang
+                    switch (model.LabelE1)
+                    {
+                        case "甲":
+                            model.LabelLuYuan = "寅";
+                            model.LabelWenchang = "巳";
+                            break;
+                        case "丙":
+                            model.LabelLuYuan = "巳";
+                            model.LabelWenchang = "申";
+                            break;
+                        case "戊":
+                            model.LabelLuYuan = "巳";
+                            model.LabelWenchang = "申";
+                            break;
+                        case "庚":
+                            model.LabelLuYuan = "申";
+                            model.LabelWenchang = "亥";
+                            break;
+                        case "壬":
+                            model.LabelLuYuan = "亥";
+                            model.LabelWenchang = "寅";
+                            break;
+                    }
+                    #endregion
+
+                    switch (model.LabelLifePalaceD)
+                    {
+                        case "子":
+                            #region 子
+                            model.LabelFlowMonthGood1 = "將星";
+                            model.LabelFlowMonthBad1 = "披頭<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood2 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad2 = "寡宿<br/>的殺<br/>陰殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood3 = "驛馬";
+                            model.LabelFlowMonthBad3 = "天哭<br/>吊客<br/>天狗";
+                            model.LabelFlowMonthGood4 = "陌越";
+                            model.LabelFlowMonthBad4 = "病符<br/>六害";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "吞陷<br/>黃旛<br/>華蓋<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood6 = "太陽<br/>天喜";
+                            model.LabelFlowMonthBad6 = "劫殺<br/>天空<br/>孤神<br/>晦氣";
+                            model.LabelFlowMonthGood7 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad7 = "囚獄<br/>喪門<br/>災殺<br/>地喪<br/>浮沉<br/>血刃";
+                            model.LabelFlowMonthGood8 = "太陰";
+                            model.LabelFlowMonthBad8 = "卒暴<br/>天殺<br/>歲殺<br/>勾神<br/>貫索";
+                            model.LabelFlowMonthGood9 = "三台";
+                            model.LabelFlowMonthBad9 = "飛符<br/>官符<br/>地殺<br/>五鬼<br/>指背";
+                            model.LabelFlowMonthGood10 = "歲合<br/>月德<br/>玉堂<br/>地解";
+                            model.LabelFlowMonthBad10 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood11 = "月空";
+                            model.LabelFlowMonthBad11 = "破碎<br/>月殺<br/>歲破<br/>豹尾<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood12 = "龍德<br/>紫微<br/>紅鸞";
+                            model.LabelFlowMonthBad12 = "暴敗<br/>天厄<br/>亡神<br/>天官<br/>天符";
+                            #endregion
+                            break;
+                        case "丑":
+                            #region 丑
+                            model.LabelFlowMonthGood1 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad1 = "寡宿<br/>的殺<br/>陰殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood2 = "驛馬";
+                            model.LabelFlowMonthBad2 = "天哭<br/>吊客<br/>天狗";
+                            model.LabelFlowMonthGood3 = "陌越";
+                            model.LabelFlowMonthBad3 = "病符<br/>六害";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "吞陷<br/>黃旛<br/>華蓋<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood5 = "太陽<br/>天喜";
+                            model.LabelFlowMonthBad5 = "劫殺<br/>天空<br/>孤神<br/>晦氣";
+                            model.LabelFlowMonthGood6 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad6 = "囚獄<br/>喪門<br/>災殺<br/>地喪<br/>浮沉<br/>血刃";
+                            model.LabelFlowMonthGood7 = "太陰";
+                            model.LabelFlowMonthBad7 = "卒暴<br/>天殺<br/>歲殺<br/>勾神<br/>貫索";
+                            model.LabelFlowMonthGood8 = "三台";
+                            model.LabelFlowMonthBad8 = "飛符<br/>官符<br/>地殺<br/>五鬼<br/>指背";
+                            model.LabelFlowMonthGood9 = "歲合<br/>月德<br/>玉堂<br/>地解";
+                            model.LabelFlowMonthBad9 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood10 = "月空";
+                            model.LabelFlowMonthBad10 = "破碎<br/>月殺<br/>歲破<br/>豹尾<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood11 = "龍德<br/>紫微<br/>紅鸞";
+                            model.LabelFlowMonthBad11 = "暴敗<br/>天厄<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood12 = "將星";
+                            model.LabelFlowMonthBad12 = "披頭<br/>白虎<br/>飛廉<br/>大殺";
+                            #endregion
+                            break;
+                        case "寅":
+                            #region 寅
+                            model.LabelFlowMonthGood1 = "驛馬";
+                            model.LabelFlowMonthBad1 = "天哭<br/>吊客<br/>天狗";
+                            model.LabelFlowMonthGood2 = "陌越";
+                            model.LabelFlowMonthBad2 = "病符<br/>六害";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "吞陷<br/>黃旛<br/>華蓋<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood4 = "太陽<br/>天喜";
+                            model.LabelFlowMonthBad4 = "劫殺<br/>天空<br/>孤神<br/>晦氣";
+                            model.LabelFlowMonthGood5 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad5 = "囚獄<br/>喪門<br/>災殺<br/>地喪<br/>浮沉<br/>血刃";
+                            model.LabelFlowMonthGood6 = "太陰";
+                            model.LabelFlowMonthBad6 = "卒暴<br/>天殺<br/>歲殺<br/>勾神<br/>貫索";
+                            model.LabelFlowMonthGood7 = "三台";
+                            model.LabelFlowMonthBad7 = "飛符<br/>官符<br/>地殺<br/>五鬼<br/>指背";
+                            model.LabelFlowMonthGood8 = "歲合<br/>月德<br/>玉堂<br/>地解";
+                            model.LabelFlowMonthBad8 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood9 = "月空";
+                            model.LabelFlowMonthBad9 = "破碎<br/>月殺<br/>歲破<br/>豹尾<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood10 = "龍德<br/>紫微<br/>紅鸞";
+                            model.LabelFlowMonthBad10 = "暴敗<br/>天厄<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood11 = "將星";
+                            model.LabelFlowMonthBad11 = "披頭<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood12 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad12 = "寡宿<br/>的殺<br/>陰殺<br/>卷舌<br/>披麻";
+                            #endregion
+                            break;
+                        case "卯":
+                            #region 卯
+                            model.LabelFlowMonthGood1 = "陌越";
+                            model.LabelFlowMonthBad1 = "病符<br/>六害";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "吞陷<br/>黃旛<br/>華蓋<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood3 = "太陽<br/>天喜";
+                            model.LabelFlowMonthBad3 = "劫殺<br/>天空<br/>孤神<br/>晦氣";
+                            model.LabelFlowMonthGood4 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad4 = "囚獄<br/>喪門<br/>災殺<br/>地喪<br/>浮沉<br/>血刃";
+                            model.LabelFlowMonthGood5 = "太陰";
+                            model.LabelFlowMonthBad5 = "卒暴<br/>天殺<br/>歲殺<br/>勾神<br/>貫索";
+                            model.LabelFlowMonthGood6 = "三台";
+                            model.LabelFlowMonthBad6 = "飛符<br/>官符<br/>地殺<br/>五鬼<br/>指背";
+                            model.LabelFlowMonthGood7 = "歲合<br/>月德<br/>玉堂<br/>地解";
+                            model.LabelFlowMonthBad7 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood8 = "月空";
+                            model.LabelFlowMonthBad8 = "破碎<br/>月殺<br/>歲破<br/>豹尾<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood9 = "龍德<br/>紫微<br/>紅鸞";
+                            model.LabelFlowMonthBad9 = "暴敗<br/>天厄<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood10 = "將星";
+                            model.LabelFlowMonthBad10 = "披頭<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood11 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad11 = "寡宿<br/>的殺<br/>陰殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood12 = "驛馬";
+                            model.LabelFlowMonthBad12 = "天哭<br/>吊客<br/>天狗";
+                            #endregion
+                            break;
+                        case "辰":
+                            #region 辰
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "吞陷<br/>黃旛<br/>華蓋<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood2 = "太陽<br/>天喜";
+                            model.LabelFlowMonthBad2 = "劫殺<br/>天空<br/>孤神<br/>晦氣";
+                            model.LabelFlowMonthGood3 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad3 = "囚獄<br/>喪門<br/>災殺<br/>地喪<br/>浮沉<br/>血刃";
+                            model.LabelFlowMonthGood4 = "太陰";
+                            model.LabelFlowMonthBad4 = "卒暴<br/>天殺<br/>歲殺<br/>勾神<br/>貫索";
+                            model.LabelFlowMonthGood5 = "三台";
+                            model.LabelFlowMonthBad5 = "飛符<br/>官符<br/>地殺<br/>五鬼<br/>指背";
+                            model.LabelFlowMonthGood6 = "歲合<br/>月德<br/>玉堂<br/>地解";
+                            model.LabelFlowMonthBad6 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood7 = "月空";
+                            model.LabelFlowMonthBad7 = "破碎<br/>月殺<br/>歲破<br/>豹尾<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood8 = "龍德<br/>紫微<br/>紅鸞";
+                            model.LabelFlowMonthBad8 = "暴敗<br/>天厄<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood9 = "將星";
+                            model.LabelFlowMonthBad9 = "披頭<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood10 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad10 = "寡宿<br/>的殺<br/>陰殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood11 = "驛馬";
+                            model.LabelFlowMonthBad11 = "天哭<br/>吊客<br/>天狗";
+                            model.LabelFlowMonthGood12 = "陌越";
+                            model.LabelFlowMonthBad12 = "病符<br/>六害";
+                            #endregion
+                            break;
+                        case "巳":
+                            #region 巳
+                            model.LabelFlowMonthGood1 = "太陽<br/>天喜";
+                            model.LabelFlowMonthBad1 = "劫殺<br/>天空<br/>孤神<br/>晦氣";
+                            model.LabelFlowMonthGood2 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad2 = "囚獄<br/>喪門<br/>災殺<br/>地喪<br/>浮沉<br/>血刃";
+                            model.LabelFlowMonthGood3 = "太陰";
+                            model.LabelFlowMonthBad3 = "卒暴<br/>天殺<br/>歲殺<br/>勾神<br/>貫索";
+                            model.LabelFlowMonthGood4 = "三台";
+                            model.LabelFlowMonthBad4 = "飛符<br/>官符<br/>地殺<br/>五鬼<br/>指背";
+                            model.LabelFlowMonthGood5 = "歲合<br/>月德<br/>玉堂<br/>地解";
+                            model.LabelFlowMonthBad5 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood6 = "月空";
+                            model.LabelFlowMonthBad6 = "破碎<br/>月殺<br/>歲破<br/>豹尾<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood7 = "龍德<br/>紫微<br/>紅鸞";
+                            model.LabelFlowMonthBad7 = "暴敗<br/>天厄<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood8 = "將星";
+                            model.LabelFlowMonthBad8 = "披頭<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood9 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad9 = "寡宿<br/>的殺<br/>陰殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood10 = "驛馬";
+                            model.LabelFlowMonthBad10 = "天哭<br/>吊客<br/>天狗";
+                            model.LabelFlowMonthGood11 = "陌越";
+                            model.LabelFlowMonthBad11 = "病符<br/>六害";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "吞陷<br/>黃旛<br/>華蓋<br/>太歲<br/>劍鋒<br/>伏尸";
+                            #endregion
+                            break;
+                        case "午":
+                            #region 午
+                            model.LabelFlowMonthGood1 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad1 = "囚獄<br/>喪門<br/>災殺<br/>地喪<br/>浮沉<br/>血刃";
+                            model.LabelFlowMonthGood2 = "太陰";
+                            model.LabelFlowMonthBad2 = "卒暴<br/>天殺<br/>歲殺<br/>勾神<br/>貫索";
+                            model.LabelFlowMonthGood3 = "三台";
+                            model.LabelFlowMonthBad3 = "飛符<br/>官符<br/>地殺<br/>五鬼<br/>指背";
+                            model.LabelFlowMonthGood4 = "歲合<br/>月德<br/>玉堂<br/>地解";
+                            model.LabelFlowMonthBad4 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood5 = "月空";
+                            model.LabelFlowMonthBad5 = "破碎<br/>月殺<br/>歲破<br/>豹尾<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood6 = "龍德<br/>紫微<br/>紅鸞";
+                            model.LabelFlowMonthBad6 = "暴敗<br/>天厄<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood7 = "將星";
+                            model.LabelFlowMonthBad7 = "披頭<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood8 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad8 = "寡宿<br/>的殺<br/>陰殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood9 = "驛馬";
+                            model.LabelFlowMonthBad9 = "天哭<br/>吊客<br/>天狗";
+                            model.LabelFlowMonthGood10 = "陌越";
+                            model.LabelFlowMonthBad10 = "病符<br/>六害";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "吞陷<br/>黃旛<br/>華蓋<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood12 = "太陽<br/>天喜";
+                            model.LabelFlowMonthBad12 = "劫殺<br/>天空<br/>孤神<br/>晦氣";
+                            #endregion
+                            break;
+                        case "未":
+                            #region 未
+                            model.LabelFlowMonthGood1 = "太陰";
+                            model.LabelFlowMonthBad1 = "卒暴<br/>天殺<br/>歲殺<br/>勾神<br/>貫索";
+                            model.LabelFlowMonthGood2 = "三台";
+                            model.LabelFlowMonthBad2 = "飛符<br/>官符<br/>地殺<br/>五鬼<br/>指背";
+                            model.LabelFlowMonthGood3 = "歲合<br/>月德<br/>玉堂<br/>地解";
+                            model.LabelFlowMonthBad3 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood4 = "月空";
+                            model.LabelFlowMonthBad4 = "破碎<br/>月殺<br/>歲破<br/>豹尾<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood5 = "龍德<br/>紫微<br/>紅鸞";
+                            model.LabelFlowMonthBad5 = "暴敗<br/>天厄<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood6 = "將星";
+                            model.LabelFlowMonthBad6 = "披頭<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood7 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad7 = "寡宿<br/>的殺<br/>陰殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood8 = "驛馬";
+                            model.LabelFlowMonthBad8 = "天哭<br/>吊客<br/>天狗";
+                            model.LabelFlowMonthGood9 = "陌越";
+                            model.LabelFlowMonthBad9 = "病符<br/>六害";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "吞陷<br/>黃旛<br/>華蓋<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood11 = "太陽<br/>天喜";
+                            model.LabelFlowMonthBad11 = "劫殺<br/>天空<br/>孤神<br/>晦氣";
+                            model.LabelFlowMonthGood12 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad12 = "囚獄<br/>喪門<br/>災殺<br/>地喪<br/>浮沉<br/>血刃";
+                            #endregion
+                            break;
+                        case "申":
+                            #region 申
+                            model.LabelFlowMonthGood1 = "三台";
+                            model.LabelFlowMonthBad1 = "飛符<br/>官符<br/>地殺<br/>五鬼<br/>指背";
+                            model.LabelFlowMonthGood2 = "歲合<br/>月德<br/>玉堂<br/>地解";
+                            model.LabelFlowMonthBad2 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood3 = "月空";
+                            model.LabelFlowMonthBad3 = "破碎<br/>月殺<br/>歲破<br/>豹尾<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood4 = "龍德<br/>紫微<br/>紅鸞";
+                            model.LabelFlowMonthBad4 = "暴敗<br/>天厄<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood5 = "將星";
+                            model.LabelFlowMonthBad5 = "披頭<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood6 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad6 = "寡宿<br/>的殺<br/>陰殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood7 = "驛馬";
+                            model.LabelFlowMonthBad7 = "天哭<br/>吊客<br/>天狗";
+                            model.LabelFlowMonthGood8 = "陌越";
+                            model.LabelFlowMonthBad8 = "病符<br/>六害";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "吞陷<br/>黃旛<br/>華蓋<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood10 = "太陽<br/>天喜";
+                            model.LabelFlowMonthBad10 = "劫殺<br/>天空<br/>孤神<br/>晦氣";
+                            model.LabelFlowMonthGood11 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad11 = "囚獄<br/>喪門<br/>災殺<br/>地喪<br/>浮沉<br/>血刃";
+                            model.LabelFlowMonthGood12 = "太陰";
+                            model.LabelFlowMonthBad12 = "卒暴<br/>天殺<br/>歲殺<br/>勾神<br/>貫索";
+                            #endregion
+                            break;
+                        case "酉":
+                            #region 酉
+                            model.LabelFlowMonthGood1 = "歲合<br/>月德<br/>玉堂<br/>地解";
+                            model.LabelFlowMonthBad1 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood2 = "月空";
+                            model.LabelFlowMonthBad2 = "破碎<br/>月殺<br/>歲破<br/>豹尾<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood3 = "龍德<br/>紫微<br/>紅鸞";
+                            model.LabelFlowMonthBad3 = "暴敗<br/>天厄<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood4 = "將星";
+                            model.LabelFlowMonthBad4 = "披頭<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood5 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad5 = "寡宿<br/>的殺<br/>陰殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood6 = "驛馬";
+                            model.LabelFlowMonthBad6 = "天哭<br/>吊客<br/>天狗";
+                            model.LabelFlowMonthGood7 = "陌越";
+                            model.LabelFlowMonthBad7 = "病符<br/>六害";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "吞陷<br/>黃旛<br/>華蓋<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood9 = "太陽<br/>天喜";
+                            model.LabelFlowMonthBad9 = "劫殺<br/>天空<br/>孤神<br/>晦氣";
+                            model.LabelFlowMonthGood10 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad10 = "囚獄<br/>喪門<br/>災殺<br/>地喪<br/>浮沉<br/>血刃";
+                            model.LabelFlowMonthGood11 = "太陰";
+                            model.LabelFlowMonthBad11 = "卒暴<br/>天殺<br/>歲殺<br/>勾神<br/>貫索";
+                            model.LabelFlowMonthGood12 = "三台";
+                            model.LabelFlowMonthBad12 = "飛符<br/>官符<br/>地殺<br/>五鬼<br/>指背";
+                            #endregion
+                            break;
+                        case "戌":
+                            #region 戌
+                            model.LabelFlowMonthGood1 = "月空";
+                            model.LabelFlowMonthBad1 = "破碎<br/>月殺<br/>歲破<br/>豹尾<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood2 = "龍德<br/>紫微<br/>紅鸞";
+                            model.LabelFlowMonthBad2 = "暴敗<br/>天厄<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood3 = "將星";
+                            model.LabelFlowMonthBad3 = "披頭<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood4 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad4 = "寡宿<br/>的殺<br/>陰殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood5 = "驛馬";
+                            model.LabelFlowMonthBad5 = "天哭<br/>吊客<br/>天狗";
+                            model.LabelFlowMonthGood6 = "陌越";
+                            model.LabelFlowMonthBad6 = "病符<br/>六害";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "吞陷<br/>黃旛<br/>華蓋<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood8 = "太陽<br/>天喜";
+                            model.LabelFlowMonthBad8 = "劫殺<br/>天空<br/>孤神<br/>晦氣";
+                            model.LabelFlowMonthGood9 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad9 = "囚獄<br/>喪門<br/>災殺<br/>地喪<br/>浮沉<br/>血刃";
+                            model.LabelFlowMonthGood10 = "太陰";
+                            model.LabelFlowMonthBad10 = "卒暴<br/>天殺<br/>歲殺<br/>勾神<br/>貫索";
+                            model.LabelFlowMonthGood11 = "三台";
+                            model.LabelFlowMonthBad11 = "飛符<br/>官符<br/>地殺<br/>五鬼<br/>指背";
+                            model.LabelFlowMonthGood12 = "歲合<br/>月德<br/>玉堂<br/>地解";
+                            model.LabelFlowMonthBad12 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            #endregion
+                            break;
+                        case "亥":
+                            #region 亥
+                            model.LabelFlowMonthGood1 = "龍德<br/>紫微<br/>紅鸞";
+                            model.LabelFlowMonthBad1 = "暴敗<br/>天厄<br/>亡神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood2 = "將星";
+                            model.LabelFlowMonthBad2 = "披頭<br/>白虎<br/>飛廉<br/>大殺";
+                            model.LabelFlowMonthGood3 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad3 = "寡宿<br/>的殺<br/>陰殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood4 = "驛馬";
+                            model.LabelFlowMonthBad4 = "天哭<br/>吊客<br/>天狗";
+                            model.LabelFlowMonthGood5 = "陌越";
+                            model.LabelFlowMonthBad5 = "病符<br/>六害";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "吞陷<br/>黃旛<br/>華蓋<br/>太歲<br/>劍鋒<br/>伏尸";
+                            model.LabelFlowMonthGood7 = "太陽<br/>天喜";
+                            model.LabelFlowMonthBad7 = "劫殺<br/>天空<br/>孤神<br/>晦氣";
+                            model.LabelFlowMonthGood8 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad8 = "囚獄<br/>喪門<br/>災殺<br/>地喪<br/>浮沉<br/>血刃";
+                            model.LabelFlowMonthGood9 = "太陰";
+                            model.LabelFlowMonthBad9 = "卒暴<br/>天殺<br/>歲殺<br/>勾神<br/>貫索";
+                            model.LabelFlowMonthGood10 = "三台";
+                            model.LabelFlowMonthBad10 = "飛符<br/>官符<br/>地殺<br/>五鬼<br/>指背";
+                            model.LabelFlowMonthGood11 = "歲合<br/>月德<br/>玉堂<br/>地解";
+                            model.LabelFlowMonthBad11 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood12 = "月空";
+                            model.LabelFlowMonthBad12 = "破碎<br/>月殺<br/>歲破<br/>豹尾<br/>闌干<br/>大耗";
+                            #endregion
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "巳":
+                    #region 巳
+
+                    #region LuYuan&&Wenchang
+                    switch (model.LabelE1)
+                    {
+                        case "乙":
+                            model.LabelLuYuan = "卯";
+                            model.LabelWenchang = "午";
+                            break;
+                        case "丁":
+                            model.LabelLuYuan = "午";
+                            model.LabelWenchang = "酉";
+                            break;
+                        case "己":
+                            model.LabelLuYuan = "午";
+                            model.LabelWenchang = "酉";
+                            break;
+                        case "辛":
+                            model.LabelLuYuan = "酉";
+                            model.LabelWenchang = "子";
+                            break;
+                        case "癸":
+                            model.LabelLuYuan = "子";
+                            model.LabelWenchang = "卯";
+                            break;
+                    }
+                    #endregion
+
+                    switch (model.LabelLifePalaceD)
+                    {
+                        case "子":
+                            #region 子
+                            model.LabelFlowMonthGood1 = "玉堂<br/>紫微<br/>龍德";
+                            model.LabelFlowMonthBad1 = "六害<br/>天厄<br/>暴敗";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "飛廉<br/>天哭<br/>白虎<br/>大殺<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood3 = "天德<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad3 = "卷舌<br/>劫殺<br/>披麻";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "天狗<br/>災殺<br/>吊客<br/>吞陷<br/>囚獄";
+                            model.LabelFlowMonthGood5 = "陌越<br/>天喜";
+                            model.LabelFlowMonthBad5 = "寡宿<br/>歲殺<br/>天殺<br/>病符";
+                            model.LabelFlowMonthGood6 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad6 = "伏尸<br/>指背<br/>血刃<br/>太歲<br/>浮沉<br/>地殺<br/>劍鋒";
+                            model.LabelFlowMonthGood7 = "太陽";
+                            model.LabelFlowMonthBad7 = "天空<br/>年殺<br/>咸池<br/>晦氣";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "豹尾<br/>月殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood9 = "太陰<br/>歲合";
+                            model.LabelFlowMonthBad9 = "卒暴<br/>孤神<br/>亡神<br/>貫索<br/>勾神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood10 = "三台<br/>將星<br/>地解";
+                            model.LabelFlowMonthBad10 = "飛符<br/>官符<br/>的殺<br/>五鬼";
+                            model.LabelFlowMonthGood11 = "紅鸞<br/>月德<br/>扳鞍";
+                            model.LabelFlowMonthBad11 = "陰殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood12 = "月空<br/>驛馬";
+                            model.LabelFlowMonthBad12 = "披頭<br/>破碎<br/>歲破<br/>闌干<br/>大耗";
+                            #endregion
+                            break;
+                        case "丑":
+                            #region 丑
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "飛廉<br/>天哭<br/>白虎<br/>大殺<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood2 = "天德<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad2 = "卷舌<br/>劫殺<br/>披麻";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "天狗<br/>災殺<br/>吊客<br/>吞陷<br/>囚獄";
+                            model.LabelFlowMonthGood4 = "陌越<br/>天喜";
+                            model.LabelFlowMonthBad4 = "寡宿<br/>歲殺<br/>天殺<br/>病符";
+                            model.LabelFlowMonthGood5 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad5 = "伏尸<br/>指背<br/>血刃<br/>太歲<br/>浮沉<br/>地殺<br/>劍鋒";
+                            model.LabelFlowMonthGood6 = "太陽";
+                            model.LabelFlowMonthBad6 = "天空<br/>年殺<br/>咸池<br/>晦氣";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "豹尾<br/>月殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood8 = "太陰<br/>歲合";
+                            model.LabelFlowMonthBad8 = "卒暴<br/>孤神<br/>亡神<br/>貫索<br/>勾神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood9 = "三台<br/>將星<br/>地解";
+                            model.LabelFlowMonthBad9 = "飛符<br/>官符<br/>的殺<br/>五鬼";
+                            model.LabelFlowMonthGood10 = "紅鸞<br/>月德<br/>扳鞍";
+                            model.LabelFlowMonthBad10 = "陰殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood11 = "月空<br/>驛馬";
+                            model.LabelFlowMonthBad11 = "披頭<br/>破碎<br/>歲破<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood12 = "玉堂<br/>紫微<br/>龍德";
+                            model.LabelFlowMonthBad12 = "六害<br/>天厄<br/>暴敗";
+                            #endregion
+                            break;
+                        case "寅":
+                            #region 寅
+                            model.LabelFlowMonthGood1 = "天德<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad1 = "卷舌<br/>劫殺<br/>披麻";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "天狗<br/>災殺<br/>吊客<br/>吞陷<br/>囚獄";
+                            model.LabelFlowMonthGood3 = "陌越<br/>天喜";
+                            model.LabelFlowMonthBad3 = "寡宿<br/>歲殺<br/>天殺<br/>病符";
+                            model.LabelFlowMonthGood4 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad4 = "伏尸<br/>指背<br/>血刃<br/>太歲<br/>浮沉<br/>地殺<br/>劍鋒";
+                            model.LabelFlowMonthGood5 = "太陽";
+                            model.LabelFlowMonthBad5 = "天空<br/>年殺<br/>咸池<br/>晦氣";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "豹尾<br/>月殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood7 = "太陰<br/>歲合";
+                            model.LabelFlowMonthBad7 = "卒暴<br/>孤神<br/>亡神<br/>貫索<br/>勾神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood8 = "三台<br/>將星<br/>地解";
+                            model.LabelFlowMonthBad8 = "飛符<br/>官符<br/>的殺<br/>五鬼";
+                            model.LabelFlowMonthGood9 = "紅鸞<br/>月德<br/>扳鞍";
+                            model.LabelFlowMonthBad9 = "陰殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood10 = "月空<br/>驛馬";
+                            model.LabelFlowMonthBad10 = "披頭<br/>破碎<br/>歲破<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood11 = "玉堂<br/>紫微<br/>龍德";
+                            model.LabelFlowMonthBad11 = "六害<br/>天厄<br/>暴敗";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "飛廉<br/>天哭<br/>白虎<br/>大殺<br/>黃旛<br/>華蓋";
+                            #endregion
+                            break;
+                        case "卯":
+                            #region 卯
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "天狗<br/>災殺<br/>吊客<br/>吞陷<br/>囚獄";
+                            model.LabelFlowMonthGood2 = "陌越<br/>天喜";
+                            model.LabelFlowMonthBad2 = "寡宿<br/>歲殺<br/>天殺<br/>病符";
+                            model.LabelFlowMonthGood3 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad3 = "伏尸<br/>指背<br/>血刃<br/>太歲<br/>浮沉<br/>地殺<br/>劍鋒";
+                            model.LabelFlowMonthGood4 = "太陽";
+                            model.LabelFlowMonthBad4 = "天空<br/>年殺<br/>咸池<br/>晦氣";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "豹尾<br/>月殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood6 = "太陰<br/>歲合";
+                            model.LabelFlowMonthBad6 = "卒暴<br/>孤神<br/>亡神<br/>貫索<br/>勾神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood7 = "三台<br/>將星<br/>地解";
+                            model.LabelFlowMonthBad7 = "飛符<br/>官符<br/>的殺<br/>五鬼";
+                            model.LabelFlowMonthGood8 = "紅鸞<br/>月德<br/>扳鞍";
+                            model.LabelFlowMonthBad8 = "陰殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood9 = "月空<br/>驛馬";
+                            model.LabelFlowMonthBad9 = "披頭<br/>破碎<br/>歲破<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood10 = "玉堂<br/>紫微<br/>龍德";
+                            model.LabelFlowMonthBad10 = "六害<br/>天厄<br/>暴敗";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "飛廉<br/>天哭<br/>白虎<br/>大殺<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood12 = "天德<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad12 = "卷舌<br/>劫殺<br/>披麻";
+                            #endregion
+                            break;
+                        case "辰":
+                            #region 辰
+                            model.LabelFlowMonthGood1 = "陌越<br/>天喜";
+                            model.LabelFlowMonthBad1 = "寡宿<br/>歲殺<br/>天殺<br/>病符";
+                            model.LabelFlowMonthGood2 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad2 = "伏尸<br/>指背<br/>血刃<br/>太歲<br/>浮沉<br/>地殺<br/>劍鋒";
+                            model.LabelFlowMonthGood3 = "太陽";
+                            model.LabelFlowMonthBad3 = "天空<br/>年殺<br/>咸池<br/>晦氣";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "豹尾<br/>月殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood5 = "太陰<br/>歲合";
+                            model.LabelFlowMonthBad5 = "卒暴<br/>孤神<br/>亡神<br/>貫索<br/>勾神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood6 = "三台<br/>將星<br/>地解";
+                            model.LabelFlowMonthBad6 = "飛符<br/>官符<br/>的殺<br/>五鬼";
+                            model.LabelFlowMonthGood7 = "紅鸞<br/>月德<br/>扳鞍";
+                            model.LabelFlowMonthBad7 = "陰殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood8 = "月空<br/>驛馬";
+                            model.LabelFlowMonthBad8 = "披頭<br/>破碎<br/>歲破<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood9 = "玉堂<br/>紫微<br/>龍德";
+                            model.LabelFlowMonthBad9 = "六害<br/>天厄<br/>暴敗";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "飛廉<br/>天哭<br/>白虎<br/>大殺<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood11 = "天德<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad11 = "卷舌<br/>劫殺<br/>披麻";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "天狗<br/>災殺<br/>吊客<br/>吞陷<br/>囚獄";
+                            #endregion
+                            break;
+                        case "巳":
+                            #region 巳
+                            model.LabelFlowMonthGood1 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad1 = "伏尸<br/>指背<br/>血刃<br/>太歲<br/>浮沉<br/>地殺<br/>劍鋒";
+                            model.LabelFlowMonthGood2 = "太陽";
+                            model.LabelFlowMonthBad2 = "天空<br/>年殺<br/>咸池<br/>晦氣";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "豹尾<br/>月殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood4 = "太陰<br/>歲合";
+                            model.LabelFlowMonthBad4 = "卒暴<br/>孤神<br/>亡神<br/>貫索<br/>勾神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood5 = "三台<br/>將星<br/>地解";
+                            model.LabelFlowMonthBad5 = "飛符<br/>官符<br/>的殺<br/>五鬼";
+                            model.LabelFlowMonthGood6 = "紅鸞<br/>月德<br/>扳鞍";
+                            model.LabelFlowMonthBad6 = "陰殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood7 = "月空<br/>驛馬";
+                            model.LabelFlowMonthBad7 = "披頭<br/>破碎<br/>歲破<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood8 = "玉堂<br/>紫微<br/>龍德";
+                            model.LabelFlowMonthBad8 = "六害<br/>天厄<br/>暴敗";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "飛廉<br/>天哭<br/>白虎<br/>大殺<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood10 = "天德<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad10 = "卷舌<br/>劫殺<br/>披麻";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "天狗<br/>災殺<br/>吊客<br/>吞陷<br/>囚獄";
+                            model.LabelFlowMonthGood12 = "陌越<br/>天喜";
+                            model.LabelFlowMonthBad12 = "寡宿<br/>歲殺<br/>天殺<br/>病符";
+                            #endregion
+                            break;
+                        case "午":
+                            #region 午
+                            model.LabelFlowMonthGood1 = "太陽";
+                            model.LabelFlowMonthBad1 = "天空<br/>年殺<br/>咸池<br/>晦氣";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "豹尾<br/>月殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood3 = "太陰<br/>歲合";
+                            model.LabelFlowMonthBad3 = "卒暴<br/>孤神<br/>亡神<br/>貫索<br/>勾神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood4 = "三台<br/>將星<br/>地解";
+                            model.LabelFlowMonthBad4 = "飛符<br/>官符<br/>的殺<br/>五鬼";
+                            model.LabelFlowMonthGood5 = "紅鸞<br/>月德<br/>扳鞍";
+                            model.LabelFlowMonthBad5 = "陰殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood6 = "月空<br/>驛馬";
+                            model.LabelFlowMonthBad6 = "披頭<br/>破碎<br/>歲破<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood7 = "玉堂<br/>紫微<br/>龍德";
+                            model.LabelFlowMonthBad7 = "六害<br/>天厄<br/>暴敗";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "飛廉<br/>天哭<br/>白虎<br/>大殺<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood9 = "天德<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad9 = "卷舌<br/>劫殺<br/>披麻";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "天狗<br/>災殺<br/>吊客<br/>吞陷<br/>囚獄";
+                            model.LabelFlowMonthGood11 = "陌越<br/>天喜";
+                            model.LabelFlowMonthBad11 = "寡宿<br/>歲殺<br/>天殺<br/>病符";
+                            model.LabelFlowMonthGood12 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad12 = "伏尸<br/>指背<br/>血刃<br/>太歲<br/>浮沉<br/>地殺<br/>劍鋒";
+                            #endregion
+                            break;
+                        case "未":
+                            #region 未
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "豹尾<br/>月殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood2 = "太陰<br/>歲合";
+                            model.LabelFlowMonthBad2 = "卒暴<br/>孤神<br/>亡神<br/>貫索<br/>勾神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood3 = "三台<br/>將星<br/>地解";
+                            model.LabelFlowMonthBad3 = "飛符<br/>官符<br/>的殺<br/>五鬼";
+                            model.LabelFlowMonthGood4 = "紅鸞<br/>月德<br/>扳鞍";
+                            model.LabelFlowMonthBad4 = "陰殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood5 = "月空<br/>驛馬";
+                            model.LabelFlowMonthBad5 = "披頭<br/>破碎<br/>歲破<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood6 = "玉堂<br/>紫微<br/>龍德";
+                            model.LabelFlowMonthBad6 = "六害<br/>天厄<br/>暴敗";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "飛廉<br/>天哭<br/>白虎<br/>大殺<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood8 = "天德<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad8 = "卷舌<br/>劫殺<br/>披麻";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "天狗<br/>災殺<br/>吊客<br/>吞陷<br/>囚獄";
+                            model.LabelFlowMonthGood10 = "陌越<br/>天喜";
+                            model.LabelFlowMonthBad10 = "寡宿<br/>歲殺<br/>天殺<br/>病符";
+                            model.LabelFlowMonthGood11 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad11 = "伏尸<br/>指背<br/>血刃<br/>太歲<br/>浮沉<br/>地殺<br/>劍鋒";
+                            model.LabelFlowMonthGood12 = "太陽";
+                            model.LabelFlowMonthBad12 = "天空<br/>年殺<br/>咸池<br/>晦氣";
+                            #endregion
+                            break;
+                        case "申":
+                            #region 申
+                            model.LabelFlowMonthGood1 = "太陰<br/>歲合";
+                            model.LabelFlowMonthBad1 = "卒暴<br/>孤神<br/>亡神<br/>貫索<br/>勾神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood2 = "三台<br/>將星<br/>地解";
+                            model.LabelFlowMonthBad2 = "飛符<br/>官符<br/>的殺<br/>五鬼";
+                            model.LabelFlowMonthGood3 = "紅鸞<br/>月德<br/>扳鞍";
+                            model.LabelFlowMonthBad3 = "陰殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood4 = "月空<br/>驛馬";
+                            model.LabelFlowMonthBad4 = "披頭<br/>破碎<br/>歲破<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood5 = "玉堂<br/>紫微<br/>龍德";
+                            model.LabelFlowMonthBad5 = "六害<br/>天厄<br/>暴敗";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "飛廉<br/>天哭<br/>白虎<br/>大殺<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood7 = "天德<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad7 = "卷舌<br/>劫殺<br/>披麻";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "天狗<br/>災殺<br/>吊客<br/>吞陷<br/>囚獄";
+                            model.LabelFlowMonthGood9 = "陌越<br/>天喜";
+                            model.LabelFlowMonthBad9 = "寡宿<br/>歲殺<br/>天殺<br/>病符";
+                            model.LabelFlowMonthGood10 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad10 = "伏尸<br/>指背<br/>血刃<br/>太歲<br/>浮沉<br/>地殺<br/>劍鋒";
+                            model.LabelFlowMonthGood11 = "太陽";
+                            model.LabelFlowMonthBad11 = "天空<br/>年殺<br/>咸池<br/>晦氣";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "豹尾<br/>月殺<br/>喪門<br/>地喪";
+                            #endregion
+                            break;
+                        case "酉":
+                            #region 酉
+                            model.LabelFlowMonthGood1 = "三台<br/>將星<br/>地解";
+                            model.LabelFlowMonthBad1 = "飛符<br/>官符<br/>的殺<br/>五鬼";
+                            model.LabelFlowMonthGood2 = "紅鸞<br/>月德<br/>扳鞍";
+                            model.LabelFlowMonthBad2 = "陰殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood3 = "月空<br/>驛馬";
+                            model.LabelFlowMonthBad3 = "披頭<br/>破碎<br/>歲破<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood4 = "玉堂<br/>紫微<br/>龍德";
+                            model.LabelFlowMonthBad4 = "六害<br/>天厄<br/>暴敗";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "飛廉<br/>天哭<br/>白虎<br/>大殺<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood6 = "天德<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad6 = "卷舌<br/>劫殺<br/>披麻";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "天狗<br/>災殺<br/>吊客<br/>吞陷<br/>囚獄";
+                            model.LabelFlowMonthGood8 = "陌越<br/>天喜";
+                            model.LabelFlowMonthBad8 = "寡宿<br/>歲殺<br/>天殺<br/>病符";
+                            model.LabelFlowMonthGood9 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad9 = "伏尸<br/>指背<br/>血刃<br/>太歲<br/>浮沉<br/>地殺<br/>劍鋒";
+                            model.LabelFlowMonthGood10 = "太陽";
+                            model.LabelFlowMonthBad10 = "天空<br/>年殺<br/>咸池<br/>晦氣";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "豹尾<br/>月殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood12 = "太陰<br/>歲合";
+                            model.LabelFlowMonthBad12 = "卒暴<br/>孤神<br/>亡神<br/>貫索<br/>勾神<br/>天官<br/>天符";
+                            #endregion
+                            break;
+                        case "戌":
+                            #region 戌
+                            model.LabelFlowMonthGood1 = "紅鸞<br/>月德<br/>扳鞍";
+                            model.LabelFlowMonthBad1 = "陰殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood2 = "月空<br/>驛馬";
+                            model.LabelFlowMonthBad2 = "披頭<br/>破碎<br/>歲破<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood3 = "玉堂<br/>紫微<br/>龍德";
+                            model.LabelFlowMonthBad3 = "六害<br/>天厄<br/>暴敗";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "飛廉<br/>天哭<br/>白虎<br/>大殺<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood5 = "天德<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad5 = "卷舌<br/>劫殺<br/>披麻";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "天狗<br/>災殺<br/>吊客<br/>吞陷<br/>囚獄";
+                            model.LabelFlowMonthGood7 = "陌越<br/>天喜";
+                            model.LabelFlowMonthBad7 = "寡宿<br/>歲殺<br/>天殺<br/>病符";
+                            model.LabelFlowMonthGood8 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad8 = "伏尸<br/>指背<br/>血刃<br/>太歲<br/>浮沉<br/>地殺<br/>劍鋒";
+                            model.LabelFlowMonthGood9 = "太陽";
+                            model.LabelFlowMonthBad9 = "天空<br/>年殺<br/>咸池<br/>晦氣";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "豹尾<br/>月殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood11 = "太陰<br/>歲合";
+                            model.LabelFlowMonthBad11 = "卒暴<br/>孤神<br/>亡神<br/>貫索<br/>勾神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood12 = "三台<br/>將星<br/>地解";
+                            model.LabelFlowMonthBad12 = "飛符<br/>官符<br/>的殺<br/>五鬼";
+                            #endregion
+                            break;
+                        case "亥":
+                            #region 亥
+                            model.LabelFlowMonthGood1 = "月空<br/>驛馬";
+                            model.LabelFlowMonthBad1 = "披頭<br/>破碎<br/>歲破<br/>闌干<br/>大耗";
+                            model.LabelFlowMonthGood2 = "玉堂<br/>紫微<br/>龍德";
+                            model.LabelFlowMonthBad2 = "六害<br/>天厄<br/>暴敗";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "飛廉<br/>天哭<br/>白虎<br/>大殺<br/>黃旛<br/>華蓋";
+                            model.LabelFlowMonthGood4 = "天德<br/>福德<br/>福星";
+                            model.LabelFlowMonthBad4 = "卷舌<br/>劫殺<br/>披麻";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "天狗<br/>災殺<br/>吊客<br/>吞陷<br/>囚獄";
+                            model.LabelFlowMonthGood6 = "陌越<br/>天喜";
+                            model.LabelFlowMonthBad6 = "寡宿<br/>歲殺<br/>天殺<br/>病符";
+                            model.LabelFlowMonthGood7 = "天解<br/>解神<br/>八座";
+                            model.LabelFlowMonthBad7 = "伏尸<br/>指背<br/>血刃<br/>太歲<br/>浮沉<br/>地殺<br/>劍鋒";
+                            model.LabelFlowMonthGood8 = "太陽";
+                            model.LabelFlowMonthBad8 = "天空<br/>年殺<br/>咸池<br/>晦氣";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "豹尾<br/>月殺<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood10 = "太陰<br/>歲合";
+                            model.LabelFlowMonthBad10 = "卒暴<br/>孤神<br/>亡神<br/>貫索<br/>勾神<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood11 = "三台<br/>將星<br/>地解";
+                            model.LabelFlowMonthBad11 = "飛符<br/>官符<br/>的殺<br/>五鬼";
+                            model.LabelFlowMonthGood12 = "紅鸞<br/>月德<br/>扳鞍";
+                            model.LabelFlowMonthBad12 = "陰殺<br/>死符<br/>小耗";
+                            #endregion
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "午":
+                    #region 午
+
+                    #region LuYuan&&Wenchang
+                    switch (model.LabelE1)
+                    {
+                        case "甲":
+                            model.LabelLuYuan = "寅";
+                            model.LabelWenchang = "巳";
+                            break;
+                        case "丙":
+                            model.LabelLuYuan = "巳";
+                            model.LabelWenchang = "申";
+                            break;
+                        case "戊":
+                            model.LabelLuYuan = "巳";
+                            model.LabelWenchang = "申";
+                            break;
+                        case "庚":
+                            model.LabelLuYuan = "申";
+                            model.LabelWenchang = "亥";
+                            break;
+                        case "壬":
+                            model.LabelLuYuan = "亥";
+                            model.LabelWenchang = "寅";
+                            break;
+                    }
+                    #endregion
+
+                    switch (model.LabelLifePalaceD)
+                    {
+                        case "子":
+                            #region 子
+                            model.LabelFlowMonthGood1 = "月空";
+                            model.LabelFlowMonthBad1 = "破碎<br/>災殺<br/>歲破<br/>天哭<br/>闌干<br/>大耗<br/>囚獄";
+                            model.LabelFlowMonthGood2 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad2 = "暴敗<br/>天厄<br/>天殺<br/>歲殺";
+                            model.LabelFlowMonthGood3 = string.Empty;
+                            model.LabelFlowMonthBad3 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>吞陷<br/>大殺";
+                            model.LabelFlowMonthGood4 = "天德<br/>福德<br/>福星<br/>天喜";
+                            model.LabelFlowMonthBad4 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood5 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad5 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            model.LabelFlowMonthGood6 = "陌越";
+                            model.LabelFlowMonthBad6 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood7 = "將星";
+                            model.LabelFlowMonthBad7 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood8 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad8 = "天空<br/>陰殺<br/>晦氣";
+                            model.LabelFlowMonthGood9 = "驛馬";
+                            model.LabelFlowMonthBad9 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood10 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad10 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            model.LabelFlowMonthGood11 = "三台<br/>地解";
+                            model.LabelFlowMonthBad11 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            model.LabelFlowMonthGood12 = "月德";
+                            model.LabelFlowMonthBad12 = "劫殺<br/>死符<br/>小耗";
+                            #endregion
+                            break;
+                        case "丑":
+                            #region 丑
+                            model.LabelFlowMonthGood1 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad1 = "暴敗<br/>天厄<br/>天殺<br/>歲殺";
+                            model.LabelFlowMonthGood2 = string.Empty;
+                            model.LabelFlowMonthBad2 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>吞陷<br/>大殺";
+                            model.LabelFlowMonthGood3 = "天德<br/>福德<br/>福星<br/>天喜";
+                            model.LabelFlowMonthBad3 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood4 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad4 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            model.LabelFlowMonthGood5 = "陌越";
+                            model.LabelFlowMonthBad5 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood6 = "將星";
+                            model.LabelFlowMonthBad6 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood7 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad7 = "天空<br/>陰殺<br/>晦氣";
+                            model.LabelFlowMonthGood8 = "驛馬";
+                            model.LabelFlowMonthBad8 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood9 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad9 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            model.LabelFlowMonthGood10 = "三台<br/>地解";
+                            model.LabelFlowMonthBad10 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            model.LabelFlowMonthGood11 = "月德";
+                            model.LabelFlowMonthBad11 = "劫殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood12 = "月空";
+                            model.LabelFlowMonthBad12 = "破碎<br/>災殺<br/>歲破<br/>天哭<br/>闌干<br/>大耗<br/>囚獄";
+                            #endregion
+                            break;
+                        case "寅":
+                            #region 寅
+                            model.LabelFlowMonthGood1 = string.Empty;
+                            model.LabelFlowMonthBad1 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>吞陷<br/>大殺";
+                            model.LabelFlowMonthGood2 = "天德<br/>福德<br/>福星<br/>天喜";
+                            model.LabelFlowMonthBad2 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood3 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad3 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            model.LabelFlowMonthGood4 = "陌越";
+                            model.LabelFlowMonthBad4 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood5 = "將星";
+                            model.LabelFlowMonthBad5 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood6 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad6 = "天空<br/>陰殺<br/>晦氣";
+                            model.LabelFlowMonthGood7 = "驛馬";
+                            model.LabelFlowMonthBad7 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood8 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad8 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            model.LabelFlowMonthGood9 = "三台<br/>地解";
+                            model.LabelFlowMonthBad9 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            model.LabelFlowMonthGood10 = "月德";
+                            model.LabelFlowMonthBad10 = "劫殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood11 = "月空";
+                            model.LabelFlowMonthBad11 = "破碎<br/>災殺<br/>歲破<br/>天哭<br/>闌干<br/>大耗<br/>囚獄";
+                            model.LabelFlowMonthGood12 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad12 = "暴敗<br/>天厄<br/>天殺<br/>歲殺";
+                            #endregion
+                            break;
+                        case "卯":
+                            #region 卯
+                            model.LabelFlowMonthGood1 = "天德<br/>福德<br/>福星<br/>天喜";
+                            model.LabelFlowMonthBad1 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood2 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad2 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            model.LabelFlowMonthGood3 = "陌越";
+                            model.LabelFlowMonthBad3 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood4 = "將星";
+                            model.LabelFlowMonthBad4 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood5 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad5 = "天空<br/>陰殺<br/>晦氣";
+                            model.LabelFlowMonthGood6 = "驛馬";
+                            model.LabelFlowMonthBad6 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood7 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad7 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            model.LabelFlowMonthGood8 = "三台<br/>地解";
+                            model.LabelFlowMonthBad8 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            model.LabelFlowMonthGood9 = "月德";
+                            model.LabelFlowMonthBad9 = "劫殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood10 = "月空";
+                            model.LabelFlowMonthBad10 = "破碎<br/>災殺<br/>歲破<br/>天哭<br/>闌干<br/>大耗<br/>囚獄";
+                            model.LabelFlowMonthGood11 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad11 = "暴敗<br/>天厄<br/>天殺<br/>歲殺";
+                            model.LabelFlowMonthGood12 = string.Empty;
+                            model.LabelFlowMonthBad12 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>吞陷<br/>大殺";
+                            #endregion
+                            break;
+                        case "辰":
+                            #region 辰
+                            model.LabelFlowMonthGood1 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad1 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            model.LabelFlowMonthGood2 = "陌越";
+                            model.LabelFlowMonthBad2 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood3 = "將星";
+                            model.LabelFlowMonthBad3 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood4 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad4 = "天空<br/>陰殺<br/>晦氣";
+                            model.LabelFlowMonthGood5 = "驛馬";
+                            model.LabelFlowMonthBad5 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood6 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad6 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            model.LabelFlowMonthGood7 = "三台<br/>地解";
+                            model.LabelFlowMonthBad7 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            model.LabelFlowMonthGood8 = "月德";
+                            model.LabelFlowMonthBad8 = "劫殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood9 = "月空";
+                            model.LabelFlowMonthBad9 = "破碎<br/>災殺<br/>歲破<br/>天哭<br/>闌干<br/>大耗<br/>囚獄";
+                            model.LabelFlowMonthGood10 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad10 = "暴敗<br/>天厄<br/>天殺<br/>歲殺";
+                            model.LabelFlowMonthGood11 = string.Empty;
+                            model.LabelFlowMonthBad11 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>吞陷<br/>大殺";
+                            model.LabelFlowMonthGood12 = "天德<br/>福德<br/>福星<br/>天喜";
+                            model.LabelFlowMonthBad12 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            #endregion
+                            break;
+                        case "巳":
+                            #region 巳
+                            model.LabelFlowMonthGood1 = "陌越";
+                            model.LabelFlowMonthBad1 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood2 = "將星";
+                            model.LabelFlowMonthBad2 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood3 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad3 = "天空<br/>陰殺<br/>晦氣";
+                            model.LabelFlowMonthGood4 = "驛馬";
+                            model.LabelFlowMonthBad4 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood5 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad5 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            model.LabelFlowMonthGood6 = "三台<br/>地解";
+                            model.LabelFlowMonthBad6 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            model.LabelFlowMonthGood7 = "月德";
+                            model.LabelFlowMonthBad7 = "劫殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood8 = "月空";
+                            model.LabelFlowMonthBad8 = "破碎<br/>災殺<br/>歲破<br/>天哭<br/>闌干<br/>大耗<br/>囚獄";
+                            model.LabelFlowMonthGood9 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad9 = "暴敗<br/>天厄<br/>天殺<br/>歲殺";
+                            model.LabelFlowMonthGood10 = string.Empty;
+                            model.LabelFlowMonthBad10 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>吞陷<br/>大殺";
+                            model.LabelFlowMonthGood11 = "天德<br/>福德<br/>福星<br/>天喜";
+                            model.LabelFlowMonthBad11 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood12 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad12 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            #endregion
+                            break;
+                        case "午":
+                            #region 午
+                            model.LabelFlowMonthGood1 = "將星";
+                            model.LabelFlowMonthBad1 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood2 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad2 = "天空<br/>陰殺<br/>晦氣";
+                            model.LabelFlowMonthGood3 = "驛馬";
+                            model.LabelFlowMonthBad3 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood4 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad4 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            model.LabelFlowMonthGood5 = "三台<br/>地解";
+                            model.LabelFlowMonthBad5 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            model.LabelFlowMonthGood6 = "月德";
+                            model.LabelFlowMonthBad6 = "劫殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood7 = "月空";
+                            model.LabelFlowMonthBad7 = "破碎<br/>災殺<br/>歲破<br/>天哭<br/>闌干<br/>大耗<br/>囚獄";
+                            model.LabelFlowMonthGood8 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad8 = "暴敗<br/>天厄<br/>天殺<br/>歲殺";
+                            model.LabelFlowMonthGood9 = string.Empty;
+                            model.LabelFlowMonthBad9 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>吞陷<br/>大殺";
+                            model.LabelFlowMonthGood10 = "天德<br/>福德<br/>福星<br/>天喜";
+                            model.LabelFlowMonthBad10 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood11 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad11 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            model.LabelFlowMonthGood12 = "陌越";
+                            model.LabelFlowMonthBad12 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            #endregion
+                            break;
+                        case "未":
+                            #region 未
+                            model.LabelFlowMonthGood1 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad1 = "天空<br/>陰殺<br/>晦氣";
+                            model.LabelFlowMonthGood2 = "驛馬";
+                            model.LabelFlowMonthBad2 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood3 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad3 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            model.LabelFlowMonthGood4 = "三台<br/>地解";
+                            model.LabelFlowMonthBad4 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            model.LabelFlowMonthGood5 = "月德";
+                            model.LabelFlowMonthBad5 = "劫殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood6 = "月空";
+                            model.LabelFlowMonthBad6 = "破碎<br/>災殺<br/>歲破<br/>天哭<br/>闌干<br/>大耗<br/>囚獄";
+                            model.LabelFlowMonthGood7 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad7 = "暴敗<br/>天厄<br/>天殺<br/>歲殺";
+                            model.LabelFlowMonthGood8 = string.Empty;
+                            model.LabelFlowMonthBad8 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>吞陷<br/>大殺";
+                            model.LabelFlowMonthGood9 = "天德<br/>福德<br/>福星<br/>天喜";
+                            model.LabelFlowMonthBad9 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood10 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad10 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            model.LabelFlowMonthGood11 = "陌越";
+                            model.LabelFlowMonthBad11 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood12 = "將星";
+                            model.LabelFlowMonthBad12 = "劍鋒<br/>太歲<br/>伏尸";
+                            #endregion
+                            break;
+                        case "申":
+                            #region 申
+                            model.LabelFlowMonthGood1 = "驛馬";
+                            model.LabelFlowMonthBad1 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood2 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad2 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            model.LabelFlowMonthGood3 = "三台<br/>地解";
+                            model.LabelFlowMonthBad3 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            model.LabelFlowMonthGood4 = "月德";
+                            model.LabelFlowMonthBad4 = "劫殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood5 = "月空";
+                            model.LabelFlowMonthBad5 = "破碎<br/>災殺<br/>歲破<br/>天哭<br/>闌干<br/>大耗<br/>囚獄";
+                            model.LabelFlowMonthGood6 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad6 = "暴敗<br/>天厄<br/>天殺<br/>歲殺";
+                            model.LabelFlowMonthGood7 = string.Empty;
+                            model.LabelFlowMonthBad7 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>吞陷<br/>大殺";
+                            model.LabelFlowMonthGood8 = "天德<br/>福德<br/>福星<br/>天喜";
+                            model.LabelFlowMonthBad8 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood9 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad9 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            model.LabelFlowMonthGood10 = "陌越";
+                            model.LabelFlowMonthBad10 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood11 = "將星";
+                            model.LabelFlowMonthBad11 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood12 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad12 = "天空<br/>陰殺<br/>晦氣";
+                            #endregion
+                            break;
+                        case "酉":
+                            #region 酉
+                            model.LabelFlowMonthGood1 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad1 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            model.LabelFlowMonthGood2 = "三台<br/>地解";
+                            model.LabelFlowMonthBad2 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            model.LabelFlowMonthGood3 = "月德";
+                            model.LabelFlowMonthBad3 = "劫殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood4 = "月空";
+                            model.LabelFlowMonthBad4 = "破碎<br/>災殺<br/>歲破<br/>天哭<br/>闌干<br/>大耗<br/>囚獄";
+                            model.LabelFlowMonthGood5 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad5 = "暴敗<br/>天厄<br/>天殺<br/>歲殺";
+                            model.LabelFlowMonthGood6 = string.Empty;
+                            model.LabelFlowMonthBad6 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>吞陷<br/>大殺";
+                            model.LabelFlowMonthGood7 = "天德<br/>福德<br/>福星<br/>天喜";
+                            model.LabelFlowMonthBad7 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood8 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad8 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            model.LabelFlowMonthGood9 = "陌越";
+                            model.LabelFlowMonthBad9 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood10 = "將星";
+                            model.LabelFlowMonthBad10 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood11 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad11 = "天空<br/>陰殺<br/>晦氣";
+                            model.LabelFlowMonthGood12 = "驛馬";
+                            model.LabelFlowMonthBad12 = "孤神<br/>喪門<br/>地喪";
+                            #endregion
+                            break;
+                        case "戌":
+                            #region 戌
+                            model.LabelFlowMonthGood1 = "三台<br/>地解";
+                            model.LabelFlowMonthBad1 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            model.LabelFlowMonthGood2 = "月德";
+                            model.LabelFlowMonthBad2 = "劫殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood3 = "月空";
+                            model.LabelFlowMonthBad3 = "破碎<br/>災殺<br/>歲破<br/>天哭<br/>闌干<br/>大耗<br/>囚獄";
+                            model.LabelFlowMonthGood4 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad4 = "暴敗<br/>天厄<br/>天殺<br/>歲殺";
+                            model.LabelFlowMonthGood5 = string.Empty;
+                            model.LabelFlowMonthBad5 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>吞陷<br/>大殺";
+                            model.LabelFlowMonthGood6 = "天德<br/>福德<br/>福星<br/>天喜";
+                            model.LabelFlowMonthBad6 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood7 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad7 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            model.LabelFlowMonthGood8 = "陌越";
+                            model.LabelFlowMonthBad8 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood9 = "將星";
+                            model.LabelFlowMonthBad9 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood10 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad10 = "天空<br/>陰殺<br/>晦氣";
+                            model.LabelFlowMonthGood11 = "驛馬";
+                            model.LabelFlowMonthBad11 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood12 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad12 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            #endregion
+                            break;
+                        case "亥":
+                            #region 亥
+                            model.LabelFlowMonthGood1 = "月德";
+                            model.LabelFlowMonthBad1 = "劫殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood2 = "月空";
+                            model.LabelFlowMonthBad2 = "破碎<br/>災殺<br/>歲破<br/>天哭<br/>闌干<br/>大耗<br/>囚獄";
+                            model.LabelFlowMonthGood3 = "紫微<br/>龍德";
+                            model.LabelFlowMonthBad3 = "暴敗<br/>天厄<br/>天殺<br/>歲殺";
+                            model.LabelFlowMonthGood4 = string.Empty;
+                            model.LabelFlowMonthBad4 = "指背<br/>地殺<br/>白虎<br/>飛廉<br/>吞陷<br/>大殺";
+                            model.LabelFlowMonthGood5 = "天德<br/>福德<br/>福星<br/>天喜";
+                            model.LabelFlowMonthBad5 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+                            model.LabelFlowMonthGood6 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad6 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            model.LabelFlowMonthGood7 = "陌越";
+                            model.LabelFlowMonthBad7 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood8 = "將星";
+                            model.LabelFlowMonthBad8 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood9 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad9 = "天空<br/>陰殺<br/>晦氣";
+                            model.LabelFlowMonthGood10 = "驛馬";
+                            model.LabelFlowMonthBad10 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood11 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad11 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            model.LabelFlowMonthGood12 = "三台<br/>地解";
+                            model.LabelFlowMonthBad12 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            #endregion
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "未":
+                    #region 未
+
+                    #region LuYuan&&Wenchang
+                    switch (model.LabelE1)
+                    {
+                        case "乙":
+                            model.LabelLuYuan = "卯";
+                            model.LabelWenchang = "午";
+                            break;
+                        case "丁":
+                            model.LabelLuYuan = "午";
+                            model.LabelWenchang = "酉";
+                            break;
+                        case "己":
+                            model.LabelLuYuan = "午";
+                            model.LabelWenchang = "酉";
+                            break;
+                        case "辛":
+                            model.LabelLuYuan = "酉";
+                            model.LabelWenchang = "子";
+                            break;
+                        case "癸":
+                            model.LabelLuYuan = "子";
+                            model.LabelWenchang = "卯";
+                            break;
+                    }
+                    #endregion
+
+                    switch (model.LabelLifePalaceD)
+                    {
+                        case "子":
+                            #region 子
+                            model.LabelFlowMonthGood1 = "月德";
+                            model.LabelFlowMonthBad1 = "咸池<br/>年殺<br/>死符<br/>小耗";
+                            model.LabelFlowMonthGood2 = "月空";
+                            model.LabelFlowMonthBad2 = "大殺<br/>闌干<br/>的殺<br/>月殺<br/>豹尾<br/>歲破<br/>破碎";
+                            model.LabelFlowMonthGood3 = "紫微<br/>龍德<br/>天喜";
+                            model.LabelFlowMonthBad3 = "暴敗<br/>亡神<br/>天厄<br/>吞陷<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood4 = "天解<br/>解神<br/>將星<br/>八座";
+                            model.LabelFlowMonthBad4 = "飛廉<br/>太殺<br/>白虎<br/>浮沉<br/>血刃";
+                            model.LabelFlowMonthGood5 = "天德<br/>福德<br/>福星<br/>扳鞍";
+                            model.LabelFlowMonthBad5 = "咸池<br/>年殺<br/>卷舌<br/>披麻";
+
+                            model.LabelFlowMonthGood6 = "天解<br/>解神<br/>三台";
+                            model.LabelFlowMonthBad6 = "豹尾<br/>寡宿<br/>血刃<br/>吊客<br/>浮沉<br/>天狗<br/>月殺";
+                            model.LabelFlowMonthGood7 = "陌越";
+                            model.LabelFlowMonthBad7 = "亡神<br/>的殺<br/>病符<br/>天官<br/>天符";
+                            model.LabelFlowMonthGood8 = "將星";
+                            model.LabelFlowMonthBad8 = "劍鋒<br/>太歲<br/>伏尸";
+                            model.LabelFlowMonthGood9 = "太陽<br/>玉堂<br/>歲合<br/>扳鞍";
+                            model.LabelFlowMonthBad9 = "天空<br/>陰殺<br/>晦氣";
+                            model.LabelFlowMonthGood10 = "驛馬";
+                            model.LabelFlowMonthBad10 = "孤神<br/>喪門<br/>地喪";
+                            model.LabelFlowMonthGood11 = "太陰<br/>紅鸞";
+                            model.LabelFlowMonthBad11 = "卒暴<br/>貫索<br/>勾神<br/>六害";
+                            model.LabelFlowMonthGood12 = "三台<br/>地解";
+                            model.LabelFlowMonthBad12 = "五鬼<br/>喪符<br/>官符<br/>黃旛<br/>華蓋<br/>披頭";
+                            #endregion
+                            break;
+                        case "丑":
+
+                            break;
+                        case "寅":
+
+                            break;
+                        case "卯":
+
+                            break;
+                        case "辰":
+
+                            break;
+                        case "巳":
+
+                            break;
+                        case "午":
+
+                            break;
+                        case "未":
+
+                            break;
+                        case "申":
+
+                            break;
+                        case "酉":
+
+                            break;
+                        case "戌":
+
+                            break;
+                        case "亥":
+
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "申":
+                    #region 申
+
+                    //switch (model.LabelE1)
+                    //{
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //}
+
+                    switch (model.LabelLifePalaceD)
+                    {
+                        case "子":
+
+                            break;
+                        case "丑":
+
+                            break;
+                        case "寅":
+
+                            break;
+                        case "卯":
+
+                            break;
+                        case "辰":
+
+                            break;
+                        case "巳":
+
+                            break;
+                        case "午":
+
+                            break;
+                        case "未":
+
+                            break;
+                        case "申":
+
+                            break;
+                        case "酉":
+
+                            break;
+                        case "戌":
+
+                            break;
+                        case "亥":
+
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "酉":
+                    #region 酉
+
+                    //switch (model.LabelE1)
+                    //{
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //}
+
+                    switch (model.LabelLifePalaceD)
+                    {
+                        case "子":
+
+                            break;
+                        case "丑":
+
+                            break;
+                        case "寅":
+
+                            break;
+                        case "卯":
+
+                            break;
+                        case "辰":
+
+                            break;
+                        case "巳":
+
+                            break;
+                        case "午":
+
+                            break;
+                        case "未":
+
+                            break;
+                        case "申":
+
+                            break;
+                        case "酉":
+
+                            break;
+                        case "戌":
+
+                            break;
+                        case "亥":
+
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "戌":
+                    #region 戌
+
+                    //switch (model.LabelE1)
+                    //{
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //}
+
+                    switch (model.LabelLifePalaceD)
+                    {
+                        case "子":
+
+                            break;
+                        case "丑":
+
+                            break;
+                        case "寅":
+
+                            break;
+                        case "卯":
+
+                            break;
+                        case "辰":
+
+                            break;
+                        case "巳":
+
+                            break;
+                        case "午":
+
+                            break;
+                        case "未":
+
+                            break;
+                        case "申":
+
+                            break;
+                        case "酉":
+
+                            break;
+                        case "戌":
+
+                            break;
+                        case "亥":
+
+                            break;
+                    }
+                    #endregion
+                    break;
+                case "亥":
+                    #region 亥
+
+                    //switch (model.LabelE1)
+                    //{
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //    case "":
+
+                    //        break;
+                    //}
+
+                    switch (model.LabelLifePalaceD)
+                    {
+                        case "子":
+
+                            break;
+                        case "丑":
+
+                            break;
+                        case "寅":
+
+                            break;
+                        case "卯":
+
+                            break;
+                        case "辰":
+
+                            break;
+                        case "巳":
+
+                            break;
+                        case "午":
+
+                            break;
+                        case "未":
+
+                            break;
+                        case "申":
+
+                            break;
+                        case "酉":
+
+                            break;
+                        case "戌":
+
+                            break;
+                        case "亥":
+
+                            break;
+                    }
+                    #endregion
+                    break;
+            }
+        }
+
+        private void GetFlowMonthShenShaText(ref EightText model)
+        {
+            int i1 = GetTNum(model.LabelFlowMonthT1);
+            int i2 = GetDNum(model.LabelFlowMonthD1);
+
+            for (int lblCount = 3; lblCount <= 24; lblCount++)
+            {
+                if (CheckOddNumber(lblCount))
+                {
+                    if (i1 < 10)
+                        i1++;
+                    else
+                        i1 = 1;
+                }
+                else
+                {
+                    if (i2 < 12)
+                        i2++;
+                    else
+                        i2 = 1;
+                }
+
+                if (lblCount == 3)
+                    model.LabelFlowMonthT2 = GetT(i1.ToString());
+                else if (lblCount == 4)
+                    model.LabelFlowMonthD2 = GetD(i2.ToString());
+                else if (lblCount == 5)
+                    model.LabelFlowMonthT3 = GetT(i1.ToString());
+                else if (lblCount == 6)
+                    model.LabelFlowMonthD3 = GetD(i2.ToString());
+                else if (lblCount == 7)
+                    model.LabelFlowMonthT4 = GetT(i1.ToString());
+                else if (lblCount == 8)
+                    model.LabelFlowMonthD4 = GetD(i2.ToString());
+                else if (lblCount == 9)
+                    model.LabelFlowMonthT5 = GetT(i1.ToString());
+                else if (lblCount == 10)
+                    model.LabelFlowMonthD5 = GetD(i2.ToString());
+                else if (lblCount == 11)
+                    model.LabelFlowMonthT6 = GetT(i1.ToString());
+                else if (lblCount == 12)
+                    model.LabelFlowMonthD6 = GetD(i2.ToString());
+                else if (lblCount == 13)
+                    model.LabelFlowMonthT7 = GetT(i1.ToString());
+                else if (lblCount == 14)
+                    model.LabelFlowMonthD7 = GetD(i2.ToString());
+                else if (lblCount == 15)
+                    model.LabelFlowMonthT8 = GetT(i1.ToString());
+                else if (lblCount == 16)
+                    model.LabelFlowMonthD8 = GetD(i2.ToString());
+                else if (lblCount == 17)
+                    model.LabelFlowMonthT9 = GetT(i1.ToString());
+                else if (lblCount == 18)
+                    model.LabelFlowMonthD9 = GetD(i2.ToString());
+                else if (lblCount == 19)
+                    model.LabelFlowMonthT10 = GetT(i1.ToString());
+                else if (lblCount == 20)
+                    model.LabelFlowMonthD10 = GetD(i2.ToString());
+                else if (lblCount == 21)
+                    model.LabelFlowMonthT11 = GetT(i1.ToString());
+                else if (lblCount == 22)
+                    model.LabelFlowMonthD11 = GetD(i2.ToString());
+                else if (lblCount == 23)
+                    model.LabelFlowMonthT12 = GetT(i1.ToString());
+                else if (lblCount == 24)
+                    model.LabelFlowMonthD12 = GetD(i2.ToString());
+            }
+        }
         #endregion
 
         #endregion
