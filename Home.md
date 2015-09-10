@@ -938,4 +938,158 @@ http://blog.miniasp.com/post/2007/11/12/Using-C-calculate-Chinese-Lunar-Calendar
 @Html.Raw(ViewBag.message3)
 
 
-----------------------------Controller-----------------------------------
+----------------------------GMDK-----------------------------------
+
+@model EightTextMVC.Controllers.EightTextController.EightTextModels
+
+@{
+    ViewBag.Title = "GMDK";
+    Layout = "~/Views/Shared/_Layout3.cshtml";
+}
+
+<script type="text/javascript">
+    $(function () {
+        $('#ResetBtn').click(function () {
+            $('#divPanel1').show();
+            $('#divPanel2').hide();
+        });
+    });
+</script>
+
+@using (Html.BeginForm("GMDK", "EightText", new { }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{ 
+    <div class="container-fluid">
+        <div class="row" style="margin-top: 55px;">
+            <div class="col-lg-12">
+                <h2 class="page-header" style="margin: 0; margin-bottom: 10px;">奇門遁甲</h2>
+            </div>
+        </div>
+
+        <div id="divPanel1">
+            <div class="form-group">
+                <label for="inputPassword3" class="col-sm-2 control-label">年</label>
+                <div class="col-sm-10">
+                    @Html.DropDownList("ddlYear", ViewBag.ddlYear != null ? (ViewBag.ddlYear as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">月</label>
+                <div class="col-sm-10">
+                    @Html.DropDownList("ddlMonth", ViewBag.ddlMonth != null ? (ViewBag.ddlMonth as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">日</label>
+                <div class="col-sm-10">
+                    @Html.DropDownList("ddlDay", ViewBag.ddlDay != null ? (ViewBag.ddlDay as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">時間</label>
+                <div class="col-sm-10 row">
+                    <div class="col-sm-2">
+                        @Html.DropDownList("ddlHour", ViewBag.ddlHour != null ? (ViewBag.ddlHour as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "col-sm-1 form-control" })
+                    </div>
+                    <div class="col-sm-1" style="text-align: center; margin: 5px 0 5px 0;">:</div>
+                    <div class="col-sm-2">
+                        @Html.DropDownList("ddlMinute", ViewBag.ddlMinute != null ? (ViewBag.ddlMinute as List<SelectListItem>) : new List<SelectListItem>(), new { @class = " col-sm-1 form-control" })
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                    <button type="submit" class="btn btn-default" onclick="showProgressBar();">送出</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="divPanel2" style="display:none;">
+            @Html.Label("CustData", Model.CustData ?? string.Empty, new { @class = "control-label" })
+            <input type="button" id="ResetBtn" value="重新輸入資料" />
+            <h3>四柱</h3>
+            <div>
+                <table class="table" border="1" style="border-color: black;">
+                    <tr>
+                        <td style="border-color: black; text-align: center;"><h4 style="font-weight:bold;">分</h4></td>
+                        <td style="border-color: black; text-align: center;"><h4 style="font-weight:bold;">日</h4></td>
+                        <td style="border-color: black; text-align: center;"><h4 style="font-weight:bold;">月</h4></td>
+                        <td style="border-color: black; text-align: center;"><h4 style="font-weight:bold;">年</h4></td>
+                    </tr>
+                    <tr>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelE7 ?? string.Empty) + "<br /><br />" + (Model.LabelE8 ?? string.Empty) + "</label>")
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelE5 ?? string.Empty) + "<br /><br />" + (Model.LabelE6 ?? string.Empty) + "</label>")
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelE3 ?? string.Empty) + "<br /><br />" + (Model.LabelE4 ?? string.Empty) + "</label>")
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                            @Html.Raw("<label class='control-label'>" + (Model.LabelE1 ?? string.Empty) + "<br /><br />" + (Model.LabelE2 ?? string.Empty) + "</label>")
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <h3>時盤</h3>
+            <div>
+                <table class="table" border="1" style="border-color: black;">
+                    <tr>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">東南方</td>
+                        <td style="border-color: black; text-align: center;">南方</td>
+                        <td style="border-color: black; text-align: center;">西南方</td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-color: black; text-align: center;">東方</td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">西方</td>
+                    </tr>
+                    <tr>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                        <td style="border-color: black; text-align: center;">東北方</td>
+                        <td style="border-color: black; text-align: center;">北方</td>
+                        <td style="border-color: black; text-align: center;">西北方</td>
+                        <td style="border-color: black; text-align: center;">
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+@Html.Raw(ViewBag.message2)
+
